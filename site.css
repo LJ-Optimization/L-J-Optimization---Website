@@ -33,7 +33,10 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--headerh,57px) + 16px);scroll-padding-bottom:16px}
+/* Fokus må ikke havne bag det klæbende sidehoved, genvejsmenuen eller handlingsbjælken */
+html:has(.onthispage){scroll-padding-top:calc(var(--headerh,57px) + 74px)}
+@media (max-width:720px){html{scroll-padding-bottom:96px}}
 body{
   margin:0;background:var(--paper);color:var(--ink);
   font-family:var(--body);font-size:17px;line-height:1.6;
@@ -60,7 +63,8 @@ h1{font-size:clamp(40px,6.6vw,84px)}
 h2{font-size:clamp(30px,4.4vw,52px)}
 h3{font-size:clamp(19px,2.2vw,24px);letter-spacing:-.015em;line-height:1.2}
 h4{font-size:17px;letter-spacing:-.01em}
-p{margin:0 0 1em}
+h1,h2,h3{text-wrap:balance}
+p{margin:0 0 1em;text-wrap:pretty}
 .lead{font-size:clamp(17px,2.05vw,21px);line-height:1.55;color:var(--muted);max-width:58ch}
 .on-dark .lead{color:var(--muted-dark)}
 .small{font-size:14.5px;color:var(--muted)}
@@ -79,7 +83,8 @@ p{margin:0 0 1em}
   padding:15px 26px;border-radius:var(--r);text-decoration:none;border:2px solid transparent;
   cursor:pointer;transition:transform .16s ease,background .16s ease,border-color .16s ease,color .16s ease
 }
-.btn:hover{transform:translateY(-2px)}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px)}}
+.btn:active{transform:scale(.97)}
 .btn--primary{background:var(--flame);color:#fff}
 .btn--primary:hover{background:var(--flame-2);color:#fff}
 .btn--ghost{border-color:var(--line);color:var(--ink)}
@@ -90,12 +95,16 @@ p{margin:0 0 1em}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 
 /* ---------- Header ---------- */
-.site-header{position:sticky;top:0;z-index:100;background:rgba(245,246,244,.9);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s ease}
+/* Sløringen ligger på et pseudo-element, ikke på selve sidehovedet: backdrop-filter på en
+   forælder gør den til "containing block" for position:fixed-børn, og så målte mobilmenuen
+   sin højde ud fra de 75 px sidehoved i stedet for skærmen og åbnede som en usynlig strimmel. */
+.site-header{position:sticky;top:0;z-index:100;border-bottom:1px solid transparent;transition:border-color .2s ease}
+.site-header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(245,246,244,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .site-header[data-stuck="true"]{border-bottom-color:var(--line)}
 .site-header__inner{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:15px;padding-bottom:15px}
-.logo{display:flex;align-items:baseline;gap:9px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.03em;white-space:nowrap}
+.logo{display:flex;align-items:baseline;gap:0;text-decoration:none;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.03em;white-space:nowrap}
 .logo b{color:var(--flame)}
-.logo span{font-family:var(--mono);font-size:10px;font-weight:400;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.logo span{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-left:9px}
 .nav{display:flex;align-items:center;gap:30px}
 .nav a{font-size:15px;text-decoration:none;color:var(--muted);transition:color .15s ease;position:relative}
 .nav a:hover{color:var(--ink)}
@@ -121,10 +130,11 @@ p{margin:0 0 1em}
     position:fixed;top:var(--headerh,57px);left:0;right:0;bottom:0;background:var(--paper);
     border-bottom:1px solid var(--line);overflow-y:auto;-webkit-overflow-scrolling:touch;
     flex-direction:column;align-items:stretch;gap:0;padding:8px var(--pad) 24px;
-    transform:translateY(-120%);transition:transform .28s cubic-bezier(.3,.8,.4,1);z-index:99;
+    transform:translateY(-120%);visibility:hidden;
+    transition:transform .28s cubic-bezier(.3,.8,.4,1),visibility 0s linear .28s;z-index:99;
     box-shadow:0 24px 40px -28px rgba(11,26,34,.55)
   }
-  .nav[data-open="true"]{transform:none}
+  .nav[data-open="true"]{transform:none;visibility:visible;transition-delay:0s}
   .nav a{padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink)}
   .nav a[aria-current="page"]::after{display:none}
   .nav a[aria-current="page"]{color:var(--flame)}
@@ -187,6 +197,8 @@ p{margin:0 0 1em}
 .compare__range{position:absolute;inset:0;width:100%;height:100%;margin:0;z-index:5;appearance:none;-webkit-appearance:none;background:transparent;cursor:ew-resize}
 .compare__range::-webkit-slider-thumb{-webkit-appearance:none;width:54px;height:100vh;background:transparent;cursor:ew-resize}
 .compare__range::-moz-range-thumb{width:54px;height:100vh;border:0;background:transparent;cursor:ew-resize}
+.compare:focus-within{outline:3px solid var(--flame);outline-offset:3px}
+.compare__range:focus-visible{outline:none}
 .compare__hint{margin:14px 0 0;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted);text-align:center;text-transform:uppercase}
 .on-dark .compare__hint{color:var(--muted-dark)}
 
@@ -231,7 +243,7 @@ p{margin:0 0 1em}
 @media (max-width:620px){.grid--3,.grid--2{grid-template-columns:1fr}}
 .card{background:var(--paper);padding:clamp(24px,3vw,36px)}
 .on-dark .card{background:var(--ink)}
-.card__kicker{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cold);display:block;margin-bottom:16px}
+.card__kicker{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cold);display:block;margin-bottom:16px}
 .on-dark .card__kicker{color:var(--cold-2)}
 .card h3{margin-bottom:10px}
 .card p{margin:0;color:var(--muted);font-size:15.5px}
@@ -261,7 +273,7 @@ p{margin:0 0 1em}
 @media (max-width:860px){.case{grid-template-columns:1fr}}
 .case__shot{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--paper);container-type:inline-size;aspect-ratio:16/11;box-shadow:0 20px 40px -30px rgba(11,26,34,.5)}
 .case__shot .mini{font-size:clamp(8px,3cqw,14px)}
-.case__label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cold);display:block;margin-bottom:14px}
+.case__label{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cold);display:block;margin-bottom:14px}
 .case h3{margin-bottom:12px;font-size:clamp(22px,3vw,30px)}
 .case p{color:var(--muted);font-size:16px}
 .case__specs{list-style:none;margin:22px 0 26px;padding:0;border-top:1px solid var(--line)}
@@ -273,7 +285,7 @@ p{margin:0 0 1em}
 @media (max-width:800px){.prices{grid-template-columns:1fr}}
 .price{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:clamp(26px,3.2vw,40px);position:relative}
 .price--lead{border-color:var(--ink);box-shadow:0 22px 44px -34px rgba(11,26,34,.65)}
-.price__flag{position:absolute;top:-11px;left:clamp(26px,3.2vw,40px);background:var(--ink);color:#fff;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border-radius:2px}
+.price__flag{position:absolute;top:-11px;left:clamp(26px,3.2vw,40px);background:var(--ink);color:#fff;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:2px}
 .price h3{margin-bottom:6px}
 .price__sub{color:var(--muted);font-size:15px;margin:0 0 24px}
 .price__amount{font-family:var(--display);font-weight:800;font-size:clamp(34px,4.4vw,46px);letter-spacing:-.035em;line-height:1;margin:0}
@@ -288,7 +300,7 @@ p{margin:0 0 1em}
 /* ---------- Sammenligningstabel ---------- */
 .table{width:100%;border-collapse:collapse;font-size:15.5px}
 .table th,.table td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-.table thead th{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:400;border-bottom:2px solid var(--ink)}
+.table thead th{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:400;border-bottom:2px solid var(--ink)}
 .table td:first-child{font-weight:600}
 .table .yes{color:var(--cold);font-weight:600}
 .table .no{color:var(--muted)}
@@ -300,7 +312,7 @@ p{margin:0 0 1em}
 .person{background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:clamp(24px,3vw,32px)}
 .person__mark{font-family:var(--display);font-weight:800;font-size:40px;color:var(--flame);line-height:1;margin:0 0 20px}
 .person h3{margin-bottom:6px}
-.person__role{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.person__role{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 .person p{margin:0;color:var(--muted);font-size:15px}
 .offer{border-left:3px solid var(--flame);padding-left:22px}
 .offer p{margin:0}
@@ -319,13 +331,13 @@ p{margin:0 0 1em}
 @media (max-width:860px){.contact{grid-template-columns:1fr}}
 .contact__direct{margin-top:32px;display:grid;gap:14px}
 .contact__direct a{display:flex;align-items:baseline;gap:16px;text-decoration:none;padding-bottom:14px;border-bottom:1px solid var(--line-dark)}
-.contact__direct b{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-dark);min-width:78px;font-weight:400}
+.contact__direct b{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-dark);min-width:78px;font-weight:400}
 .contact__direct span{font-family:var(--display);font-weight:700;font-size:clamp(18px,2.2vw,23px);letter-spacing:-.015em}
 .contact__direct a:hover span{color:var(--flame)}
 
 form.lead-form{background:var(--ink-2);border-radius:var(--r);padding:clamp(24px,3.2vw,38px)}
 .field{margin-bottom:18px}
-.field label{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-dark);margin-bottom:8px}
+.field label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-dark);margin-bottom:8px}
 .field input,.field textarea,.field select{
   width:100%;background:#08151C;border:1px solid var(--line-dark);border-radius:3px;color:var(--paper);
   font-family:var(--body);font-size:16px;padding:13px 14px;transition:border-color .15s ease
@@ -350,9 +362,10 @@ form.lead-form{background:var(--ink-2);border-radius:var(--r);padding:clamp(24px
 .site-footer{background:var(--ink);color:var(--muted-dark);padding-top:clamp(48px,6vw,72px);padding-bottom:32px}
 .site-footer__grid{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:36px;padding-bottom:40px;border-bottom:1px solid var(--line-dark)}
 @media (max-width:760px){.site-footer__grid{grid-template-columns:1fr 1fr}.site-footer__brand{grid-column:1/-1}}
-.site-footer h4{color:var(--paper);font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px}
-.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.site-footer h4{color:var(--paper);font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;margin:0 0 18px}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .site-footer a{text-decoration:none;font-size:15px}
+.site-footer li a{display:inline-block;padding:9px 0}
 .site-footer a:hover{color:var(--paper)}
 .site-footer .logo{color:var(--paper);margin-bottom:16px}
 .site-footer .logo span{color:var(--muted-dark)}
@@ -370,7 +383,8 @@ form.lead-form{background:var(--ink-2);border-radius:var(--r);padding:clamp(24px
    ========================================================= */
 
 /* ---------- Tredje flade: kold flade bryder mørk/lys-rytmen ---------- */
-.on-cold{background:var(--cold-soft);color:var(--ink)}
+/* --muted (4,39:1) er for svag på den lyseblå flade; brug det eksisterende --ink-3 (9,9:1) dér */
+.on-cold{background:var(--cold-soft);color:var(--ink);--muted:var(--ink-3)}
 .on-cold .kicker{color:var(--cold)}
 .on-cold .grid{background:#C2D9E4;border-color:#C2D9E4}
 .on-cold .card{background:var(--cold-soft)}
@@ -427,7 +441,7 @@ form.lead-form{background:var(--ink-2);border-radius:var(--r);padding:clamp(24px
 .render>*{position:relative;z-index:1}
 .render__tag{
   position:absolute;left:clamp(14px,2vw,22px);bottom:clamp(12px,1.8vw,18px);z-index:2;margin:0;
-  font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-dark)
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-dark)
 }
 .render--light .render__tag{color:var(--muted)}
 
@@ -440,19 +454,19 @@ form.lead-form{background:var(--ink-2);border-radius:var(--r);padding:clamp(24px
 @media (max-width:760px){.statband{grid-template-columns:repeat(2,1fr)}}
 .stat{background:var(--ink);padding:clamp(22px,3vw,34px) clamp(16px,2.2vw,26px)}
 .stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,44px);letter-spacing:-.035em;line-height:1;color:var(--paper)}
-.stat span{display:block;margin-top:11px;font-family:var(--mono);font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-dark);line-height:1.5}
+.stat span{display:block;margin-top:11px;font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted-dark);line-height:1.5}
 .stat em{font-style:normal;color:var(--flame)}
 
 /* ---------- Videre herfra: navigation i bunden af hver side ---------- */
 .nextnav{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 @media (max-width:700px){.nextnav{grid-template-columns:1fr}}
-.nextnav a{background:var(--white);padding:clamp(24px,3vw,36px);text-decoration:none;display:block;transition:background .16s ease}
+.nextnav a{background:var(--white);color:var(--ink);padding:clamp(24px,3vw,36px);text-decoration:none;display:block;transition:background .16s ease}
 .nextnav a:hover,.nextnav a:focus-visible{background:var(--cold-soft)}
-.nextnav b{display:block;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--cold);margin-bottom:13px}
+.nextnav b{display:block;font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.18em;text-transform:uppercase;color:var(--cold);margin-bottom:13px}
 .nextnav strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(20px,2.5vw,26px);letter-spacing:-.025em;line-height:1.15;margin-bottom:9px}
 .nextnav p{margin:0;color:var(--muted);font-size:15px}
 .nextnav .arrow{display:inline-block;margin-top:18px;font-family:var(--mono);font-size:19px;color:var(--flame);transition:transform .16s ease}
-.nextnav a:hover .arrow{transform:translateX(6px)}
+@media (hover:hover){.nextnav a:hover .arrow{transform:translateX(6px)}}
 
 /* ---------- På denne side: genvej på de lange sider ---------- */
 .onthispage{position:sticky;top:var(--headerh,57px);z-index:80;background:rgba(245,246,244,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -516,5 +530,8 @@ main [id]{scroll-margin-top:calc(var(--headerh,57px) + 58px)}
   .pagehead__meta{gap:10px 0;flex-direction:column}
   .runstrip{flex-direction:column;align-items:flex-start}
   .runstrip .btn{width:100%;justify-content:center}
-  .compare__hint{font-size:11px}
+  .compare__hint{font-size:12px;letter-spacing:.04em}
+  .table th,.table td{padding:12px 8px}
+  .table th:first-child,.table td:first-child{padding-left:0}
+  .table th:last-child,.table td:last-child{padding-right:0}
 }

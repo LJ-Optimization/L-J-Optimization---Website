@@ -41,14 +41,15 @@ p{margin:0 0 1em}
 .alertbar{background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:14.5px;padding:9px 0;text-align:center}
 
 header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top__inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0}
+.top__inner{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:14px;padding-bottom:14px}
 .brand{display:flex;flex-direction:column;text-decoration:none;line-height:1.1}
 .brand strong{font-family:var(--font-head);font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--brand)}
-.brand small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.brand small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .top nav{display:flex;gap:24px;align-items:center}
 .top nav a{font-size:15px;text-decoration:none;color:var(--muted)}
 .top nav a:hover{color:var(--ink)}
 @media (max-width:820px){.top nav a:not(.call){display:none}}
+.top nav a.call{color:var(--accent-ink)}
 .call{background:var(--accent);color:var(--accent-ink);font-weight:700;padding:11px 18px;border-radius:var(--radius);text-decoration:none;white-space:nowrap;font-size:15px}
 .call:hover{filter:brightness(.94)}
 
@@ -72,6 +73,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);bac
 .hero__card .btn{width:100%;justify-content:center}
 
 section{padding:clamp(48px,6.5vw,88px) 0}
+section[id],main[id]{scroll-margin-top:76px}
 section.soft{background:var(--soft)}
 .head{max-width:60ch;margin-bottom:clamp(28px,4vw,44px)}
 .head span{display:block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:12px}
@@ -99,7 +101,7 @@ section.soft .areas li{background:#fff}
 .steps3 div{padding-top:18px;border-top:3px solid var(--brand)}
 .steps3 h3{margin:10px 0 8px}
 .steps3 p{margin:0;color:var(--muted);font-size:15.5px}
-.steps3 b{font-size:13px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+.steps3 b{font-size:13px;letter-spacing:.14em;color:var(--brand);text-transform:uppercase}
 
 .cta{background:var(--brand);color:#fff;text-align:center}
 .cta h2{margin-bottom:16px}
