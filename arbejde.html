@@ -11,13 +11,81 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('static');</script>
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body data-theme="ink">
 <a class="skip" href="#main">Spring til indhold</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
 
-<header class="site-header">
-  <div class="wrap site-header__inner">
+<!-- Isometriske ikoner. Tegnet i hånden, ét sæt, deles af hele sitet. -->
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-mobil" viewBox="0 0 64 64">
+    <polygon points="46.26,25.5 22.88,39 22.88,44 46.26,30.5" fill="#16323F"/>
+    <polygon points="22.88,39 11.62,32.5 11.62,37.5 22.88,44" fill="#0E2430"/>
+    <polygon points="35,19 46.26,25.5 22.88,39 11.62,32.5" fill="#24485A"/>
+    <polygon points="33.55,21.4 42.1,26.34 24.33,36.6 15.78,31.66" fill="#F5F6F4"/>
+    <polygon points="39.84,27.21 38.28,28.11 30.48,23.61 32.04,22.71" fill="#4E9DBB"/>
+    <polygon points="26.7,33.5 23.92,35.1 18.38,31.9 21.16,30.3" fill="#E2542B"/>
+  </symbol>
+  <symbol id="i-tekst" viewBox="0 0 64 64">
+    <polygon points="48.32,27 27.54,39 27.54,42 48.32,30" fill="#16323F"/>
+    <polygon points="27.54,39 10.22,29 10.22,32 27.54,42" fill="#0E2430"/>
+    <polygon points="31,17 48.32,27 27.54,39 10.22,29" fill="#24485A"/>
+    <polygon points="30.57,20.75 41.83,27.25 40.44,28.05 29.18,21.55" fill="#7FC4DC"/>
+    <polygon points="26.24,23.25 35.33,28.5 33.94,29.3 24.85,24.05" fill="#4E9DBB"/>
+    <polygon points="21.91,25.75 33.17,32.25 31.78,33.05 20.52,26.55" fill="#4E9DBB"/>
+    <polygon points="17.58,28.25 22.34,31 20.95,31.8 16.19,29.05" fill="#E2542B"/>
+  </symbol>
+  <symbol id="i-kort" viewBox="0 0 64 64">
+    <polygon points="56.25,31 32,45 32,49 56.25,35" fill="#16323F"/>
+    <polygon points="32,45 7.75,31 7.75,35 32,49" fill="#0E2430"/>
+    <polygon points="32,17 56.25,31 32,45 7.75,31" fill="#24485A"/>
+    <polygon points="21.61,25 42.39,37 41.01,37.8 20.22,25.8" fill="#4E9DBB"/>
+    <polygon points="42.39,25 21.61,37 22.99,37.8 43.78,25.8" fill="#4E9DBB"/>
+    <ellipse cx="32" cy="31.5" rx="5.5" ry="2.8" fill="#0B1A22" opacity="0.2"/>
+    <polygon points="26.8,22.2 37.2,22.2 32,31" fill="#B93D18"/>
+    <circle cx="32" cy="18.5" r="6.5" fill="#F0764F"/>
+    <circle cx="32" cy="18.5" r="2.6" fill="#F5F6F4"/>
+  </symbol>
+  <symbol id="i-kuvert" viewBox="0 0 64 64">
+    <polygon points="48.78,30 33.19,39 33.19,45 48.78,36" fill="#16323F"/>
+    <polygon points="33.19,39 12.41,27 12.41,33 33.19,45" fill="#0E2430"/>
+    <polygon points="28,18 48.78,30 33.19,39 12.41,27" fill="#24485A"/>
+    <polygon points="28,18 48.78,30 30.6,28.5" fill="#3E7189"/>
+    <g stroke="#0E2430" stroke-width="1.1" fill="none" stroke-linejoin="round">
+      <path d="M28,18 L30.6,28.5 L48.78,30"/>
+      <path d="M12.41,27 L30.6,28.5 L33.19,39"/>
+    </g>
+    <circle cx="47" cy="15" r="6" fill="#E2542B"/>
+    <circle cx="47" cy="15" r="2.4" fill="#F5F6F4"/>
+  </symbol>
+  <symbol id="i-billeder" viewBox="0 0 64 64">
+    <polygon points="53.32,23 36,33 36,36 53.32,26" fill="#122B36"/>
+    <polygon points="36,33 18.68,23 18.68,26 36,36" fill="#0B1F29"/>
+    <polygon points="36,13 53.32,23 36,33 18.68,23" fill="#1B3B4A"/>
+    <polygon points="46.32,30 29,40 29,43 46.32,33" fill="#16323F"/>
+    <polygon points="29,40 11.68,30 11.68,33 29,43" fill="#0E2430"/>
+    <polygon points="29,20 46.32,30 29,40 11.68,30" fill="#24485A"/>
+    <polygon points="29,22.5 41.99,30 29,37.5 16.01,30" fill="#DCE7EB"/>
+    <circle cx="29" cy="26" r="2.2" fill="#E2542B"/>
+    <polygon points="19.47,29.5 30.3,28.25 29,35.5" fill="#2E7F9E"/>
+  </symbol>
+  <symbol id="i-drift" viewBox="0 0 64 64">
+    <polygon points="46.72,28.5 32,37 32,48 46.72,39.5" fill="#16323F"/>
+    <polygon points="32,37 17.28,28.5 17.28,39.5 32,48" fill="#0E2430"/>
+    <polygon points="32,20 46.72,28.5 32,37 17.28,28.5" fill="#24485A"/>
+    <path d="M32,16.5 L32,20" stroke="#4E9DBB" stroke-width="1.4" stroke-dasharray="2 2"/>
+    <polygon points="42.39,8 32,14 32,16.5 42.39,10.5" fill="#4E9DBB"/>
+    <polygon points="32,14 21.61,8 21.61,10.5 32,16.5" fill="#2E7F9E"/>
+    <polygon points="32,2 42.39,8 32,14 21.61,8" fill="#7FC4DC"/>
+    <path d="M27,8.5 L30.4,11.4 L37.5,5.6" fill="none" stroke="#E2542B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="site-header" data-stuck="false">
+  <div class="site-header__inner">
     <a class="logo" href="index.html">L<b>&amp;</b>J Optimization <span>I/S</span></a>
     <button class="burger" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="hovedmenu"><i></i></button>
     <nav class="nav" id="hovedmenu" aria-label="Hovedmenu">
@@ -32,76 +100,67 @@
 
 <main id="main">
 
-  <section class="pagehead on-dark blueprint">
+  <section class="pagehead blueprint" data-theme="ink" data-pass="out">
+    <div class="orb" style="width:720px;height:720px;right:-14%;top:-24%" aria-hidden="true"></div>
+    <svg class="pagehead__art" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-billeder"></use></svg>
     <div class="wrap">
-      <span class="kicker">Arbejde</span>
-      <h1>To sider,<br>du kan åbne og prøve</h1>
-      <p class="lead" style="margin-top:24px">De fleste bureauer viser skærmbilleder. Vi har bygget to komplette sider og lagt dem live, så du selv kan trykke rundt på dem. Virksomhederne er opdigtede — arbejdet er ikke.</p>
-      <p class="pagehead__meta"><span><b>2</b> sider, live</span><span><b>0</b> linjer JavaScript</span><span><b>1</b> stylesheet deler dem begge</span></p>
+      <div class="pagehead__body">
+        <span class="kicker ">Arbejde</span>
+        <h1 data-split>To sider,<br>du kan åbne og prøve</h1>
+        <p class="lead rv">De fleste bureauer viser skærmbilleder. Vi har bygget to komplette sider og lagt dem live, så du selv kan trykke rundt på dem. Virksomhederne er opdigtede — arbejdet er ikke.</p>
+        <p class="pagehead__meta rv" style="--i:1"><span><b>2</b> sider, live</span><span><b>0</b> linjer JavaScript</span><span><b>1</b> stylesheet deler dem begge</span></p>
+      </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="sec" data-theme="paper">
     <div class="wrap cases">
 
-      <article class="case reveal">
+      <article class="case rv" data-pass>
         <div class="case__shot" aria-hidden="true">
-          <div class="mini mini--new">
+          <div class="mini">
             <div class="mini__bar"><span class="mini__dots"><i></i><i></i><i></i></span> nordvestvvs.dk</div>
             <div class="mini__body">
-              <div class="new-top"><span class="new-logo" style="color:#123A5C">NORDVEST VVS</span><span class="new-call" style="background:#F5A623;color:#1A1204">Ring 12 34 56 78</span></div>
-              <div class="new-hero" style="background:#123A5C;color:#fff">
-                <h4>Akut VVS i København — vi rykker i dag</h4>
-                <p style="color:rgba(255,255,255,.8)">Utæt rør, kold radiator eller et toilet der løber? Ring, så aftaler vi et tidspunkt med det samme.</p>
-                <div class="new-btns"><span style="background:#F5A623;color:#1A1204">Ring nu</span><span style="border-color:rgba(255,255,255,.4);color:#fff">Skriv til os</span></div>
+              <div class="case__page">
+                <div class="new-top"><span class="new-logo" style="color:#123A5C">NORDVEST VVS</span><span class="new-call" style="background:#F5A623;color:#1A1204">Ring 12 34 56 78</span></div>
+                <div class="new-hero" style="background:#123A5C;color:#fff"><h4>Akut VVS i København — vi rykker i dag</h4><p style="color:rgba(255,255,255,.8)">Utæt rør, kold radiator eller et toilet der løber? Ring, så aftaler vi et tidspunkt med det samme.</p><div class="new-btns"><span style="background:#F5A623;color:#1A1204">Ring nu</span><span style="border-color:rgba(255,255,255,.4);color:#fff">Skriv til os</span></div></div>
+                <div class="new-chips"><i>Døgnvagt</i><i>Autoriseret</i><i>Fast pris</i></div>
+                <div class="mini__more"><div><b>Akut og vandskade</b><span>Udkald fra 950 kr.</span></div><div><b>Varme og fjernvarme</b><span>Tjek fra 1.400 kr.</span></div><div><b>Køkken og hvidevarer</b><span>Fra 1.100 kr.</span></div></div>
               </div>
-              <div class="new-chips"><i>Døgnvagt</i><i>Autoriseret</i><i>Fast pris</i></div>
             </div>
           </div>
         </div>
-        <div>
+        <div class="case__body">
           <span class="case__label">Demo · VVS &amp; blik</span>
           <h3>Nordvest VVS &amp; Blik</h3>
           <p>En VVS'er, der lever af akutopgaver, har ét problem: folk ringer, mens de står i vand til anklerne. Siden er bygget om det. Nummeret er klæbet fast øverst, svartiderne står tidligt, og priserne er nævnt ved navn, så ingen behøver spørge først.</p>
-          <ul class="case__specs">
-            <li>Type <b>Én side, akut-fokus</b></li>
-            <li>Sidens egen kode <b>5 KB gzippet</b></li>
-            <li>JavaScript <b>Ingen</b></li>
-            <li>Signatur <b>Døgnvagt-bånd og svartider</b></li>
-          </ul>
+          <ul class="case__specs"><li>Type <b>Én side, akut-fokus</b></li><li>Sidens egen kode <b>5 KB gzippet</b></li><li>JavaScript <b>Ingen</b></li><li>Signatur <b>Døgnvagt-bånd og svartider</b></li></ul>
           <div class="btns">
-            <a class="btn btn--primary" href="demo-vvs.html">Åbn demoen</a>
+            <a class="btn btn--primary" href="demo-vvs.html">Åbn demoen <span class="arr">→</span></a>
           </div>
         </div>
       </article>
-
-      <article class="case reveal">
+      <article class="case case--flip rv" data-pass>
         <div class="case__shot" aria-hidden="true">
-          <div class="mini mini--new">
+          <div class="mini">
             <div class="mini__bar"><span class="mini__dots"><i></i><i></i><i></i></span> holmel.dk</div>
             <div class="mini__body">
-              <div class="new-top"><span class="new-logo" style="text-transform:uppercase;letter-spacing:-.04em">Holm El</span><span class="new-call" style="background:#FFD100;color:#14161A">Ring 23 45 67 89</span></div>
-              <div class="new-hero" style="background:#14161A;color:#fff">
-                <h4>Elektriker på Vestegnen, der tager telefonen</h4>
-                <p style="color:rgba(255,255,255,.75)">Ladestander, ny eltavle eller en stikkontakt der skal flyttes. Vi giver dig et tidspunkt, og vi holder det.</p>
-                <div class="new-btns"><span style="background:#FFD100;color:#14161A">Ring nu</span><span style="border-color:rgba(255,255,255,.35);color:#fff">Få et tilbud</span></div>
+              <div class="case__page">
+                <div class="new-top"><span class="new-logo" style="text-transform:uppercase;letter-spacing:-.04em">Holm El</span><span class="new-call" style="background:#FFD100;color:#14161A">Ring 23 45 67 89</span></div>
+                <div class="new-hero" style="background:#14161A;color:#fff"><h4>Elektriker på Vestegnen, der tager telefonen</h4><p style="color:rgba(255,255,255,.75)">Ladestander, ny eltavle eller en stikkontakt der skal flyttes. Vi giver dig et tidspunkt, og vi holder det.</p><div class="new-btns"><span style="background:#FFD100;color:#14161A">Ring nu</span><span style="border-color:rgba(255,255,255,.35);color:#fff">Få et tilbud</span></div></div>
+                <div class="new-chips"><i>Ladestandere</i><i>Eltavler</i><i>El-tjek</i></div>
+                <div class="mini__more"><div><b>Ladestandere</b><span>Fra 6.500 kr.</span></div><div><b>Eltavler</b><span>Fra 9.800 kr.</span></div><div><b>Fejlfinding</b><span>Første time 795 kr.</span></div></div>
               </div>
-              <div class="new-chips"><i>Ladestandere</i><i>Eltavler</i><i>El-tjek</i></div>
             </div>
           </div>
         </div>
-        <div>
+        <div class="case__body">
           <span class="case__label">Demo · Elektriker</span>
           <h3>Holm El</h3>
           <p>En elektriker sælger sjældent på hastværk — han sælger på tillid og på pris. Derfor står timeprisen direkte på siden, og de tre store opgaver (ladestander, eltavle, el-tjek) har hver deres pris. Ingen skal ringe for at få lov at vide, hvad noget koster.</p>
-          <ul class="case__specs">
-            <li>Type <b>Én side, pris-fokus</b></li>
-            <li>Sidens egen kode <b>5 KB gzippet</b></li>
-            <li>JavaScript <b>Ingen</b></li>
-            <li>Signatur <b>Priser nævnt ved navn</b></li>
-          </ul>
+          <ul class="case__specs"><li>Type <b>Én side, pris-fokus</b></li><li>Sidens egen kode <b>5 KB gzippet</b></li><li>JavaScript <b>Ingen</b></li><li>Signatur <b>Priser nævnt ved navn</b></li></ul>
           <div class="btns">
-            <a class="btn btn--primary" href="demo-el.html">Åbn demoen</a>
+            <a class="btn btn--primary" href="demo-el.html">Åbn demoen <span class="arr">→</span></a>
           </div>
         </div>
       </article>
@@ -109,19 +168,21 @@
     </div>
   </section>
 
-  <!-- ÉT STYLESHEET — 3D-RENDER -->
-  <section class="section on-cold">
+  <!-- ÉT STYLESHEET -->
+  <section class="sec" data-theme="cold">
     <div class="wrap">
-      <div class="split">
-        <div class="split__body">
+      <div class="head head--split">
+        <div>
           <span class="kicker">Det der ikke kan ses</span>
-          <h2>Samme ark, to sider der ikke ligner hinanden</h2>
-          <p class="lead">De to demoer deler nøjagtig den samme CSS-fil. Forskellen er otte variabler: to farver, en skriftstørrelse, en hjørneradius. Resten er identisk.</p>
-          <p class="lead">Det er derfor, vi kan bygge en side på under en uge uden at genbruge det samme udseende. Og det er derfor, en fejl på en knap bliver rettet ét sted — hvorefter alle vores kunder har fået rettelsen.</p>
+          <h2 data-split>Samme ark, to sider der ikke ligner hinanden</h2>
         </div>
+        <div class="rv">
+          <p class="lead">De to demoer deler nøjagtig den samme CSS-fil. Forskellen er otte variabler: to farver, en skriftstørrelse, en hjørneradius. Resten er identisk.</p>
+        </div>
+      </div>
 
-        <div class="render render--light">
-          <svg viewBox="0 0 700 495" role="img" aria-label="Isometrisk tegning: to forskellige hjemmesider svæver over det samme stylesheet, som indeholder otte farvevariabler.">
+      <div class="render rv rv--scale">
+        <svg viewBox="0 0 700 495" role="img" aria-label="Isometrisk tegning: to forskellige hjemmesider svæver over det samme stylesheet, som indeholder otte farvevariabler.">
             <defs>
               <radialGradient id="ly-fade" cx="0.5" cy="0.5" r="0.55">
                 <stop offset="0.25" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
@@ -217,34 +278,50 @@
             <text x="528" y="355" font-family="'IBM Plex Mono',monospace" font-size="11.5" letter-spacing="1.8" fill="#56707C">ÉT ARK</text>
             <text x="528" y="378" font-family="Archivo,sans-serif" font-size="19" font-weight="800" letter-spacing="-0.4" fill="#0B1A22">site.css</text>
           </svg>
-          <p class="render__tag">Skitse · otte variabler skiller de to sider ad</p>
+        <p class="render__tag">Skitse · otte variabler skiller de to sider ad</p>
+      </div>
+
+      <div class="play rv">
+        <div class="play__prev" aria-hidden="true">
+          <div class="play__site">
+            <div class="play__top"><b>NORDVEST VVS</b><i>Ring 12 34 56 78</i></div>
+            <div class="play__hero"><h4>Akut VVS i København — vi rykker i dag</h4><p>Utæt rør, kold radiator eller et toilet der løber? Ring, så aftaler vi et tidspunkt med det samme.</p><span class="play__btn">Ring nu</span></div>
+            <div class="play__cards"><div><b>Akut</b>Utæt rør</div><div><b>Varme</b>Fjernvarme</div><div><b>Bad</b>Fast pris</div></div>
+          </div>
         </div>
+        <fieldset class="play__ctl">
+          <legend>Prøv det selv: skift variablerne</legend>
+          <label class="play__opt"><input type="radio" name="pal" value="vvs" checked><span class="play__sw"><i style="background:#123A5C"></i><i style="background:#F5A623"></i></span><span><b>Nordvest VVS</b><small>navy · rav · rund</small></span></label>
+          <label class="play__opt"><input type="radio" name="pal" value="el"><span class="play__sw"><i style="background:#14161A"></i><i style="background:#FFD100"></i></span><span><b>Holm El</b><small>sort · gul · skarp</small></span></label>
+          <label class="play__opt"><input type="radio" name="pal" value="lj"><span class="play__sw"><i style="background:#0B1A22"></i><i style="background:#E2542B"></i></span><span><b>L&amp;J Optimization</b><small>blæk · flamme · blød</small></span></label>
+          <p class="play__vars"><span><i style="background:var(--c1)"></i>farve 1</span><span><i style="background:var(--c2)"></i>farve 2</span><span><i style="background:var(--c4)"></i>baggrund</span><span><i style="background:var(--c5)"></i>kort</span></p>
+        </fieldset>
       </div>
     </div>
   </section>
 
-  <section class="section on-dark">
+  <section class="sec" data-theme="ink">
     <div class="wrap">
-      <div class="section__head section__head--split reveal">
+      <div class="head head--split">
         <div>
           <span class="kicker">Hvad du får ud af det</span>
-          <h2>Tre ting, der følger med måden at bygge på</h2>
+          <h2 data-split>Tre ting, der følger med måden at bygge på</h2>
         </div>
-        <p class="lead">Ikke funktioner vi har sat på en liste, men konsekvenser af, at siden er lavet i hånden og ikke klikket sammen.</p>
+        <p class="lead rv">Ikke funktioner vi har sat på en liste, men konsekvenser af, at siden er lavet i hånden og ikke klikket sammen.</p>
       </div>
-      <div class="grid grid--3 reveal">
-        <article class="card">
-          <span class="card__kicker">Vedligehold</span>
+      <div class="cardgrid cardgrid--3">
+        <article class="gcard gcard--tall rv" style="--i:0" data-tilt>
+          <span class="gcard__k">Vedligehold</span>
           <h3>Én rettelse, alle sider</h3>
           <p>Finder vi en fejl på en knap, bliver den rettet ét sted. Vores kunder får forbedringen uden at bede om den.</p>
         </article>
-        <article class="card">
-          <span class="card__kicker">Ejerskab</span>
+        <article class="gcard gcard--tall rv" style="--i:1" data-tilt>
+          <span class="gcard__k">Ejerskab</span>
           <h3>Du kan tage siden med</h3>
           <p>Der er ingen platform at hænge fast i. To filer og et domæne — det kan flyttes til hvem som helst på en eftermiddag.</p>
         </article>
-        <article class="card">
-          <span class="card__kicker">Hastighed</span>
+        <article class="gcard gcard--tall rv" style="--i:2" data-tilt>
+          <span class="gcard__k">Hastighed</span>
           <h3>Intet at vente på</h3>
           <p>Ingen database, ingen sidebygger, ingen cookiebanner. Siden er bygget færdig, før nogen besøger den.</p>
         </article>
@@ -252,37 +329,42 @@
     </div>
   </section>
 
-  <section class="section section--sm">
+  <section class="sec sec--sm" data-theme="ink">
     <div class="wrap">
-      <div class="nextnav reveal">
-        <a href="ydelser.html">
+      <div class="nextnav">
+        <a class="rv" style="--i:0" href="ydelser.html">
           <b>Videre herfra</b>
           <strong>Hvad er med i en side?</strong>
           <p>De seks ting der afgør om en håndværkerside virker — og listen over det, vi siger nej til.</p>
-          <span class="arrow">→</span>
+          <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a href="priser.html">
+        <a class="rv" style="--i:1" href="priser.html">
           <b>Eller spring til</b>
           <strong>Hvad koster det?</strong>
           <p>Faste priser, tilvalg og det med småt. Ingen "kontakt os for et tilbud".</p>
-          <span class="arrow">→</span>
+          <span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section blueprint on-dark">
-    <div class="wrap endcta reveal">
+  <section class="sec endcta" data-theme="ink">
+    <div class="orb" style="width:760px;height:760px;left:50%;top:-8%;margin-left:-380px" aria-hidden="true"></div>
+    <div class="orb orb--flame" style="width:520px;height:520px;right:-6%;bottom:-14%;animation-delay:-6s" aria-hidden="true"></div>
+    <div class="wrap endcta__in">
       <span class="kicker">Næste skridt</span>
-      <h2>Skal vi bygge din?</h2>
-      <p class="lead">Fortæl kort, hvad du laver og hvor. Så vender vi tilbage inden for en hverdag med et forslag og en fast pris.</p>
-      <div class="btns"><a class="btn btn--primary" href="kontakt.html">Få et fast tilbud</a></div>
+      <h2 data-split>Skal vi bygge din?</h2>
+      <p class="lead rv">Fortæl kort, hvad du laver og hvor. Så vender vi tilbage inden for en hverdag med et forslag og en fast pris.</p>
+      <div class="btns rv" style="--i:1">
+        <a class="btn btn--primary btn--lg" data-magnet href="kontakt.html">Få et fast tilbud <span class="arr">→</span></a>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer" data-theme="ink">
+  <div class="site-footer__word" aria-hidden="true">L&amp;J</div>
   <div class="wrap">
     <div class="site-footer__grid">
       <div class="site-footer__brand">

@@ -10,16 +10,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('static');</script>
 <link rel="stylesheet" href="site.css">
 </head>
-<body class="on-dark" style="min-height:100vh;display:flex;align-items:center">
-<main class="wrap" style="padding-top:60px;padding-bottom:60px">
-  <span class="kicker">Fejl 404</span>
-  <h1>Den side er der ikke</h1>
-  <p class="lead" style="margin-top:22px">Enten er linket forkert, eller også har vi flyttet noget uden at rydde ordentligt op. Det sidste ville være pinligt, så sig endelig til.</p>
-  <div class="btns" style="margin-top:32px">
-    <a class="btn btn--primary" href="index.html">Tilbage til forsiden</a>
-    <a class="btn btn--ghost" href="kontakt.html">Sig hvad du ledte efter</a>
+<body data-theme="ink">
+<a class="skip" href="#main">Spring til indhold</a>
+<main id="main" class="lost" data-theme="ink">
+  <div class="orb" style="width:760px;height:760px;right:-14%;top:-24%" aria-hidden="true"></div>
+  <div class="orb orb--flame" style="width:480px;height:480px;left:-8%;bottom:-18%;animation-delay:-5s" aria-hidden="true"></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <p class="lost__no" aria-hidden="true">404</p>
+    <span class="kicker">Fejl 404</span>
+    <h1 style="font-size:clamp(38px,6vw,84px)">Den side er der ikke</h1>
+    <p class="lead" style="margin-top:24px">Enten er linket forkert, eller også har vi flyttet noget uden at rydde ordentligt op. Det sidste ville være pinligt, så sig endelig til.</p>
+    <div class="btns" style="margin-top:36px">
+      <a class="btn btn--primary btn--lg" href="index.html">Tilbage til forsiden <span class="arr">→</span></a>
+      <a class="btn btn--ghost btn--lg" href="kontakt.html">Sig hvad du ledte efter</a>
+    </div>
   </div>
 </main>
 </body>

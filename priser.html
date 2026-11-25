@@ -11,13 +11,81 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('static');</script>
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body data-theme="ink">
 <a class="skip" href="#main">Spring til indhold</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
 
-<header class="site-header">
-  <div class="wrap site-header__inner">
+<!-- Isometriske ikoner. Tegnet i hånden, ét sæt, deles af hele sitet. -->
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-mobil" viewBox="0 0 64 64">
+    <polygon points="46.26,25.5 22.88,39 22.88,44 46.26,30.5" fill="#16323F"/>
+    <polygon points="22.88,39 11.62,32.5 11.62,37.5 22.88,44" fill="#0E2430"/>
+    <polygon points="35,19 46.26,25.5 22.88,39 11.62,32.5" fill="#24485A"/>
+    <polygon points="33.55,21.4 42.1,26.34 24.33,36.6 15.78,31.66" fill="#F5F6F4"/>
+    <polygon points="39.84,27.21 38.28,28.11 30.48,23.61 32.04,22.71" fill="#4E9DBB"/>
+    <polygon points="26.7,33.5 23.92,35.1 18.38,31.9 21.16,30.3" fill="#E2542B"/>
+  </symbol>
+  <symbol id="i-tekst" viewBox="0 0 64 64">
+    <polygon points="48.32,27 27.54,39 27.54,42 48.32,30" fill="#16323F"/>
+    <polygon points="27.54,39 10.22,29 10.22,32 27.54,42" fill="#0E2430"/>
+    <polygon points="31,17 48.32,27 27.54,39 10.22,29" fill="#24485A"/>
+    <polygon points="30.57,20.75 41.83,27.25 40.44,28.05 29.18,21.55" fill="#7FC4DC"/>
+    <polygon points="26.24,23.25 35.33,28.5 33.94,29.3 24.85,24.05" fill="#4E9DBB"/>
+    <polygon points="21.91,25.75 33.17,32.25 31.78,33.05 20.52,26.55" fill="#4E9DBB"/>
+    <polygon points="17.58,28.25 22.34,31 20.95,31.8 16.19,29.05" fill="#E2542B"/>
+  </symbol>
+  <symbol id="i-kort" viewBox="0 0 64 64">
+    <polygon points="56.25,31 32,45 32,49 56.25,35" fill="#16323F"/>
+    <polygon points="32,45 7.75,31 7.75,35 32,49" fill="#0E2430"/>
+    <polygon points="32,17 56.25,31 32,45 7.75,31" fill="#24485A"/>
+    <polygon points="21.61,25 42.39,37 41.01,37.8 20.22,25.8" fill="#4E9DBB"/>
+    <polygon points="42.39,25 21.61,37 22.99,37.8 43.78,25.8" fill="#4E9DBB"/>
+    <ellipse cx="32" cy="31.5" rx="5.5" ry="2.8" fill="#0B1A22" opacity="0.2"/>
+    <polygon points="26.8,22.2 37.2,22.2 32,31" fill="#B93D18"/>
+    <circle cx="32" cy="18.5" r="6.5" fill="#F0764F"/>
+    <circle cx="32" cy="18.5" r="2.6" fill="#F5F6F4"/>
+  </symbol>
+  <symbol id="i-kuvert" viewBox="0 0 64 64">
+    <polygon points="48.78,30 33.19,39 33.19,45 48.78,36" fill="#16323F"/>
+    <polygon points="33.19,39 12.41,27 12.41,33 33.19,45" fill="#0E2430"/>
+    <polygon points="28,18 48.78,30 33.19,39 12.41,27" fill="#24485A"/>
+    <polygon points="28,18 48.78,30 30.6,28.5" fill="#3E7189"/>
+    <g stroke="#0E2430" stroke-width="1.1" fill="none" stroke-linejoin="round">
+      <path d="M28,18 L30.6,28.5 L48.78,30"/>
+      <path d="M12.41,27 L30.6,28.5 L33.19,39"/>
+    </g>
+    <circle cx="47" cy="15" r="6" fill="#E2542B"/>
+    <circle cx="47" cy="15" r="2.4" fill="#F5F6F4"/>
+  </symbol>
+  <symbol id="i-billeder" viewBox="0 0 64 64">
+    <polygon points="53.32,23 36,33 36,36 53.32,26" fill="#122B36"/>
+    <polygon points="36,33 18.68,23 18.68,26 36,36" fill="#0B1F29"/>
+    <polygon points="36,13 53.32,23 36,33 18.68,23" fill="#1B3B4A"/>
+    <polygon points="46.32,30 29,40 29,43 46.32,33" fill="#16323F"/>
+    <polygon points="29,40 11.68,30 11.68,33 29,43" fill="#0E2430"/>
+    <polygon points="29,20 46.32,30 29,40 11.68,30" fill="#24485A"/>
+    <polygon points="29,22.5 41.99,30 29,37.5 16.01,30" fill="#DCE7EB"/>
+    <circle cx="29" cy="26" r="2.2" fill="#E2542B"/>
+    <polygon points="19.47,29.5 30.3,28.25 29,35.5" fill="#2E7F9E"/>
+  </symbol>
+  <symbol id="i-drift" viewBox="0 0 64 64">
+    <polygon points="46.72,28.5 32,37 32,48 46.72,39.5" fill="#16323F"/>
+    <polygon points="32,37 17.28,28.5 17.28,39.5 32,48" fill="#0E2430"/>
+    <polygon points="32,20 46.72,28.5 32,37 17.28,28.5" fill="#24485A"/>
+    <path d="M32,16.5 L32,20" stroke="#4E9DBB" stroke-width="1.4" stroke-dasharray="2 2"/>
+    <polygon points="42.39,8 32,14 32,16.5 42.39,10.5" fill="#4E9DBB"/>
+    <polygon points="32,14 21.61,8 21.61,10.5 32,16.5" fill="#2E7F9E"/>
+    <polygon points="32,2 42.39,8 32,14 21.61,8" fill="#7FC4DC"/>
+    <path d="M27,8.5 L30.4,11.4 L37.5,5.6" fill="none" stroke="#E2542B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="site-header" data-stuck="false">
+  <div class="site-header__inner">
     <a class="logo" href="index.html">L<b>&amp;</b>J Optimization <span>I/S</span></a>
     <button class="burger" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="hovedmenu"><i></i></button>
     <nav class="nav" id="hovedmenu" aria-label="Hovedmenu">
@@ -32,12 +100,16 @@
 
 <main id="main">
 
-  <section class="pagehead on-dark blueprint">
+  <section class="pagehead blueprint" data-theme="ink" data-pass="out">
+    <div class="orb" style="width:720px;height:720px;right:-14%;top:-24%" aria-hidden="true"></div>
+    <svg class="pagehead__art" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-kort"></use></svg>
     <div class="wrap">
-      <span class="kicker kicker--flame">Priser</span>
-      <h1>Du kender prisen,<br>før vi går i gang</h1>
-      <p class="lead" style="margin-top:24px">Vi afregner ikke i timer. Du får en fast pris på skrift, og den holder — også hvis vi bruger længere tid, end vi regnede med. Det er vores problem, ikke dit.</p>
-      <p class="pagehead__meta"><span><b>Fast pris</b> aftalt på forhånd</span><span><b>Ingen</b> bindingsperiode</span><span><b>Alle priser</b> ekskl. moms</span></p>
+      <div class="pagehead__body">
+        <span class="kicker kicker--flame">Priser</span>
+        <h1 data-split>Du kender prisen,<br>før vi går i gang</h1>
+        <p class="lead rv">Vi afregner ikke i timer. Du får en fast pris på skrift, og den holder — også hvis vi bruger længere tid, end vi regnede med. Det er vores problem, ikke dit.</p>
+        <p class="pagehead__meta rv" style="--i:1"><span><b>Fast pris</b> aftalt på forhånd</span><span><b>Ingen</b> bindingsperiode</span><span><b>Alle priser</b> ekskl. moms</span></p>
+      </div>
     </div>
   </section>
 
@@ -51,13 +123,13 @@
     </div>
   </nav>
 
-  <section class="section" id="pakker">
+  <section class="sec" id="pakker" data-theme="paper">
     <div class="wrap">
-      <div class="prices reveal">
-        <article class="price">
+      <div class="prices">
+        <article class="price rv" style="--i:0" data-tilt>
           <h3>Én side</h3>
           <p class="price__sub">Til dig, der får opgaverne over telefonen og bare mangler noget ordentligt at henvise til.</p>
-          <p class="price__amount">6.900 kr.</p>
+          <p class="price__amount"><span data-count="6900">6.900</span><small>kr.</small></p>
           <p class="price__unit">Engangsbeløb · ekskl. moms</p>
           <ul>
             <li>Forside med ydelser, område og kontakt</li>
@@ -70,11 +142,11 @@
           <a class="btn btn--ghost btn--wide" href="kontakt.html">Få et tilbud</a>
         </article>
 
-        <article class="price price--lead">
+        <article class="price price--lead rv" style="--i:1" data-tilt>
           <span class="price__flag">Vores anbefaling</span>
           <h3>Hele butikken</h3>
           <p class="price__sub">Til dig med flere fagområder, der gerne vil findes på hver enkelt af dem.</p>
-          <p class="price__amount">11.900 kr.</p>
+          <p class="price__amount"><span data-count="11900">11.900</span><small>kr.</small></p>
           <p class="price__unit">Engangsbeløb · ekskl. moms</p>
           <ul>
             <li>Alt fra "Én side"</li>
@@ -84,11 +156,11 @@
             <li>Opsætning til lokal søgning i dine bydele</li>
             <li>Enkel statistik uden cookiebanner</li>
           </ul>
-          <a class="btn btn--primary btn--wide" href="kontakt.html">Få et tilbud</a>
+          <a class="btn btn--primary btn--wide" href="kontakt.html">Få et tilbud <span class="arr">→</span></a>
         </article>
       </div>
 
-      <div class="runstrip reveal">
+      <div class="runstrip rv">
         <p><b>Drift: 149 kr./md.</b> &nbsp; Hosting, sikker forbindelse, backup, overvågning og små rettelser undervejs. Månedsvis betaling, en måneds opsigelse — og du tager siden med dig, hvis du går.</p>
         <a class="btn btn--ghost" href="#faq">Læs det med småt</a>
       </div>
@@ -96,126 +168,131 @@
   </section>
 
   <!-- TILVALG -->
-  <section class="section on-cold" id="tilvalg">
+  <section class="sec" id="tilvalg" data-theme="cold">
     <div class="wrap">
-      <div class="section__head section__head--split reveal">
+      <div class="head head--split">
         <div>
           <span class="kicker">Tilvalg</span>
-          <h2>Kun hvis du har brug for det</h2>
+          <h2 data-split>Kun hvis du har brug for det</h2>
         </div>
-        <p class="lead">Intet af det her er nødvendigt for at komme godt fra start. Det står her, så du kender prisen, hvis du senere får brug for det.</p>
+        <p class="lead rv">Intet af det her er nødvendigt for at komme godt fra start. Det står her, så du kender prisen, hvis du senere får brug for det.</p>
       </div>
-      <div class="table-scroll reveal">
+      <div class="table-scroll rv">
         <table class="table">
           <thead>
             <tr><th scope="col">Tilvalg</th><th scope="col">Pris</th><th scope="col">Hvornår giver det mening?</th></tr>
           </thead>
           <tbody>
-            <tr>
+            <tr style="--r:0">
               <td>Ekstra side</td>
               <td>1.400 kr.</td>
               <td>Når du får et nyt fagområde, du gerne vil findes på.</td>
             </tr>
-            <tr>
+            <tr style="--r:1">
               <td>Fotodag med os</td>
               <td>2.500 kr.</td>
               <td>Har du ingen brugbare billeder, kører vi med en dag og tager dem.</td>
             </tr>
-            <tr>
+            <tr style="--r:2">
               <td>Tekst til Google-profil</td>
               <td>900 kr.</td>
               <td>Hvis profilen skal bruges aktivt med opslag og svar på anmeldelser.</td>
             </tr>
-            <tr>
+            <tr style="--r:3">
               <td>Flytning af gammelt domæne</td>
-              <td class="yes">Gratis</td>
+              <td class="yes"><b>Gratis</b></td>
               <td>Altid. Vi tager os af det, uanset hvor rodet det ser ud.</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="small reveal" style="margin-top:26px;max-width:70ch">Domænet (fx dinvirksomhed.dk) køber du selv i dit eget navn — typisk under 100 kr. om året. Så er det dit, uanset hvad der sker med os. Vi hjælper med opsætningen uden beregning.</p>
+      <p class="small rv" style="margin-top:30px;max-width:70ch">Domænet (fx dinvirksomhed.dk) køber du selv i dit eget navn — typisk under 100 kr. om året. Så er det dit, uanset hvad der sker med os. Vi hjælper med opsætningen uden beregning.</p>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section" id="faq">
+  <section class="sec" id="faq" data-theme="ink">
     <div class="wrap">
-      <div class="section__head section__head--split reveal">
+      <div class="head head--split">
         <div>
           <span class="kicker">Det med småt</span>
-          <h2>Sagt højt, så du ikke skal spørge</h2>
+          <h2 data-split>Sagt højt, så du ikke skal spørge</h2>
         </div>
-        <p class="lead">De otte spørgsmål vi oftest får stillet i telefonen. Svarene er de samme, uanset hvem der spørger.</p>
+        <p class="lead rv">De otte spørgsmål vi oftest får stillet i telefonen. Svarene er de samme, uanset hvem der spørger.</p>
       </div>
-      <div class="faq reveal">
+      <div class="faq rv">
         <details open>
           <summary>Hvad hvis I bruger længere tid end regnet med?</summary>
-          <p>Så er det vores problem. Prisen står i tilbuddet, og den ændrer sig ikke, medmindre du beder om noget, vi ikke havde aftalt. Så siger vi det, før vi går i gang — aldrig bagefter på fakturaen.</p>
+          <div class="faq__a"><p>Så er det vores problem. Prisen står i tilbuddet, og den ændrer sig ikke, medmindre du beder om noget, vi ikke havde aftalt. Så siger vi det, før vi går i gang — aldrig bagefter på fakturaen.</p></div>
         </details>
         <details>
           <summary>Hvornår skal jeg betale?</summary>
-          <p>Halvdelen når vi starter, resten når siden er live og du har sagt god for den. Otte dages betaling. Er du ikke tilfreds med udkastet, kan du stoppe efter første runde og kun betale det halve.</p>
+          <div class="faq__a"><p>Halvdelen når vi starter, resten når siden er live og du har sagt god for den. Otte dages betaling. Er du ikke tilfreds med udkastet, kan du stoppe efter første runde og kun betale det halve.</p></div>
         </details>
         <details>
           <summary>Ejer jeg selv hjemmesiden?</summary>
-          <p>Ja. Domænet står i dit navn fra dag ét, og koden er din. Stopper samarbejdet, sender vi filerne, så du kan flytte siden til hvem som helst. Vi holder ikke noget som gidsel.</p>
+          <div class="faq__a"><p>Ja. Domænet står i dit navn fra dag ét, og koden er din. Stopper samarbejdet, sender vi filerne, så du kan flytte siden til hvem som helst. Vi holder ikke noget som gidsel.</p></div>
         </details>
         <details>
           <summary>Hvad dækker de 149 kr. om måneden?</summary>
-          <p>Hosting, sikker forbindelse, backup, overvågning af at siden er oppe, og små rettelser: nyt nummer, ændrede åbningstider, en ny ydelse, et par billeder. Større ting — en helt ny side, ny struktur — er tilvalg, og du får prisen først.</p>
+          <div class="faq__a"><p>Hosting, sikker forbindelse, backup, overvågning af at siden er oppe, og små rettelser: nyt nummer, ændrede åbningstider, en ny ydelse, et par billeder. Større ting — en helt ny side, ny struktur — er tilvalg, og du får prisen først.</p></div>
         </details>
         <details>
           <summary>Binder jeg mig til noget?</summary>
-          <p>Nej. Siden er en engangsbetaling, og driften kører måned for måned med en måneds opsigelse. Ingen bindingsperiode, ingen automatisk prisstigning uden besked mindst to måneder før.</p>
+          <div class="faq__a"><p>Nej. Siden er en engangsbetaling, og driften kører måned for måned med en måneds opsigelse. Ingen bindingsperiode, ingen automatisk prisstigning uden besked mindst to måneder før.</p></div>
         </details>
         <details>
           <summary>Kan I love mig førstepladsen på Google?</summary>
-          <p>Nej, og det kan ingen andre heller. Vi kan sætte det tekniske rigtigt op, skrive teksterne så de matcher det, folk søger på, og få din Google-profil på plads. Resten afhænger af konkurrencen i dit område og af, hvor mange anmeldelser du har.</p>
+          <div class="faq__a"><p>Nej, og det kan ingen andre heller. Vi kan sætte det tekniske rigtigt op, skrive teksterne så de matcher det, folk søger på, og få din Google-profil på plads. Resten afhænger af konkurrencen i dit område og af, hvor mange anmeldelser du har.</p></div>
         </details>
         <details>
           <summary>Hvad skal jeg selv levere?</summary>
-          <p>Dit logo hvis du har et, dit CVR-nummer, dine autorisationer og gerne 10–15 billeder fra opgaver, du er stolt af. Billeder fra telefonen er fint. Har du ingenting, kan vi komme forbi og tage dem.</p>
+          <div class="faq__a"><p>Dit logo hvis du har et, dit CVR-nummer, dine autorisationer og gerne 10–15 billeder fra opgaver, du er stolt af. Billeder fra telefonen er fint. Har du ingenting, kan vi komme forbi og tage dem.</p></div>
         </details>
         <details>
           <summary>Hvorfor er I billigere end de fleste bureauer?</summary>
-          <p>Fordi vi er to mand uden kontor, uden sælgere og uden et system, vi skal betale licens for. Og fordi vi laver den samme type side igen og igen. Det er ikke fordi vi skærer hjørner — det er fordi vi ikke har hjørner at betale for.</p>
+          <div class="faq__a"><p>Fordi vi er to mand uden kontor, uden sælgere og uden et system, vi skal betale licens for. Og fordi vi laver den samme type side igen og igen. Det er ikke fordi vi skærer hjørner — det er fordi vi ikke har hjørner at betale for.</p></div>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="section section--sm on-cold">
+  <section class="sec sec--sm" data-theme="ink">
     <div class="wrap">
-      <div class="nextnav reveal">
-        <a href="ydelser.html">
+      <div class="nextnav">
+        <a class="rv" style="--i:0" href="ydelser.html">
           <b>Videre herfra</b>
           <strong>Hvad er med i prisen?</strong>
           <p>De seks ting der afgør om en håndværkerside virker — og listen over det, vi siger nej til.</p>
-          <span class="arrow">→</span>
+          <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a href="om.html">
+        <a class="rv" style="--i:1" href="om.html">
           <b>Eller læs om</b>
           <strong>Hvem du taler med</strong>
           <p>To mand i København. Ingen sælger imellem dig og den, der bygger siden.</p>
-          <span class="arrow">→</span>
+          <span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section blueprint on-dark" style="padding-top:0">
-    <div class="wrap endcta reveal">
+  <section class="sec endcta" data-theme="ink">
+    <div class="orb" style="width:760px;height:760px;left:50%;top:-8%;margin-left:-380px" aria-hidden="true"></div>
+    <div class="orb orb--flame" style="width:520px;height:520px;right:-6%;bottom:-14%;animation-delay:-6s" aria-hidden="true"></div>
+    <div class="wrap endcta__in">
       <span class="kicker">Næste skridt</span>
-      <h2>Få prisen på skrift</h2>
-      <p class="lead">Fortæl kort, hvad du laver og hvor. Så får du et forslag og en fast pris inden for en hverdag. Svarer du ikke, hører du ikke fra os igen — vi følger ikke op hver anden dag.</p>
-      <div class="btns"><a class="btn btn--primary" href="kontakt.html">Få et fast tilbud</a></div>
+      <h2 data-split>Få prisen på skrift</h2>
+      <p class="lead rv">Fortæl kort, hvad du laver og hvor. Så får du et forslag og en fast pris inden for en hverdag. Svarer du ikke, hører du ikke fra os igen — vi følger ikke op hver anden dag.</p>
+      <div class="btns rv" style="--i:1">
+        <a class="btn btn--primary btn--lg" data-magnet href="kontakt.html">Få et fast tilbud <span class="arr">→</span></a>
+      </div>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer" data-theme="ink">
+  <div class="site-footer__word" aria-hidden="true">L&amp;J</div>
   <div class="wrap">
     <div class="site-footer__grid">
       <div class="site-footer__brand">

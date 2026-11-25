@@ -17,16 +17,84 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('static');</script>
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"L&J Optimization I/S","description":"Hjemmesider til VVS-virksomheder og andre håndværksfag.","url":"https://ljoptimization.com/","email":"hej@ljoptimization.com","telephone":"+4512345678","areaServed":"DK","address":{"@type":"PostalAddress","addressLocality":"København","addressCountry":"DK"}}
 </script>
 </head>
-<body>
+<body data-theme="ink">
 <a class="skip" href="#main">Spring til indhold</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
 
-<header class="site-header">
-  <div class="wrap site-header__inner">
+<!-- Isometriske ikoner. Tegnet i hånden, ét sæt, deles af hele sitet. -->
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-mobil" viewBox="0 0 64 64">
+    <polygon points="46.26,25.5 22.88,39 22.88,44 46.26,30.5" fill="#16323F"/>
+    <polygon points="22.88,39 11.62,32.5 11.62,37.5 22.88,44" fill="#0E2430"/>
+    <polygon points="35,19 46.26,25.5 22.88,39 11.62,32.5" fill="#24485A"/>
+    <polygon points="33.55,21.4 42.1,26.34 24.33,36.6 15.78,31.66" fill="#F5F6F4"/>
+    <polygon points="39.84,27.21 38.28,28.11 30.48,23.61 32.04,22.71" fill="#4E9DBB"/>
+    <polygon points="26.7,33.5 23.92,35.1 18.38,31.9 21.16,30.3" fill="#E2542B"/>
+  </symbol>
+  <symbol id="i-tekst" viewBox="0 0 64 64">
+    <polygon points="48.32,27 27.54,39 27.54,42 48.32,30" fill="#16323F"/>
+    <polygon points="27.54,39 10.22,29 10.22,32 27.54,42" fill="#0E2430"/>
+    <polygon points="31,17 48.32,27 27.54,39 10.22,29" fill="#24485A"/>
+    <polygon points="30.57,20.75 41.83,27.25 40.44,28.05 29.18,21.55" fill="#7FC4DC"/>
+    <polygon points="26.24,23.25 35.33,28.5 33.94,29.3 24.85,24.05" fill="#4E9DBB"/>
+    <polygon points="21.91,25.75 33.17,32.25 31.78,33.05 20.52,26.55" fill="#4E9DBB"/>
+    <polygon points="17.58,28.25 22.34,31 20.95,31.8 16.19,29.05" fill="#E2542B"/>
+  </symbol>
+  <symbol id="i-kort" viewBox="0 0 64 64">
+    <polygon points="56.25,31 32,45 32,49 56.25,35" fill="#16323F"/>
+    <polygon points="32,45 7.75,31 7.75,35 32,49" fill="#0E2430"/>
+    <polygon points="32,17 56.25,31 32,45 7.75,31" fill="#24485A"/>
+    <polygon points="21.61,25 42.39,37 41.01,37.8 20.22,25.8" fill="#4E9DBB"/>
+    <polygon points="42.39,25 21.61,37 22.99,37.8 43.78,25.8" fill="#4E9DBB"/>
+    <ellipse cx="32" cy="31.5" rx="5.5" ry="2.8" fill="#0B1A22" opacity="0.2"/>
+    <polygon points="26.8,22.2 37.2,22.2 32,31" fill="#B93D18"/>
+    <circle cx="32" cy="18.5" r="6.5" fill="#F0764F"/>
+    <circle cx="32" cy="18.5" r="2.6" fill="#F5F6F4"/>
+  </symbol>
+  <symbol id="i-kuvert" viewBox="0 0 64 64">
+    <polygon points="48.78,30 33.19,39 33.19,45 48.78,36" fill="#16323F"/>
+    <polygon points="33.19,39 12.41,27 12.41,33 33.19,45" fill="#0E2430"/>
+    <polygon points="28,18 48.78,30 33.19,39 12.41,27" fill="#24485A"/>
+    <polygon points="28,18 48.78,30 30.6,28.5" fill="#3E7189"/>
+    <g stroke="#0E2430" stroke-width="1.1" fill="none" stroke-linejoin="round">
+      <path d="M28,18 L30.6,28.5 L48.78,30"/>
+      <path d="M12.41,27 L30.6,28.5 L33.19,39"/>
+    </g>
+    <circle cx="47" cy="15" r="6" fill="#E2542B"/>
+    <circle cx="47" cy="15" r="2.4" fill="#F5F6F4"/>
+  </symbol>
+  <symbol id="i-billeder" viewBox="0 0 64 64">
+    <polygon points="53.32,23 36,33 36,36 53.32,26" fill="#122B36"/>
+    <polygon points="36,33 18.68,23 18.68,26 36,36" fill="#0B1F29"/>
+    <polygon points="36,13 53.32,23 36,33 18.68,23" fill="#1B3B4A"/>
+    <polygon points="46.32,30 29,40 29,43 46.32,33" fill="#16323F"/>
+    <polygon points="29,40 11.68,30 11.68,33 29,43" fill="#0E2430"/>
+    <polygon points="29,20 46.32,30 29,40 11.68,30" fill="#24485A"/>
+    <polygon points="29,22.5 41.99,30 29,37.5 16.01,30" fill="#DCE7EB"/>
+    <circle cx="29" cy="26" r="2.2" fill="#E2542B"/>
+    <polygon points="19.47,29.5 30.3,28.25 29,35.5" fill="#2E7F9E"/>
+  </symbol>
+  <symbol id="i-drift" viewBox="0 0 64 64">
+    <polygon points="46.72,28.5 32,37 32,48 46.72,39.5" fill="#16323F"/>
+    <polygon points="32,37 17.28,28.5 17.28,39.5 32,48" fill="#0E2430"/>
+    <polygon points="32,20 46.72,28.5 32,37 17.28,28.5" fill="#24485A"/>
+    <path d="M32,16.5 L32,20" stroke="#4E9DBB" stroke-width="1.4" stroke-dasharray="2 2"/>
+    <polygon points="42.39,8 32,14 32,16.5 42.39,10.5" fill="#4E9DBB"/>
+    <polygon points="32,14 21.61,8 21.61,10.5 32,16.5" fill="#2E7F9E"/>
+    <polygon points="32,2 42.39,8 32,14 21.61,8" fill="#7FC4DC"/>
+    <path d="M27,8.5 L30.4,11.4 L37.5,5.6" fill="none" stroke="#E2542B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="site-header" data-stuck="false">
+  <div class="site-header__inner">
     <a class="logo" href="index.html">L<b>&amp;</b>J Optimization <span>I/S</span></a>
     <button class="burger" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="hovedmenu"><i></i></button>
     <nav class="nav" id="hovedmenu" aria-label="Hovedmenu">
@@ -41,260 +109,306 @@
 
 <main id="main">
 
-  <!-- HERO -->
-  <section class="section on-dark blueprint" style="padding-bottom:clamp(48px,6vw,80px)">
-    <div class="wrap">
-      <div class="split">
-        <div class="split__body">
-          <span class="kicker">Hjemmesider til VVS, el og byg</span>
-          <h1>Dine kunder googler dig.<br>Hvad finder de?</h1>
-          <p class="lead" style="margin-top:24px">Vi bygger hjemmesider til håndværksvirksomheder. Ingen skabelon, ingen tunge systemer — en side der åbner med det samme, ser rigtig ud på telefonen og gør det nemt at ringe til dig.</p>
-          <div class="btns" style="margin-top:32px">
-            <a class="btn btn--primary" href="kontakt.html">Få et fast tilbud</a>
-            <a class="btn btn--ghost" href="arbejde.html">Se to sider vi har bygget</a>
+  <!-- ===== SCENEN: fra gammel side til god side ===== -->
+  <section class="scene story" data-scene data-theme="ink" id="forvandling" aria-label="Før og efter: en gammel håndværkerside bygges om, mens du scroller">
+    <div class="scene__stage">
+      <div class="story__bg" aria-hidden="true">
+        <div class="story__lines"></div>
+        <div class="story__orb story__orb--a"></div>
+        <div class="story__orb story__orb--b"></div>
+        <svg class="story__float" style="left:3%;top:68%;--z:340;--rot:-18" viewBox="0 0 64 64"><use href="#i-kort"></use></svg>
+        <svg class="story__float" style="left:46%;top:13%;--z:220;--rot:14" viewBox="0 0 64 64"><use href="#i-tekst"></use></svg>
+        <svg class="story__float" style="right:2%;top:74%;--z:400;--rot:20" viewBox="0 0 64 64"><use href="#i-drift"></use></svg>
+      </div>
+
+      <div class="wrap story__inner">
+        <div class="story__copy">
+
+          <div class="ch ch--first win" style="--b:.085">
+            <span class="kicker">Hjemmesider til VVS, el og byg</span>
+            <h1 data-split>Dine kunder googler dig. <em class="hl">Hvad finder de?</em></h1>
+            <p class="lead">Vi bygger hjemmesider til håndværksvirksomheder. Ingen skabelon, ingen tunge systemer — en side der åbner med det samme, ser rigtig ud på telefonen og gør det nemt at ringe til dig.</p>
+            <div class="btns" data-when="0,0.085">
+              <a class="btn btn--primary" data-magnet href="kontakt.html">Få et fast tilbud <span class="arr">→</span></a>
+              <a class="btn btn--ghost" href="arbejde.html">Se to sider vi har bygget</a>
+            </div>
+            <span class="scrollcue"><i></i>Scroll — og se forskellen</span>
+          </div>
+
+          <div class="ch win" style="--a:.1;--b:.285">
+            <p class="ch__n">01 · Før</p>
+            <h2>Sådan kan en side se ud efter ti år</h2>
+            <p class="lead">Nummeret er svært at finde. Menuen siger ikke “ring”. Og på telefonen skal du zoome ind for at læse noget.</p>
+          </div>
+
+          <div class="ch win" style="--a:.3;--b:.445">
+            <p class="ch__n">02 · Ryd op</p>
+            <h2>Alt, der ikke får nogen til at ringe, ryger ud</h2>
+            <p class="lead">Tælleren, gæstebogen, de blinkende bannere. Ingen ringer, fordi der står, hvor mange der har besøgt siden.</p>
+          </div>
+
+          <div class="ch win" style="--a:.46;--b:.64">
+            <p class="ch__n">03 · Byg om</p>
+            <h2>Nummeret øverst. Svaret først.</h2>
+            <p class="lead">En overskrift, der siger, hvad du laver og hvor. Knapper, der er til at ramme med tommelfingeren. Priser og svartider, hvor folk kan se dem.</p>
+          </div>
+
+          <div class="ch win" style="--a:.655;--b:.84">
+            <p class="ch__n">04 · Telefonen</p>
+            <h2>Den samme side — nu i lommen</h2>
+            <p class="lead">Teksten er stor nok til sollys. Intet at zoome ind på og ingen menu at grave i. Nummeret sidder fast i bunden, hele vejen ned.</p>
+          </div>
+
+          <div class="ch win" style="--a:.855;--b:1.2">
+            <p class="ch__n">05 · Færdig</p>
+            <h2>14 dage fra ja til live</h2>
+            <p class="lead">Tekst, billeder, Google-profil og domæne. Du bruger cirka en time. Vi tester det hele, før vi siger, den er klar.</p>
+            <div class="btns" data-when=".85,1.01">
+              <a class="btn btn--primary" data-magnet href="demo-vvs.html">Åbn demoen på din telefon <span class="arr">→</span></a>
+              <a class="btn btn--ghost" href="kontakt.html">Få et fast tilbud</a>
+            </div>
+          </div>
+
+          <ul class="score" aria-hidden="true">
+            <li class="tl" style="--s:.5;--d:.03"><span>Ser ud som i dag</span></li>
+            <li class="tl" style="--s:.56;--d:.03"><span>Nummeret står øverst</span></li>
+            <li class="tl" style="--s:.78;--d:.03"><span>Kan læses på telefonen</span></li>
+            <li class="tl" style="--s:.93;--d:.03"><span>Åbner med det samme</span>
+              <div class="wbar tl" style="--s:.88;--d:.1">
+                <span class="wbar__track"><i></i></span>
+                <span class="wbar__lbl"><span>Gammel side (eksempel)</span><span>Vores demo: 5 KB</span></span>
+              </div>
+            </li>
+          </ul>
+          <div class="story__rail" aria-hidden="true">
+            <i style="--a:0;--b:.1"></i><i style="--a:.1;--b:.3"></i><i style="--a:.3;--b:.455"></i><i style="--a:.455;--b:.65"></i><i style="--a:.65;--b:.85"></i><i style="--a:.85;--b:1"></i>
           </div>
         </div>
 
-        <div>
-          <div class="compare" style="--pos:52%">
-            <div class="compare__pane compare__pane--after" aria-hidden="true">
-              <div class="mini mini--new">
-                <div class="mini__bar"><span class="mini__dots"><i></i><i></i><i></i></span> nordvestvvs.dk</div>
-                <div class="mini__body">
-                  <div class="new-top"><span class="new-logo">NORDVEST VVS</span><span class="new-call">Ring 12 34 56 78</span></div>
-                  <div class="new-hero">
-                    <h4>Akut VVS i København — vi rykker i dag</h4>
-                    <p>Utæt rør, kold radiator eller et toilet der løber? Ring, så aftaler vi et tidspunkt med det samme.</p>
-                    <div class="new-btns"><span>Ring nu</span><span>Skriv til os</span></div>
-                  </div>
-                  <div class="new-chips"><i>Døgnvagt</i><i>Fast pris</i><i>Autoriseret</i></div>
-                </div>
-              </div>
-              <span class="compare__tag compare__tag--after">Efter</span>
-            </div>
-            <div class="compare__pane compare__pane--before" aria-hidden="true">
-              <div class="mini mini--old">
-                <div class="mini__bar"><span class="mini__dots"><i></i><i></i><i></i></span> www.nordvest-vvs.dk/index2.htm</div>
-                <div class="mini__body">
-                  <div class="old-banner">NORDVEST VVS ApS</div>
-                  <div class="old-nav"><u>Forside</u> | <u>Om os</u> | <u>Ydelser</u> | <u>Gæstebog</u> | <u>Links</u></div>
-                  <div class="old-body">
-                    <h4>Velkommen til vores hjemmeside!</h4>
-                    <p>Vi udfører alt indenfor vvs, blikkenslager og fjernvarme. Kontakt os for et uforpligtende tilbud.</p>
-                    <div class="old-cols">
-                      <div class="old-img">billede.jpg</div>
-                      <ul><li><u>Badeværelser</u></li><li><u>Fjernvarme</u></li><li><u>Tagrender</u></li></ul>
+        <div class="story__device">
+          <div class="dev" data-fit aria-hidden="true">
+            <div class="dev__fit">
+              <div class="dev__bob">
+                <div class="dev__tilt">
+                  <div class="dev__frame">
+                    <div class="dev__bar">
+                      <span class="dev__dots"><i></i><i></i><i></i></span>
+                      <span class="dev__url"><span>www.nordvest-vvs.dk/index2.htm</span><span>nordvestvvs.dk</span></span>
                     </div>
-                    <p class="old-foot">Sidst opdateret: 14-03-2011 · Besøgende: 004312</p>
+                    <div class="dev__notch"></div>
+                    <div class="dev__vp">
+
+                      <!-- NY SIDE -->
+                      <div class="n-layer">
+                        <div class="n-head tl" style="--s:.465;--d:.05"><span class="n-logo">NORDVEST VVS</span><span class="n-call">Ring 12 34 56 78</span></div>
+                        <div class="n-hero tl" style="--s:.48;--d:.06">
+                          <div>
+                            <h4 class="n-h tl" style="--s:.5;--d:.06">Akut VVS i København — vi rykker i dag</h4>
+                            <p class="n-p tl" style="--s:.525;--d:.05">Utæt rør, kold radiator eller et toilet der løber? Ring, så aftaler vi et tidspunkt med det samme.</p>
+                            <div class="n-btns tl" style="--s:.55;--d:.05"><span>Ring nu</span><span>Skriv til os</span></div>
+                          </div>
+                          <div class="n-art tl" style="--s:.52;--d:.08">
+                            <svg viewBox="0 0 200 150"><polygon points="14,106 100,150 100,158 14,114" fill="#0C2842"/><polygon points="100,150 186,106 186,114 100,158" fill="#0A2036"/><polygon points="100,62 186,106 100,150 14,106" fill="#1B4F7A"/><path d="M100,126 L100,64 L148,90" fill="none" stroke="#B97A10" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,5)"/><path d="M100,126 L100,64 L148,90" fill="none" stroke="#F5A623" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M96,120 L96,67" fill="none" stroke="#FFD27A" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="94" r="9" fill="#123A5C" stroke="#F5A623" stroke-width="3"/><path d="M148,40 c4,8 10,13 10,20 a10,10 0 1 1 -20,0 c0,-7 6,-12 10,-20z" fill="#7FC4DC"/></svg>
+                          </div>
+                        </div>
+                        <div class="n-chips"><i class="tl" style="--s:.57;--d:.04">Døgnvagt</i><i class="tl" style="--s:.585;--d:.04">Fast pris</i><i class="tl" style="--s:.6;--d:.04">Autoriseret</i></div>
+                        <div class="n-cards">
+                          <div class="tl" style="--s:.6;--d:.05"><b>Akut</b><span>Utæt rør, stoppet afløb</span></div>
+                          <div class="tl" style="--s:.615;--d:.05"><b>Badeværelse</b><span>Fast pris på hele rummet</span></div>
+                          <div class="tl" style="--s:.63;--d:.05"><b>Fjernvarme</b><span>Service og udskiftning</span></div>
+                        </div>
+                        <div class="n-callbar tl" style="--s:.77;--d:.05"><span>Ring 12 34 56 78</span><span>Skriv</span></div>
+                      </div>
+
+                      <!-- GAMMEL SIDE -->
+                      <div class="o-layer">
+                        <div class="o-banner tl junk" style="--s:.345;--x:0;--y:-150;--r:-3">NORDVEST VVS ApS</div>
+                        <div class="o-star tl junk" style="--s:.3;--x:190;--y:-120;--r:50">NYHED!<br>Ring nu!</div>
+                        <div class="o-nav tl junk" style="--s:.325;--x:-260;--y:-70;--r:-9"><u>Forside</u> | <u>Om os</u> | <u>Ydelser</u> | <u>Gæstebog</u> | <u>Links</u></div>
+                        <div class="o-ticker tl junk" style="--s:.355;--x:300;--y:30;--r:7">*** Ring og hør om vores forårstilbud! *** Nu også fjernvarme! ***</div>
+                        <div class="o-body">
+                          <div class="o-text tl o-fade" style="--s:.405;--d:.05">
+                            <h4>Velkommen til vores hjemmeside!</h4>
+                            <p>Vi udfører alt indenfor vvs, blikkenslager og fjernvarme. Kontakt os for et uforpligtende tilbud.</p>
+                          </div>
+                          <div class="o-cols">
+                            <div class="o-img tl junk" style="--s:.37;--x:-230;--y:190;--r:-20">billede.jpg</div>
+                            <ul class="tl junk" style="--s:.385;--x:240;--y:130;--r:16"><li><u>Badeværelser</u></li><li><u>Fjernvarme</u></li><li><u>Tagrender</u></li></ul>
+                          </div>
+                          <div class="o-foot tl junk" style="--s:.395;--x:20;--y:220;--r:3"><span>Sidst opdateret: 14-03-2011</span><span class="o-count">004312</span></div>
+                        </div>
+
+                        <div class="pin" style="left:44%;top:10px;--s:.12"><span class="pin__dot">1</span><span class="pin__tag">Ser ud som i 2011</span></div>
+                        <div class="pin pin--r" style="right:12px;top:96px;--s:.16"><span class="pin__dot">2</span><span class="pin__tag">Ingen siger “ring”</span></div>
+                        <div class="pin" style="left:16px;top:196px;--s:.2"><span class="pin__dot">3</span><span class="pin__tag">Intet nummer at trykke på</span></div>
+                        <div class="pin pin--r" style="right:12px;bottom:40px;--s:.24"><span class="pin__dot">4</span><span class="pin__tag">Sidst opdateret i 2011</span></div>
+                      </div>
+                    </div>
                   </div>
+
+                  <div class="call tl" style="--s:.8;--d:.06"><i></i><div><b>Indgående opkald</b><span>Nordvest VVS · akut</span></div></div>
                 </div>
               </div>
-              <span class="compare__tag compare__tag--before">Før</span>
+              <p class="dev__tag">Nordvest VVS er opdigtet — ligesom i vores demoer</p>
             </div>
-            <div class="compare__handle"></div>
-            <input class="compare__range" type="range" min="0" max="100" value="52" step="0.1" aria-label="Træk for at sammenligne før og efter">
           </div>
-          <p class="compare__hint">← Træk i håndtaget →</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TALBÅND -->
-  <section class="on-dark">
-    <div class="statband">
-      <div class="stat"><b>14 dage</b><span>Fra ja til siden er online</span></div>
-      <div class="stat"><b>1 time</b><span>Af din tid, i alt</span></div>
-      <div class="stat"><b>2 runder</b><span>Rettelser med i prisen</span></div>
-      <div class="stat"><b>0 mdr.</b><span>Bindingsperiode</span></div>
+  <!-- ===== TALBÅND ===== -->
+  <section class="sec sec--sm statsec" data-theme="ink">
+    <div class="marquee" data-marquee="0.32" aria-hidden="true">
+      <div class="marquee__track">
+        <span>VVS</span><i></i><span>El</span><i></i><span>Tømrer</span><i></i><span>Murer</span><i></i><span>Maler</span><i></i><span>VVS</span><i></i><span>El</span><i></i><span>Tømrer</span><i></i><span>Murer</span><i></i><span>Maler</span><i></i>
+        <span>VVS</span><i></i><span>El</span><i></i><span>Tømrer</span><i></i><span>Murer</span><i></i><span>Maler</span><i></i><span>VVS</span><i></i><span>El</span><i></i><span>Tømrer</span><i></i><span>Murer</span><i></i><span>Maler</span><i></i>
+      </div>
     </div>
-  </section>
-
-  <!-- POSITIONERING -->
-  <section class="section">
     <div class="wrap">
-      <div class="section__head section__head--split reveal">
-        <div>
-          <span class="kicker">Hvorfor os</span>
-          <h2>Vi laver én ting, og vi laver den ordentligt</h2>
-        </div>
-        <p class="lead">Der findes bureauer, der kan lave alt. Vi kan lave hjemmesider til håndværkere. Det betyder, at vi kender dine kunder, dine sæsoner og de spørgsmål, du får i telefonen.</p>
+      <div class="stats">
+        <div class="stat rv" style="--i:0"><b><span data-count="14">14</span><small>dage</small></b><span>Fra ja til siden er online</span></div>
+        <div class="stat rv" style="--i:1"><b><span data-count="1">1</span><small>time</small></b><span>Af din tid, i alt</span></div>
+        <div class="stat rv" style="--i:2"><b><span data-count="2">2</span><small>runder</small></b><span>Rettelser med i prisen</span></div>
+        <div class="stat rv" style="--i:3"><b><span data-count="0" data-from="12">0</span><small>mdr.</small></b><span>Bindingsperiode</span></div>
       </div>
+    </div>
+  </section>
 
-      <div class="pledges reveal">
-        <div class="pledge">
+  <!-- ===== HVORFOR OS: tekst der tændes af scroll ===== -->
+  <section class="scene manifesto" data-scene data-theme="paper" style="--len:300">
+    <div class="scene__stage">
+      <div class="wrap wrap--narrow manifesto__in">
+        <span class="kicker">Hvorfor os</span>
+        <h2 data-split>Vi laver én ting, og vi laver den ordentligt</h2>
+        <p class="manifesto__text" data-words>Der findes bureauer, der kan lave alt. Vi kan lave hjemmesider til håndværkere. Det betyder, at vi kender dine kunder, dine sæsoner og de spørgsmål, du får i telefonen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--sm" data-theme="paper" style="padding-top:0">
+    <div class="wrap">
+      <div class="pledges3">
+        <article class="pcard rv" style="--i:0" data-tilt>
+          <span class="pcard__no">01</span>
           <h3>Bygget i hånden, ikke klikket sammen</h3>
           <p>Ren HTML og CSS. Ingen sidebygger, ingen tredive plugins der skal opdateres. Derfor åbner siden med det samme — også på 4G ude i bilen.</p>
-        </div>
-        <div class="pledge">
+        </article>
+        <article class="pcard rv" style="--i:1" data-tilt>
+          <span class="pcard__no">02</span>
           <h3>Én ting skal siden kunne</h3>
           <p>Få den, der leder efter en håndværker, til at ringe. Alt der ikke hjælper med det, ryger ud igen — også selvom det ser flot ud.</p>
-        </div>
-        <div class="pledge">
+        </article>
+        <article class="pcard rv" style="--i:2" data-tilt>
+          <span class="pcard__no">03</span>
           <h3>Vi passer den bagefter</h3>
           <p>Hosting, backup og små rettelser er med i driften. Skal en pris eller en åbningstid ændres, skriver du til os — typisk klaret inden for en hverdag.</p>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- MOBIL — 3D-RENDER -->
-  <section class="section on-cold">
-    <div class="wrap">
-      <div class="split split--flip">
-        <div class="split__body">
+  <!-- ===== TELEFONEN FØRST: eksploderet isometrisk telefon ===== -->
+  <section class="scene xp-scene" data-scene data-theme="cold" style="--len:430" id="telefon">
+    <div class="scene__stage">
+      <div class="wrap xp__grid">
+        <div class="xp__copy">
           <span class="kicker">Telefonen først</span>
           <h2>De fleste finder dig på mobilen</h2>
           <p class="lead">Tit mens de står med problemet: vand på gulvet, mørkt i halvdelen af huset, en dør der ikke lukker. De skimmer i fem sekunder og trykker på det første nummer, de kan få øje på.</p>
-          <p class="lead">Derfor bygger vi siden på telefonen først og på skærmen bagefter. Nummeret sidder fast i bunden, teksten er stor nok til at læses i sollys, og der er ingen menu at grave i.</p>
-          <div class="btns" style="margin-top:30px">
-            <a class="btn btn--primary" href="demo-vvs.html">Åbn en demo på din telefon</a>
+          <ol class="layers">
+            <li class="win" style="--a:.16;--b:.38"><b>Nummeret øverst</b><span>Ét tryk fra første skærm. Ikke gemt i en menu.</span></li>
+            <li class="win" style="--a:.34;--b:.56"><b>Tekst til sollys</b><span>Stor overskrift, korte linjer, høj kontrast.</span></li>
+            <li class="win" style="--a:.52;--b:.74"><b>Knapper til tommelfingeren</b><span>Store nok til at ramme med en beskidt hånd.</span></li>
+            <li class="win" style="--a:.7;--b:1.2"><b>Nummeret fast i bunden</b><span>Også når du er scrollet langt ned.</span></li>
+          </ol>
+          <div class="btns" style="margin-top:34px">
+            <a class="btn btn--primary" data-magnet href="demo-vvs.html">Åbn en demo på din telefon <span class="arr">→</span></a>
           </div>
         </div>
 
-        <div class="render render--light">
-          <svg viewBox="0 0 620 470" role="img" aria-label="Isometrisk tegning af en telefon med en håndværkerhjemmeside på skærmen og en indgående opkaldsbesked, der svæver over den.">
-            <defs>
-              <linearGradient id="ph-body" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#1B3B4A"/><stop offset="1" stop-color="#0B1A22"/>
-              </linearGradient>
-              <radialGradient id="ph-shadow" cx="0.5" cy="0.5" r="0.5">
-                <stop offset="0" stop-color="#0B1A22" stop-opacity="0.42"/>
-                <stop offset="1" stop-color="#0B1A22" stop-opacity="0"/>
-              </radialGradient>
-              <radialGradient id="ph-fade" cx="0.5" cy="0.45" r="0.55">
-                <stop offset="0.2" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
-              </radialGradient>
-              <mask id="ph-grid-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="620" height="470">
-                <rect width="620" height="470" fill="url(#ph-fade)"/>
-              </mask>
-              <clipPath id="ph-screen"><rect x="9" y="9" width="187" height="392" rx="9"/></clipPath>
-            </defs>
-
-            <!-- isometrisk gulvraster -->
-            <g mask="url(#ph-grid-mask)">
-              <g transform="matrix(0.866,0.5,-0.866,0.5,395,52)" stroke="#2E7F9E" stroke-opacity="0.30" stroke-width="1" vector-effect="non-scaling-stroke" fill="none">
-                <path d="M-160,-90 L-160,540 M-70,-90 L-70,540 M20,-90 L20,540 M110,-90 L110,540 M200,-90 L200,540 M290,-90 L290,540 M380,-90 L380,540"/>
-                <path d="M-160,-90 L380,-90 M-160,0 L380,0 M-160,90 L380,90 M-160,180 L380,180 M-160,270 L380,270 M-160,360 L380,360 M-160,450 L380,450 M-160,540 L380,540"/>
-              </g>
-            </g>
-
-            <!-- skygge under telefonen -->
-            <ellipse cx="300" cy="336" rx="268" ry="100" fill="url(#ph-shadow)"/>
-
-            <!-- telefonens tykkelse -->
-            <g transform="translate(0,17)">
-              <g transform="matrix(0.866,0.5,-0.866,0.5,395,52)">
-                <rect x="0" y="0" width="205" height="410" rx="16" fill="#071119"/>
-              </g>
-            </g>
-
-            <!-- telefonen -->
-            <g transform="matrix(0.866,0.5,-0.866,0.5,395,52)">
-              <rect x="0" y="0" width="205" height="410" rx="16" fill="url(#ph-body)"/>
-              <rect x="9" y="9" width="187" height="392" rx="9" fill="#F5F6F4"/>
-              <g clip-path="url(#ph-screen)">
-                <!-- toplinje -->
-                <rect x="9" y="9" width="187" height="42" fill="#0B1A22"/>
-                <text x="22" y="35" font-family="Archivo,sans-serif" font-size="11" font-weight="800" fill="#F5F6F4">NORDVEST VVS</text>
-                <rect x="130" y="18" width="54" height="24" rx="3" fill="#E2542B"/>
-                <text x="157" y="34" font-family="Archivo,sans-serif" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">RING</text>
-                <!-- hero -->
-                <rect x="9" y="51" width="187" height="168" fill="#122A36"/>
-                <rect x="22" y="68" width="148" height="15" rx="2.5" fill="#F0F3F2"/>
-                <rect x="22" y="89" width="124" height="15" rx="2.5" fill="#F0F3F2"/>
-                <rect x="22" y="110" width="92" height="15" rx="2.5" fill="#F0F3F2"/>
-                <rect x="22" y="137" width="140" height="7" rx="3.5" fill="#6E8894"/>
-                <rect x="22" y="150" width="108" height="7" rx="3.5" fill="#6E8894"/>
-                <rect x="22" y="170" width="92" height="32" rx="3" fill="#E2542B"/>
-                <text x="68" y="191" font-family="Archivo,sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">RING NU</text>
-                <rect x="122" y="170" width="62" height="32" rx="3" fill="none" stroke="#3E5D6B" stroke-width="1.5"/>
-                <!-- mærkater -->
-                <rect x="22" y="233" width="50" height="19" rx="3" fill="#E0EDF2"/>
-                <rect x="78" y="233" width="58" height="19" rx="3" fill="#E0EDF2"/>
-                <rect x="142" y="233" width="44" height="19" rx="3" fill="#E0EDF2"/>
-                <!-- billede -->
-                <rect x="22" y="266" width="152" height="86" rx="3" fill="#DCE2E1"/>
-                <circle cx="46" cy="292" r="9" fill="#C6D0CF"/>
-                <polygon points="22,352 68,300 114,352" fill="#C6D0CF"/>
-                <polygon points="92,352 132,308 174,352" fill="#CED7D6"/>
-                <!-- tekst -->
-                <rect x="22" y="368" width="146" height="8" rx="4" fill="#DCE2E1"/>
-                <rect x="22" y="383" width="116" height="8" rx="4" fill="#DCE2E1"/>
-              </g>
-            </g>
-
-            <!-- svævende opkaldskort -->
-            <g transform="translate(0,9)" opacity="0.16">
-              <g transform="matrix(0.866,0.5,-0.866,0.5,175,10)">
-                <rect x="0" y="0" width="150" height="62" rx="10" fill="#0B1A22"/>
-              </g>
-            </g>
-            <g transform="matrix(0.866,0.5,-0.866,0.5,175,10)">
-              <rect x="0" y="0" width="150" height="62" rx="10" fill="#FFFFFF"/>
-              <circle cx="30" cy="31" r="13" fill="#E2542B"/>
-              <circle cx="30" cy="31" r="5" fill="#FFFFFF"/>
-              <rect x="52" y="17" width="78" height="10" rx="5" fill="#0B1A22" opacity="0.88"/>
-              <rect x="52" y="35" width="54" height="8" rx="4" fill="#56707C" opacity="0.8"/>
-            </g>
-          </svg>
-          <p class="render__tag">Skitse · sådan er en side sat op på telefonen</p>
+        <div class="xp" aria-hidden="true">
+          <div class="xp__rot">
+            <div class="xl xl--shadow"></div>
+            <div class="xl xl--body3"></div>
+            <div class="xl xl--body2"></div>
+            <div class="xl xl--body"></div>
+            <div class="xl xl--screen">
+              <i></i><i></i><i></i>
+            </div>
+            <div class="xl xl--head tl win" style="--s:.12;--d:.22;--z:90;--a:.16;--b:.38"><b>NORDVEST VVS</b><em>Ring</em></div>
+            <div class="xl xl--hero tl win" style="--s:.2;--d:.24;--z:180;--a:.34;--b:.56"><span></span><span></span><span></span><small></small><small></small></div>
+            <div class="xl xl--btns tl win" style="--s:.3;--d:.24;--z:270;--a:.52;--b:.74"><u>Ring nu</u><u>Skriv til os</u></div>
+            <div class="xl xl--bar tl win" style="--s:.4;--d:.24;--z:360;--a:.7;--b:1.2"><u>Ring 12 34 56 78</u></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROCES -->
-  <section class="section on-dark">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <span class="kicker">Sådan gør vi</span>
-        <h2>Fire skridt. Du bruger cirka en time i alt.</h2>
+  <!-- ===== PROCES: vandret scroll ===== -->
+  <section class="scene proc" data-scene data-theme="ink" style="--len:520" id="proces">
+    <div class="scene__stage">
+      <div class="wrap proc__top">
+        <div>
+          <span class="kicker">Sådan gør vi</span>
+          <h2>Fire skridt. Du bruger cirka en time i alt.</h2>
+        </div>
         <p class="lead">Du skal ikke skrive tekster, vælge skrifttyper eller finde ud af, hvad DNS er. Det er vores arbejde.</p>
       </div>
-      <div class="steps reveal">
-        <div class="step">
-          <p class="step__no">01 <span>Dag 0</span></p>
-          <h3>Vi ringer sammen</h3>
-          <p>Tyve minutter om, hvad du laver, hvem der ringer til dig, og hvad du gerne vil have mere af.</p>
-        </div>
-        <div class="step">
-          <p class="step__no">02 <span>Dag 3–5</span></p>
-          <h3>Du får et udkast</h3>
-          <p>Ikke en skabelon med grå kasser, men den rigtige side med dine tekster og dine billeder — set på din egen telefon.</p>
-        </div>
-        <div class="step">
-          <p class="step__no">03 <span>Dag 6–10</span></p>
-          <h3>Vi retter til</h3>
-          <p>Du siger, hvad der skal laves om. To rettelsesrunder er med i prisen, og der er ingen dum feedback.</p>
-        </div>
-        <div class="step">
-          <p class="step__no">04 <span>Dag 14</span></p>
-          <h3>Vi sætter den online</h3>
-          <p>Domæne, sikker forbindelse, formular og Google-profil. Vi tester det hele, før vi siger, den er live.</p>
+
+      <div class="proc__rail">
+        <div class="proc__track" data-shift>
+          <article class="pstep">
+            <svg class="pstep__ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-kuvert"></use></svg>
+            <p class="pstep__no">01 <span>Dag 0</span></p>
+            <h3>Vi ringer sammen</h3>
+            <p>Tyve minutter om, hvad du laver, hvem der ringer til dig, og hvad du gerne vil have mere af.</p>
+          </article>
+          <article class="pstep">
+            <svg class="pstep__ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-mobil"></use></svg>
+            <p class="pstep__no">02 <span>Dag 3–5</span></p>
+            <h3>Du får et udkast</h3>
+            <p>Ikke en skabelon med grå kasser, men den rigtige side med dine tekster og dine billeder — set på din egen telefon.</p>
+          </article>
+          <article class="pstep">
+            <svg class="pstep__ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-tekst"></use></svg>
+            <p class="pstep__no">03 <span>Dag 6–10</span></p>
+            <h3>Vi retter til</h3>
+            <p>Du siger, hvad der skal laves om. To rettelsesrunder er med i prisen, og der er ingen dum feedback.</p>
+          </article>
+          <article class="pstep">
+            <svg class="pstep__ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-drift"></use></svg>
+            <p class="pstep__no">04 <span>Dag 14</span></p>
+            <h3>Vi sætter den online</h3>
+            <p>Domæne, sikker forbindelse, formular og Google-profil. Vi tester det hele, før vi siger, den er live.</p>
+          </article>
         </div>
       </div>
-      <div class="btns reveal" style="margin-top:44px">
-        <a class="btn btn--ghost" href="ydelser.html">Se hvad der er med</a>
+
+      <div class="wrap proc__foot">
+        <div class="proc__line" aria-hidden="true"><i></i></div>
+        <p class="proc__day" aria-hidden="true">Dag <b data-bind="day" data-from="0" data-to="14" data-a=".08" data-b=".92">0</b></p>
+        <a class="btn btn--ghost" href="ydelser.html">Se hvad der er med <span class="arr">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- ARBEJDE-TEASER -->
-  <section class="section">
+  <!-- ===== ARBEJDE ===== -->
+  <section class="sec" data-theme="paper">
     <div class="wrap">
-      <div class="section__head section__head--split reveal">
+      <div class="head head--split">
         <div>
           <span class="kicker">Arbejde</span>
-          <h2>To sider, du kan åbne og prøve</h2>
+          <h2 data-split>To sider, du kan åbne og prøve</h2>
         </div>
-        <p class="lead">Begge ligger live. Åbn dem på telefonen og mærk, hvor hurtigt de kommer frem — det er den samme kode, din side ville blive bygget af.</p>
+        <p class="lead rv">Begge ligger live. Åbn dem på telefonen og mærk, hvor hurtigt de kommer frem — det er den samme kode, din side ville blive bygget af.</p>
       </div>
 
-      <div class="grid grid--2 reveal" style="background:var(--line)">
-        <a class="card" href="demo-vvs.html" style="text-decoration:none">
-          <div class="case__shot" aria-hidden="true" style="margin-bottom:26px">
-            <div class="mini mini--new">
+      <div class="duo">
+        <a class="work rv" style="--i:0" href="demo-vvs.html" data-tilt>
+          <div class="work__shot" aria-hidden="true">
+            <div class="mini">
               <div class="mini__bar"><span class="mini__dots"><i></i><i></i><i></i></span> nordvestvvs.dk</div>
               <div class="mini__body">
                 <div class="new-top"><span class="new-logo" style="color:#123A5C">NORDVEST VVS</span><span class="new-call" style="background:#F5A623;color:#1A1204">Ring 12 34 56 78</span></div>
@@ -307,13 +421,14 @@
               </div>
             </div>
           </div>
-          <span class="card__kicker">Demo · VVS &amp; blik</span>
+          <span class="work__kicker">Demo · VVS &amp; blik</span>
           <h3>Nordvest VVS &amp; Blik</h3>
           <p>Bygget om akutopgaver: nummeret klæbet fast øverst, svartider tidligt og priser nævnt ved navn.</p>
+          <span class="work__go">Åbn demoen <span class="arr">→</span></span>
         </a>
-        <a class="card" href="demo-el.html" style="text-decoration:none">
-          <div class="case__shot" aria-hidden="true" style="margin-bottom:26px">
-            <div class="mini mini--new">
+        <a class="work work--b rv" style="--i:1" href="demo-el.html" data-tilt>
+          <div class="work__shot" aria-hidden="true">
+            <div class="mini">
               <div class="mini__bar"><span class="mini__dots"><i></i><i></i><i></i></span> holmel.dk</div>
               <div class="mini__body">
                 <div class="new-top"><span class="new-logo" style="text-transform:uppercase;letter-spacing:-.04em">Holm El</span><span class="new-call" style="background:#FFD100;color:#14161A">Ring 23 45 67 89</span></div>
@@ -326,34 +441,38 @@
               </div>
             </div>
           </div>
-          <span class="card__kicker">Demo · Elektriker</span>
+          <span class="work__kicker">Demo · Elektriker</span>
           <h3>Holm El</h3>
           <p>Bygget om tillid og pris: timeprisen står direkte på siden, og de tre store opgaver har hver deres pris.</p>
+          <span class="work__go">Åbn demoen <span class="arr">→</span></span>
         </a>
       </div>
 
-      <div class="btns reveal" style="margin-top:34px">
-        <a class="btn btn--ghost" href="arbejde.html">Læs om begge sider</a>
+      <div class="btns rv" style="margin-top:44px">
+        <a class="btn btn--ghost" href="arbejde.html">Læs om begge sider <span class="arr">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- SLUT-CTA -->
-  <section class="section on-dark blueprint">
-    <div class="wrap endcta reveal">
+  <!-- ===== SLUT ===== -->
+  <section class="sec endcta" data-theme="ink">
+    <div class="orb" style="width:760px;height:760px;left:50%;top:-8%;margin-left:-380px" aria-hidden="true"></div>
+    <div class="orb orb--flame" style="width:520px;height:520px;right:-6%;bottom:-14%;animation-delay:-6s" aria-hidden="true"></div>
+    <div class="wrap endcta__in">
       <span class="kicker">Næste skridt</span>
-      <h2>Skal vi tage en snak om din side?</h2>
-      <p class="lead">Fortæl kort, hvad du laver og hvor. Så vender vi tilbage inden for en hverdag med et forslag og en fast pris. Det koster ikke noget.</p>
-      <div class="btns">
-        <a class="btn btn--primary" href="kontakt.html">Skriv til os</a>
-        <a class="btn btn--ghost" href="tel:+4512345678">Ring 12 34 56 78</a>
+      <h2 data-split>Skal vi tage en snak om din side?</h2>
+      <p class="lead rv">Fortæl kort, hvad du laver og hvor. Så vender vi tilbage inden for en hverdag med et forslag og en fast pris. Det koster ikke noget.</p>
+      <div class="btns rv" style="--i:1">
+        <a class="btn btn--primary btn--lg" data-magnet href="kontakt.html">Skriv til os <span class="arr">→</span></a>
+        <a class="btn btn--ghost btn--lg" data-magnet href="tel:+4512345678">Ring 12 34 56 78</a>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer" data-theme="ink">
+  <div class="site-footer__word" aria-hidden="true">L&amp;J</div>
   <div class="wrap">
     <div class="site-footer__grid">
       <div class="site-footer__brand">

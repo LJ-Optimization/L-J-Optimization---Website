@@ -11,13 +11,81 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('static');</script>
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body data-theme="ink">
 <a class="skip" href="#main">Spring til indhold</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
 
-<header class="site-header">
-  <div class="wrap site-header__inner">
+<!-- Isometriske ikoner. Tegnet i hånden, ét sæt, deles af hele sitet. -->
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-mobil" viewBox="0 0 64 64">
+    <polygon points="46.26,25.5 22.88,39 22.88,44 46.26,30.5" fill="#16323F"/>
+    <polygon points="22.88,39 11.62,32.5 11.62,37.5 22.88,44" fill="#0E2430"/>
+    <polygon points="35,19 46.26,25.5 22.88,39 11.62,32.5" fill="#24485A"/>
+    <polygon points="33.55,21.4 42.1,26.34 24.33,36.6 15.78,31.66" fill="#F5F6F4"/>
+    <polygon points="39.84,27.21 38.28,28.11 30.48,23.61 32.04,22.71" fill="#4E9DBB"/>
+    <polygon points="26.7,33.5 23.92,35.1 18.38,31.9 21.16,30.3" fill="#E2542B"/>
+  </symbol>
+  <symbol id="i-tekst" viewBox="0 0 64 64">
+    <polygon points="48.32,27 27.54,39 27.54,42 48.32,30" fill="#16323F"/>
+    <polygon points="27.54,39 10.22,29 10.22,32 27.54,42" fill="#0E2430"/>
+    <polygon points="31,17 48.32,27 27.54,39 10.22,29" fill="#24485A"/>
+    <polygon points="30.57,20.75 41.83,27.25 40.44,28.05 29.18,21.55" fill="#7FC4DC"/>
+    <polygon points="26.24,23.25 35.33,28.5 33.94,29.3 24.85,24.05" fill="#4E9DBB"/>
+    <polygon points="21.91,25.75 33.17,32.25 31.78,33.05 20.52,26.55" fill="#4E9DBB"/>
+    <polygon points="17.58,28.25 22.34,31 20.95,31.8 16.19,29.05" fill="#E2542B"/>
+  </symbol>
+  <symbol id="i-kort" viewBox="0 0 64 64">
+    <polygon points="56.25,31 32,45 32,49 56.25,35" fill="#16323F"/>
+    <polygon points="32,45 7.75,31 7.75,35 32,49" fill="#0E2430"/>
+    <polygon points="32,17 56.25,31 32,45 7.75,31" fill="#24485A"/>
+    <polygon points="21.61,25 42.39,37 41.01,37.8 20.22,25.8" fill="#4E9DBB"/>
+    <polygon points="42.39,25 21.61,37 22.99,37.8 43.78,25.8" fill="#4E9DBB"/>
+    <ellipse cx="32" cy="31.5" rx="5.5" ry="2.8" fill="#0B1A22" opacity="0.2"/>
+    <polygon points="26.8,22.2 37.2,22.2 32,31" fill="#B93D18"/>
+    <circle cx="32" cy="18.5" r="6.5" fill="#F0764F"/>
+    <circle cx="32" cy="18.5" r="2.6" fill="#F5F6F4"/>
+  </symbol>
+  <symbol id="i-kuvert" viewBox="0 0 64 64">
+    <polygon points="48.78,30 33.19,39 33.19,45 48.78,36" fill="#16323F"/>
+    <polygon points="33.19,39 12.41,27 12.41,33 33.19,45" fill="#0E2430"/>
+    <polygon points="28,18 48.78,30 33.19,39 12.41,27" fill="#24485A"/>
+    <polygon points="28,18 48.78,30 30.6,28.5" fill="#3E7189"/>
+    <g stroke="#0E2430" stroke-width="1.1" fill="none" stroke-linejoin="round">
+      <path d="M28,18 L30.6,28.5 L48.78,30"/>
+      <path d="M12.41,27 L30.6,28.5 L33.19,39"/>
+    </g>
+    <circle cx="47" cy="15" r="6" fill="#E2542B"/>
+    <circle cx="47" cy="15" r="2.4" fill="#F5F6F4"/>
+  </symbol>
+  <symbol id="i-billeder" viewBox="0 0 64 64">
+    <polygon points="53.32,23 36,33 36,36 53.32,26" fill="#122B36"/>
+    <polygon points="36,33 18.68,23 18.68,26 36,36" fill="#0B1F29"/>
+    <polygon points="36,13 53.32,23 36,33 18.68,23" fill="#1B3B4A"/>
+    <polygon points="46.32,30 29,40 29,43 46.32,33" fill="#16323F"/>
+    <polygon points="29,40 11.68,30 11.68,33 29,43" fill="#0E2430"/>
+    <polygon points="29,20 46.32,30 29,40 11.68,30" fill="#24485A"/>
+    <polygon points="29,22.5 41.99,30 29,37.5 16.01,30" fill="#DCE7EB"/>
+    <circle cx="29" cy="26" r="2.2" fill="#E2542B"/>
+    <polygon points="19.47,29.5 30.3,28.25 29,35.5" fill="#2E7F9E"/>
+  </symbol>
+  <symbol id="i-drift" viewBox="0 0 64 64">
+    <polygon points="46.72,28.5 32,37 32,48 46.72,39.5" fill="#16323F"/>
+    <polygon points="32,37 17.28,28.5 17.28,39.5 32,48" fill="#0E2430"/>
+    <polygon points="32,20 46.72,28.5 32,37 17.28,28.5" fill="#24485A"/>
+    <path d="M32,16.5 L32,20" stroke="#4E9DBB" stroke-width="1.4" stroke-dasharray="2 2"/>
+    <polygon points="42.39,8 32,14 32,16.5 42.39,10.5" fill="#4E9DBB"/>
+    <polygon points="32,14 21.61,8 21.61,10.5 32,16.5" fill="#2E7F9E"/>
+    <polygon points="32,2 42.39,8 32,14 21.61,8" fill="#7FC4DC"/>
+    <path d="M27,8.5 L30.4,11.4 L37.5,5.6" fill="none" stroke="#E2542B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<header class="site-header" data-stuck="false">
+  <div class="site-header__inner">
     <a class="logo" href="index.html">L<b>&amp;</b>J Optimization <span>I/S</span></a>
     <button class="burger" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="hovedmenu"><i></i></button>
     <nav class="nav" id="hovedmenu" aria-label="Hovedmenu">
@@ -32,38 +100,42 @@
 
 <main id="main">
 
-  <section class="pagehead on-dark blueprint">
+  <section class="pagehead blueprint" data-theme="ink" data-pass="out">
+    <div class="orb" style="width:720px;height:720px;right:-14%;top:-24%" aria-hidden="true"></div>
+    <svg class="pagehead__art" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-tekst"></use></svg>
     <div class="wrap">
-      <span class="kicker">Om os</span>
-      <h1>To mand, der hellere vil<br>lave få sider ordentligt</h1>
-      <p class="lead" style="margin-top:24px">L&amp;J Optimization er et interessentskab i København. Vi laver hjemmesider til håndværksvirksomheder, fordi det er et fag, hvor arbejdet næsten altid er i orden — og hjemmesiden næsten aldrig er.</p>
-      <p class="pagehead__meta"><span><b>Fag</b> VVS, el og byg</span><span><b>Base</b> København</span><span><b>Svar</b> Inden for en hverdag</span></p>
+      <div class="pagehead__body">
+        <span class="kicker ">Om os</span>
+        <h1 data-split>To mand, der hellere vil<br>lave få sider ordentligt</h1>
+        <p class="lead rv">L&amp;J Optimization er et interessentskab i København. Vi laver hjemmesider til håndværksvirksomheder, fordi det er et fag, hvor arbejdet næsten altid er i orden — og hjemmesiden næsten aldrig er.</p>
+        <p class="pagehead__meta rv" style="--i:1"><span><b>Fag</b> VVS, el og byg</span><span><b>Base</b> København</span><span><b>Svar</b> Inden for en hverdag</span></p>
+      </div>
     </div>
   </section>
 
   <!-- HVEM -->
-  <section class="section">
+  <section class="sec" data-theme="paper">
     <div class="wrap">
-      <div class="section__head section__head--split reveal">
+      <div class="head head--split">
         <div>
           <span class="kicker">Hvem</span>
-          <h2>Du taler med den, der bygger siden</h2>
+          <h2 data-split>Du taler med den, der bygger siden</h2>
         </div>
-        <p class="lead">Der er ingen sælger imellem. Den, du ringer til, er den, der sidder med koden — og den, der tager telefonen, hvis noget skal rettes et halvt år senere.</p>
+        <p class="lead rv">Der er ingen sælger imellem. Den, du ringer til, er den, der sidder med koden — og den, der tager telefonen, hvis noget skal rettes et halvt år senere.</p>
       </div>
 
       <!-- Ret navne, roller og tekst herunder. Billedrammen er klar: erstat
            span-elementet med monogrammet af et img-element, der peger på et
            rigtigt portræt (4:3, gerne mindst 800 px bredt) og har en alt-tekst
            med personens navn. Resten passer sig selv. -->
-      <div class="people reveal">
-        <article class="person">
+      <div class="people">
+        <article class="person rv" style="--i:0" data-tilt>
           <div class="person__photo"><span>L</span></div>
           <h3>[Fornavn Efternavn]</h3>
           <p class="person__role">Kode og drift</p>
           <p>Bygger siderne og sørger for, at de er hurtige og bliver ved med at virke. Står for hosting, domæner og alt det tekniske, du ikke skal tænke på.</p>
         </article>
-        <article class="person">
+        <article class="person rv" style="--i:1" data-tilt>
           <div class="person__photo"><span>J</span></div>
           <h3>[Fornavn Efternavn]</h3>
           <p class="person__role">Tekst og kunder</p>
@@ -74,33 +146,33 @@
   </section>
 
   <!-- PRINCIPPER -->
-  <section class="section on-cold">
+  <section class="sec" data-theme="cold">
     <div class="wrap">
-      <div class="section__head section__head--split reveal">
+      <div class="head head--split">
         <div>
           <span class="kicker">Sådan arbejder vi</span>
-          <h2>Fire ting vi har besluttet os for</h2>
+          <h2 data-split>Fire ting vi har besluttet os for</h2>
         </div>
-        <p class="lead">Beslutninger, ikke slogans. De koster os opgaver en gang imellem, og det er meningen.</p>
+        <p class="lead rv">Beslutninger, ikke slogans. De koster os opgaver en gang imellem, og det er meningen.</p>
       </div>
-      <div class="grid grid--2 reveal">
-        <article class="card">
-          <span class="card__kicker">01</span>
+      <div class="cardgrid">
+        <article class="gcard gcard--tall rv" style="--i:0" data-tilt>
+          <span class="gcard__no">01</span>
           <h3>Prisen står på siden</h3>
           <p>Vi synes selv, det er irriterende at skulle booke et møde for at få lov at vide, hvad noget koster. Så det gør vi ikke mod andre.</p>
         </article>
-        <article class="card">
-          <span class="card__kicker">02</span>
+        <article class="gcard gcard--tall rv" style="--i:1" data-tilt>
+          <span class="gcard__no">02</span>
           <h3>Vi siger nej til opgaver</h3>
           <p>Webshops, bookingsystemer og kundelogin laver vi ikke. Vi henviser hellere videre end at levere noget halvt.</p>
         </article>
-        <article class="card">
-          <span class="card__kicker">03</span>
+        <article class="gcard gcard--tall rv" style="--i:2" data-tilt>
+          <span class="gcard__no">03</span>
           <h3>Ingen får lov at hænge fast</h3>
           <p>Ingen platform, ingen licens, ingen låst kode. Vil du videre, får du filerne og en hjælpende hånd med flytningen.</p>
         </article>
-        <article class="card">
-          <span class="card__kicker">04</span>
+        <article class="gcard gcard--tall rv" style="--i:3" data-tilt>
+          <span class="gcard__no">04</span>
           <h3>Vi lover ikke resultater, vi ikke styrer</h3>
           <p>Vi kan bygge siden rigtigt og sætte det tekniske op. Vi kan ikke garantere en førsteplads på Google, og vi påstår det ikke.</p>
         </article>
@@ -109,72 +181,62 @@
   </section>
 
   <!-- LØFTER -->
-  <section class="section on-dark">
-    <div class="wrap">
-      <div class="split">
-        <div class="split__body">
+  <section class="scene pledgescene" data-scene data-theme="ink" style="--len:420">
+    <div class="scene__stage">
+      <div class="wrap pledgescene__grid">
+        <div>
           <span class="kicker kicker--flame">Helt konkret</span>
           <h2>Det du kan holde os op på</h2>
           <p class="lead">Fire ting, der står i tilbuddet, hver eneste gang. De er ikke til forhandling, og de gælder også, hvis opgaven bliver sværere end aftalt.</p>
-          <p class="small" style="color:var(--muted-dark);margin-top:28px;max-width:52ch">L&amp;J Optimization I/S er et interessentskab, hvilket betyder, at vi hæfter personligt for firmaet. Det er ikke noget, du behøver tænke over — men det er værd at vide, at vi har vores eget navn på spil, hver gang vi sender en faktura.</p>
+          <p class="small" style="margin-top:28px;max-width:52ch">L&amp;J Optimization I/S er et interessentskab, hvilket betyder, at vi hæfter personligt for firmaet. Det er ikke noget, du behøver tænke over — men det er værd at vide, at vi har vores eget navn på spil, hver gang vi sender en faktura.</p>
         </div>
-
-        <div class="pledges pledges--stack reveal">
-          <div class="pledge">
-            <h3>Prisen holder</h3>
-            <p>Bruger vi længere tid end regnet med, er det vores problem. Beløbet i tilbuddet er det, du betaler.</p>
-          </div>
-          <div class="pledge">
-            <h3>Du kan stoppe efter første udkast</h3>
-            <p>Rammer vi forkert, og vil du ikke fortsætte, betaler du halvdelen og skylder os ikke mere.</p>
-          </div>
-          <div class="pledge">
-            <h3>Domæne og kode er dine</h3>
-            <p>Fra dag ét står domænet i dit navn. Går du videre, får du filerne og hjælp til flytningen.</p>
-          </div>
-          <div class="pledge">
-            <h3>En måneds opsigelse</h3>
-            <p>Driften kører måned for måned. Ingen bindingsperiode og ingen prisstigning uden besked to måneder før.</p>
-          </div>
-        </div>
+        <ol class="pledgelist">
+          <li class="pl win" style="--a:-1;--b:.3"><h3>Prisen holder</h3><p>Bruger vi længere tid end regnet med, er det vores problem. Beløbet i tilbuddet er det, du betaler.</p></li>
+          <li class="pl win" style="--a:.2;--b:.5"><h3>Du kan stoppe efter første udkast</h3><p>Rammer vi forkert, og vil du ikke fortsætte, betaler du halvdelen og skylder os ikke mere.</p></li>
+          <li class="pl win" style="--a:.42;--b:.72"><h3>Domæne og kode er dine</h3><p>Fra dag ét står domænet i dit navn. Går du videre, får du filerne og hjælp til flytningen.</p></li>
+          <li class="pl win" style="--a:.64;--b:1.3"><h3>En måneds opsigelse</h3><p>Driften kører måned for måned. Ingen bindingsperiode og ingen prisstigning uden besked to måneder før.</p></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="section section--sm">
+  <section class="sec sec--sm" data-theme="ink">
     <div class="wrap">
-      <div class="nextnav reveal">
-        <a href="arbejde.html">
+      <div class="nextnav">
+        <a class="rv" style="--i:0" href="arbejde.html">
           <b>Videre herfra</b>
           <strong>Se hvad vi bygger</strong>
           <p>To komplette sider, der ligger live. Åbn dem på telefonen og prøv dem.</p>
-          <span class="arrow">→</span>
+          <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a href="priser.html">
+        <a class="rv" style="--i:1" href="priser.html">
           <b>Eller spring til</b>
           <strong>Hvad koster det?</strong>
           <p>To faste priser, fire tilvalg og det med småt — alt sammen på skrift.</p>
-          <span class="arrow">→</span>
+          <span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section blueprint on-dark">
-    <div class="wrap endcta reveal">
+  <section class="sec endcta" data-theme="ink">
+    <div class="orb" style="width:760px;height:760px;left:50%;top:-8%;margin-left:-380px" aria-hidden="true"></div>
+    <div class="orb orb--flame" style="width:520px;height:520px;right:-6%;bottom:-14%;animation-delay:-6s" aria-hidden="true"></div>
+    <div class="wrap endcta__in">
       <span class="kicker">Næste skridt</span>
-      <h2>Tag en snak med os</h2>
-      <p class="lead">Tyve minutter i telefonen, og du ved, om vi er de rigtige. Vi presser ikke på bagefter.</p>
-      <div class="btns">
-        <a class="btn btn--primary" href="kontakt.html">Skriv til os</a>
-        <a class="btn btn--ghost" href="tel:+4512345678">Ring 12 34 56 78</a>
+      <h2 data-split>Tag en snak med os</h2>
+      <p class="lead rv">Tyve minutter i telefonen, og du ved, om vi er de rigtige. Vi presser ikke på bagefter.</p>
+      <div class="btns rv" style="--i:1">
+        <a class="btn btn--primary btn--lg" data-magnet href="kontakt.html">Skriv til os <span class="arr">→</span></a>
+        <a class="btn btn--ghost btn--lg" data-magnet href="tel:+4512345678">Ring 12 34 56 78</a>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer" data-theme="ink">
+  <div class="site-footer__word" aria-hidden="true">L&amp;J</div>
   <div class="wrap">
     <div class="site-footer__grid">
       <div class="site-footer__brand">

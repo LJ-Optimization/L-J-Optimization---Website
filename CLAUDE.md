@@ -24,49 +24,58 @@ gør på det, skal kunne forsvares over for en potentiel kunde, der kigger med.
   dér, ikke spredt ud i filen.
 - Farvesystemet er varm/kold: koldt blåt (`--cold`) til information og labels,
   flammeorange (`--flame`) til handling og knapper. Bland dem ikke sammen.
+  Primære knapper har ink-tekst på flamme (4,6:1), ikke hvid (3,8:1).
 - Skrifter: Archivo til overskrifter, IBM Plex Sans til brødtekst,
   IBM Plex Mono til labels, tal og "spec"-agtige detaljer.
 - Vægtmåleren i footeren måler siden i browseren via Performance API. Den er
   et løfte, ikke pynt: bliver sitet tungt, står det dér. Fjern den ikke for at
   skjule et problem — fjern problemet.
 
-### Rytme: sider må ikke ligne hinanden
-Sitet kørte før i samme takt på hver eneste side — mørkt sidehoved, lyst
-kortgitter, mørkt kortgitter, lys tabel, mørk slut-CTA. Det blev ensformigt.
-Der er nu tre flader, ikke to: `.on-dark` (blæk), standard (papir) og
-`.on-cold` (lyseblå). Læg aldrig to ens flader i træk, og brug ikke det samme
-sektionshoved hele vejen ned — der er `.section__head--split` og
-`--center` til at bryde det.
+### Flydende flader og scener (v2)
+Sitet er bygget som én lang bevægelse, ikke som stablede bånd.
 
-Byggeklodser der er til for variationens skyld:
-- `.split` / `.split--flip` — tekst ved siden af en render. Renderen skal have
-  den brede spalte; `--flip` bytter både rækkefølge og spaltebredder.
-- `.statband` — talbånd, fire nøgletal på mørk flade.
-- `.pledges` / `.pledges--stack` — løfter med farvet venstrekant, i stedet for
-  endnu et kortgitter.
-- `.nextnav` — to kort i bunden af hver underside, der peger videre. De
-  erstatter den enslydende slut-CTA og er sitets vigtigste vejvisning.
-- `.onthispage` — klæbende genvejsmenu på de lange sider (ydelser, priser).
-  Klæber under headeren via `--headerh`, som `site.js` måler og sætter.
-- `.callbar` — fast handlingsbjælke i bunden på mobil (≤720px). Den er både
-  en genvej og en demonstration af den teknik, vi sælger. `body` har
-  `padding-bottom` til at gøre plads.
+- **Flader**: `body` har `--bg` og `--fg` (registreret med `@property`, så de kan
+  animeres). Hver sektion siger `data-theme="ink|paper|cold"`, og `site.js`
+  skifter fladen blødt, når sektionen rammer midten af skærmen. Ingen hårde
+  kanter. Alt andet (kort, hårlinjer, dæmpet tekst) er regnet ud af `--fg`
+  med `color-mix`, så det følger med. Gør en sektion kortere end ca. 600 px,
+  skal den arve sin nabos tema — ellers flimrer fladen.
+- **Scener**: `.scene` er en høj sektion (`--len`, i skærmhøjder) med en klæbende
+  `.scene__stage`. `site.js` skriver én variabel, `--p` (0 → 1), som løber
+  efter scroll med blød forsinkelse. Al animation ligger i CSS: `.tl` har
+  `--s` (start) og `--d` (varighed) i `--p`-tid og giver `--e` (blød 0 → 1);
+  `.win` har `--a`/`--b` og giver `--v` (synlig mellem to punkter).
+  Elementer med `data-when="a,b"` bliver `inert` uden for vinduet.
+- **Andre hooks**: `data-pass` (`--q`, elementets gennemløb af skærmen; `out`
+  giver udtoning ved scroll fra toppen), `data-stack` (klæbende kort der
+  stables), `data-marquee`, `data-count` (tæller), `data-split` (ord glider op),
+  `data-words` (ord tændes af scroll), `data-magnet`/`data-tilt` (kun med mus),
+  `data-fit` (skalerer enheden), `data-shift` (vandret scroll).
+- **Uden JS og med "reducer bevægelse"** (`html:not(.js)` / `html.static`) står
+  alt i slutstilling: scenerne er almindelige sektioner, kapitlerne står som
+  tekst. Ny animation skal have en sådan stilling — ellers er den ikke færdig.
+- **Forsidens hovedscene** viser en opdigtet gammel side (Nordvest VVS) der
+  ryddes og bygges om. Den skal fortsat være tydeligt mærket som opdigtet, og
+  tal på den gamle side må ikke opfindes (vægtbjælken viser ingen tal for
+  "før"; "5 KB" er målt på `demo-vvs.html`).
+- Byggeklodser: `.story` (før → efter), `.manifesto`, `.xp-scene` (eksploderet
+  telefon i CSS 3D), `.proc` (vandret scroll), `.stack`/`.scard`, `.vsteps`
+  (tidslinje der tegner sig), `.pledgescene`, `.play` (de otte variabler som
+  legeplads, ren CSS med `:has`), `.marquee`, `.stats`, `.nextnav`, `.endcta`,
+  `.onthispage`, `.callbar` (fast handlingsbjælke på mobil ≤720px).
+- Sideskift bruger View Transitions (`@view-transition`), hvor browseren kan.
 
 ### Isometriske renders
-Illustrationerne er håndtegnet SVG i isometrisk projektion — ikke fotos, ikke
-billeder fra et bibliotek. Det er et bevidst valg: de vejer et par KB, er
-knivskarpe på alle skærme, koster ingen ekstra forespørgsler og bruger sitets
-egne farver. Det holder løftet i vægtmåleren.
+Ikonerne er håndtegnet SVG i isometrisk projektion — ikke fotos, ikke billeder
+fra et bibliotek. De vejer et par KB, er knivskarpe og bruger sitets egne farver.
 
-- Projektionen er 2:1. Alt bruger `matrix(0.866,0.5,-0.866,0.5,x,y)` for
-  gulvplan. Bland ikke vinkler — så falder familieligheden fra hinanden.
+- Projektionen er 2:1. SVG bruger `matrix(0.866,0.5,-0.866,0.5,x,y)` til
+  gulvplan; CSS 3D-scener bruger `rotateX(~60deg) rotateZ(~-40deg)`.
 - Skygger: tre toner pr. objekt (top lysest, højre side, venstre side mørkest).
   Neutral `#24485A / #16323F / #0E2430`, kold `#7FC4DC / #4E9DBB / #2E7F9E`,
   flamme `#F0764F / #E2542B / #B93D18`.
-- Tykkelse laves med en mørk kopi forskudt nedad bag formen — ikke med
-  kantpolygoner, der bryder afrundede hjørner.
-- Ikonsættet ligger som `<symbol>` i toppen af `ydelser.html`. Skal det bruges
-  på flere sider, så kopiér blokken med — sitet har ingen build.
+- Ikonsættet ligger som `<symbol>` i toppen af `index.html` og `ydelser.html`
+  (og kopieres ind på de sider, der bruger det — sitet har ingen build).
 - Erstat aldrig en render med et stockfoto. Har vi rigtige billeder fra
   kundeopgaver, er de bedre — men opfundne "kontor"-fotos er de ikke.
 

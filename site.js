@@ -1,40 +1,378 @@
 /* L&J Optimization — site.js
-   Alt hvad sitet har af JavaScript. Ingen afhængigheder. */
+   Alt hvad sitet har af JavaScript. Ingen afhængigheder.
+
+   Kernen er scroll-motoren: hver scene (.scene) får én variabel, --p (0 → 1),
+   som løber efter scrollpositionen med en blød forsinkelse. Al animation ligger i CSS og
+   regnes ud af --p. Derfor er overgangene lange og bløde, og derfor kan de slås fra uden at
+   gå i stykker: uden JavaScript og med "reducer bevægelse" står alt i sin slutstilling. */
 
 (function () {
   'use strict';
 
-  /* --- År i footeren --- */
-  document.querySelectorAll('[data-year]').forEach(function (el) {
-    el.textContent = new Date().getFullYear();
-  });
+  var doc = document;
+  var root = doc.documentElement;
+  var STATIC = root.classList.contains('static');
+  var FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* --- Header: skygge når man scroller, og højden ud som variabel --- */
-  var header = document.querySelector('.site-header');
+  function $(sel, ctx) { return (ctx || doc).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  /* --- År i footeren --- */
+  $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* --- Header: pille når man scroller, højden ud som variabel, læsefremdrift --- */
+  var header = $('.site-header');
+  var vh = window.innerHeight;
+  var docH = 1;
+  function measureHeader() {
+    if (header) root.style.setProperty('--headerh', header.offsetHeight + 'px');
+  }
   if (header) {
-    var stick = function () {
-      header.setAttribute('data-stuck', window.scrollY > 8 ? 'true' : 'false');
-    };
-    var measure = function () {
-      document.documentElement.style.setProperty('--headerh', header.offsetHeight + 'px');
-    };
-    stick();
+    measureHeader();
+    window.addEventListener('resize', measureHeader, { passive: true });
+  }
+
+  /* --- Ord: del overskrifter op, så de kan glide op bag en maske --- */
+  function splitWords(el) {
+    var n = 0;
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          var parts = c.textContent.split(/(\s+)/);
+          var frag = doc.createDocumentFragment();
+          parts.forEach(function (p) {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(doc.createTextNode(' ')); return; }
+            var w = doc.createElement('span');
+            w.className = 'w';
+            var s = doc.createElement('span');
+            s.textContent = p;
+            s.style.setProperty('--wi', n++);
+            w.appendChild(s);
+            frag.appendChild(w);
+          });
+          c.parentNode.replaceChild(frag, c);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR' && !c.classList.contains('w')) {
+          walk(c);
+        }
+      });
+    })(el);
+  }
+  /* Ord der tændes af scroll */
+  function wordsToLight(el) {
+    var words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach(function (w, i) {
+      var s = doc.createElement('span');
+      s.className = 'wd';
+      s.style.setProperty('--i', i);
+      s.textContent = w;
+      el.appendChild(s);
+      el.appendChild(doc.createTextNode(' '));
+    });
+    el.style.setProperty('--n', words.length);
+  }
+
+  if (!STATIC) {
+    $$('[data-split]').forEach(splitWords);
+    $$('[data-words]').forEach(wordsToLight);
+  }
+
+  /* --- Reveal ved scroll --- */
+  var revealables = $$('.rv, .rv--clip, [data-split]');
+  if (revealables.length) {
+    if (STATIC || !('IntersectionObserver' in window)) {
+      revealables.forEach(function (el) { el.classList.add('is-in'); });
+    } else {
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            rio.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
+      revealables.forEach(function (el) { rio.observe(el); });
+    }
+  }
+
+  /* --- Fladeskift: fladen under siden skifter blødt, mens man scroller --- */
+  var themed = $$('[data-theme]').filter(function (el) { return el !== doc.body; });
+  function setTheme(t) { if (doc.body.getAttribute('data-theme') !== t) doc.body.setAttribute('data-theme', t); }
+  if (themed.length) {
+    setTheme(themed[0].getAttribute('data-theme'));
+    if ('IntersectionObserver' in window) {
+      var tio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) setTheme(entry.target.getAttribute('data-theme'));
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      themed.forEach(function (el) { tio.observe(el); });
+    }
+  }
+
+  /* --- Tællere --- */
+  function fmt(n) { return n.toLocaleString('da-DK'); }
+  var counters = $$('[data-count]');
+  function countUp(el) {
+    var to = parseFloat(el.getAttribute('data-count'));
+    var from = parseFloat(el.getAttribute('data-from') || 0);
+    var suffix = el.getAttribute('data-suffix') || '';
+    var dur = 1900, t0 = null;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      var e = 1 - Math.pow(1 - k, 4);
+      el.textContent = fmt(Math.round(lerp(from, to, e))) + suffix;
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if (counters.length && !STATIC && 'IntersectionObserver' in window) {
+    counters.forEach(function (el) {
+      el.textContent = fmt(parseFloat(el.getAttribute('data-from') || 0)) + (el.getAttribute('data-suffix') || '');
+    });
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { countUp(entry.target); cio.unobserve(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* --- Scroll-motoren --- */
+  var scenes = [];   /* høje scener: --p */
+  var passes = [];   /* elementer, der bare passerer skærmen: --q */
+  var marquees = [];
+var stacks = [];   /* klæbende kort, der stables oven på hinanden */
+  var SMOOTH = 0.075; /* lavere = længere, blødere eftersving */
+
+  function registerScenes() {
+    scenes = $$('.scene').map(function (el) {
+      var gates = $$('[data-when]', el).map(function (g) {
+        var r = g.getAttribute('data-when').split(',');
+        return { el: g, a: parseFloat(r[0]), b: parseFloat(r[1]), on: null };
+      });
+      var binds = $$('[data-bind]', el).map(function (b) {
+        return {
+          el: b,
+          from: parseFloat(b.getAttribute('data-from')), to: parseFloat(b.getAttribute('data-to')),
+          a: parseFloat(b.getAttribute('data-a') || 0), b: parseFloat(b.getAttribute('data-b') || 1),
+          unit: b.getAttribute('data-unit') || '', last: null
+        };
+      });
+      return { el: el, top: 0, h: 0, cur: 0, tgt: 0, w: -1, gates: gates, binds: binds };
+    });
+    passes = $$('[data-pass]').map(function (el) {
+      return { el: el, top: 0, h: 0, cur: 0, w: -1, out: el.getAttribute('data-pass') === 'out' };
+    });
+    stacks = $$('[data-stack]').map(function (el) { return { cards: $$('.scard', el) }; });
+    marquees = $$('[data-marquee]').map(function (el) {
+      var track = $('.marquee__track', el);
+      return { el: el, track: track, top: 0, h: 0, half: 1, speed: parseFloat(el.getAttribute('data-marquee')) || 0.25 };
+    });
+  }
+
+  function measure() {
+    vh = window.innerHeight;
+    var sy = window.scrollY || window.pageYOffset;
+    docH = Math.max(1, doc.documentElement.scrollHeight - vh);
+    scenes.forEach(function (s) {
+      var r = s.el.getBoundingClientRect();
+      s.top = r.top + sy; s.h = r.height;
+    });
+    passes.forEach(function (p) {
+      var r = p.el.getBoundingClientRect();
+      p.top = r.top + sy; p.h = r.height;
+    });
+    marquees.forEach(function (m) {
+      var r = m.el.getBoundingClientRect();
+      m.top = r.top + sy; m.h = r.height;
+      m.half = m.track ? m.track.scrollWidth / 2 : 1;
+    });
+    $$('[data-fit]').forEach(function (el) {
+      var box = el.parentNode;
+      var fit = Math.min(box.clientWidth / 670, box.clientHeight / 650);
+      el.style.setProperty('--fit', clamp(fit, 0.3, 1.1).toFixed(3));
+    });
+    /* Vandret scroll: hvor langt skal sporet flytte sig? */
+    $$('[data-shift]').forEach(function (el) {
+      var cs = window.getComputedStyle(el.parentNode);
+      var pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      var shift = Math.max(0, el.scrollWidth - (el.parentNode.clientWidth - pad));
+      el.style.setProperty('--shift', shift + 'px');
+    });
+  }
+
+  function writeScene(s) {
+    var p = s.cur;
+    var str = p.toFixed(4);
+    if (str !== s.w) { s.el.style.setProperty('--p', str); s.w = str; }
+    s.gates.forEach(function (g) {
+      var on = p >= g.a && p <= g.b;
+      if (on !== g.on) { g.on = on; if (on) g.el.removeAttribute('inert'); else g.el.setAttribute('inert', ''); }
+    });
+    s.binds.forEach(function (b) {
+      var v = Math.round(lerp(b.from, b.to, clamp((p - b.a) / (b.b - b.a), 0, 1)));
+      if (v !== b.last) { b.last = v; b.el.textContent = v + b.unit; }
+    });
+  }
+
+  var raf = 0, lastT = 0;
+  function frame(now) {
+    raf = 0;
+    var sy = window.scrollY || window.pageYOffset;
+    var dt = Math.min(64, now - lastT || 16.7);
+    lastT = now;
+    var k = 1 - Math.pow(1 - SMOOTH, dt / 16.7);
+    var busy = false;
+
+    if (header) header.setAttribute('data-stuck', sy > 24 ? 'true' : 'false');
+    root.style.setProperty('--sp', clamp(sy / docH, 0, 1).toFixed(4));
+
+    scenes.forEach(function (s) {
+      var span = s.h - vh;
+      s.tgt = span > 0 ? clamp((sy - s.top) / span, 0, 1) : 0;
+      var near = sy + vh * 2 > s.top && sy - vh < s.top + s.h;
+      if (!near) {
+        if (s.cur !== s.tgt) { s.cur = s.tgt; writeScene(s); }
+        return;
+      }
+      var d = s.tgt - s.cur;
+      if (Math.abs(d) < 0.0004) { s.cur = s.tgt; }
+      else { s.cur += d * k; busy = true; }
+      writeScene(s);
+    });
+
+    passes.forEach(function (p) {
+      var near = p.out ? sy < p.top + p.h + vh : (sy + vh * 1.5 > p.top && sy - vh * 0.5 < p.top + p.h);
+      if (!near) return;
+      var t = p.out ? clamp(sy / (p.top + p.h), 0, 1) : clamp((sy + vh - p.top) / (vh + p.h), 0, 1);
+      var d = t - p.cur;
+      if (Math.abs(d) < 0.0004) p.cur = t; else { p.cur += d * k * 1.4; busy = true; }
+      var str = p.cur.toFixed(4);
+      if (str !== p.w) { p.el.style.setProperty('--q', str); p.w = str; }
+    });
+
+    stacks.forEach(function (st) {
+      st.cards.forEach(function (card, i) {
+        var next = st.cards[i + 1];
+        var k = 0;
+        if (next) {
+          var rect = next.getBoundingClientRect();
+          var stick = parseFloat(window.getComputedStyle(next).top) || 0;
+          k = clamp(1 - (rect.top - stick) / Math.max(1, vh * 0.55), 0, 1);
+        }
+        var str = k.toFixed(3);
+        if (card.__k !== str) { card.__k = str; card.style.setProperty('--k', str); }
+      });
+    });
+
+    marquees.forEach(function (m) {
+      if (!m.track) return;
+      if (sy + vh < m.top || sy > m.top + m.h) return;
+      var x = -((((sy - m.top) * m.speed) % m.half) + m.half) % m.half;
+      m.track.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)';
+    });
+
+    if (busy) raf = requestAnimationFrame(frame);
+  }
+  function request() { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); } }
+
+  function initEngine() {
+    registerScenes();
     measure();
-    window.addEventListener('scroll', stick, { passive: true });
-    window.addEventListener('resize', measure, { passive: true });
+    if (STATIC) {
+      scenes.forEach(function (s) { s.el.style.setProperty('--p', '1'); });
+      if (header) header.setAttribute('data-stuck', 'false');
+      window.addEventListener('scroll', function () {
+        if (header) header.setAttribute('data-stuck', (window.scrollY > 24) ? 'true' : 'false');
+      }, { passive: true });
+      passes.forEach(function (p) { p.el.style.setProperty('--q', '0'); });
+      $$('[data-fit]').forEach(function (el) { el.style.setProperty('--fit', '0.8'); });
+      return;
+    }
+    var sy = window.scrollY || window.pageYOffset;
+    scenes.forEach(function (s) {
+      var span = s.h - vh;
+      s.cur = s.tgt = span > 0 ? clamp((sy - s.top) / span, 0, 1) : 0;
+      s.w = -1;
+      writeScene(s);
+    });
+    passes.forEach(function (p) {
+      p.cur = p.out ? clamp(sy / (p.top + p.h), 0, 1) : clamp((sy + vh - p.top) / (vh + p.h), 0, 1);
+      p.el.style.setProperty('--q', p.cur.toFixed(4));
+    });
+    request();
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', function () { measure(); request(); }, { passive: true });
+    window.addEventListener('load', function () { measure(); request(); });
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { measure(); request(); });
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () { measure(); request(); });
+      ro.observe(doc.body);
+    }
+  }
+  initEngine();
+
+  /* --- Mus: lys, magnetiske knapper, hældende kort --- */
+  if (FINE && !STATIC) {
+    var glow = $('.glow');
+    var gx = 0, gy = 0, tx = 0, ty = 0, graf = 0;
+    function glowTick() {
+      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
+      glow.style.transform = 'translate3d(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px,0)';
+      if (Math.abs(tx - gx) + Math.abs(ty - gy) > 0.5) graf = requestAnimationFrame(glowTick); else graf = 0;
+    }
+    if (glow) {
+      window.addEventListener('pointermove', function (e) {
+        tx = e.clientX; ty = e.clientY;
+        glow.setAttribute('data-on', 'true');
+        if (!graf) graf = requestAnimationFrame(glowTick);
+      }, { passive: true });
+    }
+
+    $$('[data-magnet]').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - (r.left + r.width / 2)) / r.width;
+        var y = (e.clientY - (r.top + r.height / 2)) / r.height;
+        el.style.transform = 'translate3d(' + (x * 14).toFixed(1) + 'px,' + (y * 12).toFixed(1) + 'px,0)';
+      });
+      el.addEventListener('pointerleave', function () { el.style.transform = ''; });
+    });
+
+    $$('[data-tilt]').forEach(function (el) {
+      var inner = el;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        inner.style.transition = 'transform .25s ease-out';
+        inner.style.transform = 'perspective(1000px) rotateY(' + (x * 10).toFixed(2) + 'deg) rotateX(' + (-y * 8).toFixed(2) + 'deg) translateZ(0)';
+        el.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%');
+        el.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
+      });
+      el.addEventListener('pointerleave', function () {
+        inner.style.transition = 'transform .9s cubic-bezier(.16,1,.3,1)';
+        inner.style.transform = '';
+      });
+    });
   }
 
   /* --- På denne side: vis hvilket afsnit man står i --- */
-  var subnav = document.querySelector('.onthispage');
+  var subnav = $('.onthispage');
   if (subnav) {
     var spots = [];
-    subnav.querySelectorAll('a[href^="#"]').forEach(function (link) {
-      var target = document.getElementById(link.getAttribute('href').slice(1));
+    $$('a[href^="#"]', subnav).forEach(function (link) {
+      var target = doc.getElementById(link.getAttribute('href').slice(1));
       if (target) spots.push({ link: link, target: target });
     });
     if (spots.length) {
       var mark = function () {
-        var line = window.scrollY + subnav.offsetHeight + 120;
+        var line = window.scrollY + subnav.offsetHeight + 160;
         var current = spots[0];
         spots.forEach(function (spot) {
           if (spot.target.getBoundingClientRect().top + window.scrollY <= line) current = spot;
@@ -50,16 +388,18 @@
   }
 
   /* --- Mobilmenu --- */
-  var burger = document.querySelector('.burger');
-  var nav = document.getElementById('hovedmenu');
+  var burger = $('.burger');
+  var nav = doc.getElementById('hovedmenu');
   if (burger && nav) {
     /* Mens menuen er åben, er resten af siden inert: ellers kan Tab fortsætte ind i
        knapper og links, der ligger skjult bag menuen. */
-    var behind = document.querySelectorAll('main, footer, .callbar');
+    var behind = $$('main, footer, .callbar');
     var setMenu = function (open) {
       nav.setAttribute('data-open', String(open));
       burger.setAttribute('aria-expanded', String(open));
       burger.setAttribute('aria-label', open ? 'Luk menu' : 'Åbn menu');
+      if (header) header.setAttribute('data-menu', open ? 'open' : 'closed');
+      root.style.overflow = open ? 'hidden' : '';
       behind.forEach(function (el) {
         if (open) el.setAttribute('inert', ''); else el.removeAttribute('inert');
       });
@@ -70,7 +410,7 @@
     nav.addEventListener('click', function (e) {
       if (e.target.tagName === 'A') setMenu(false);
     });
-    document.addEventListener('keydown', function (e) {
+    doc.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.getAttribute('data-open') === 'true') {
         setMenu(false);
         burger.focus();
@@ -82,47 +422,31 @@
     });
   }
 
-  /* --- Reveal ved scroll --- */
-  var revealables = document.querySelectorAll('.reveal');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (revealables.length) {
-    if (reduce || !('IntersectionObserver' in window)) {
-      revealables.forEach(function (el) { el.classList.add('is-in'); });
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-in');
-            io.unobserve(entry.target);
-          }
-        });
-      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-      revealables.forEach(function (el) { io.observe(el); });
-    }
-  }
-
-  /* --- Før/efter-skyder --- */
-  document.querySelectorAll('.compare').forEach(function (box) {
-    var range = box.querySelector('.compare__range');
-    if (!range) return;
-    var set = function () {
-      box.style.setProperty('--pos', range.value + '%');
-      range.setAttribute('aria-valuetext', Math.round(range.value) + ' % af før-siden vises');
-    };
-    range.addEventListener('input', set);
-    /* Step er 0,1 for at trækket med musen er glat — men så skal piletasterne tage større skridt */
-    range.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+  /* --- FAQ: bløde åbne/lukke-bevægelser (details/summary virker stadig uden JavaScript) --- */
+  $$('.faq details').forEach(function (d) {
+    var summary = $('summary', d);
+    var body = $('.faq__a', d);
+    if (!summary || !body) return;
+    var anim = null;
+    summary.addEventListener('click', function (e) {
+      if (STATIC) return;
       e.preventDefault();
-      var dir = (e.key === 'ArrowRight' || e.key === 'ArrowUp') ? 1 : -1;
-      range.value = Math.min(100, Math.max(0, parseFloat(range.value) + dir * 5));
-      set();
+      if (anim) anim.cancel();
+      if (!d.open) {
+        d.open = true;
+        var h = body.scrollHeight;
+        anim = body.animate({ height: ['0px', h + 'px'], opacity: [0, 1] }, { duration: 650, easing: 'cubic-bezier(.16,1,.3,1)' });
+        anim.onfinish = function () { anim = null; };
+      } else {
+        var h0 = body.offsetHeight;
+        anim = body.animate({ height: [h0 + 'px', '0px'], opacity: [1, 0] }, { duration: 450, easing: 'cubic-bezier(.65,0,.35,1)' });
+        anim.onfinish = function () { d.open = false; anim = null; };
+      }
     });
-    set();
   });
 
   /* --- Vægtmåler: hvad vejer denne side rent faktisk? --- */
-  var weight = document.querySelector('[data-weight]');
+  var weight = $('[data-weight]');
   if (weight && window.performance && performance.getEntriesByType) {
     var report = function () {
       try {
@@ -141,20 +465,20 @@
         weight.hidden = true;
       }
     };
-    if (document.readyState === 'complete') { setTimeout(report, 120); }
+    if (doc.readyState === 'complete') { setTimeout(report, 120); }
     else { window.addEventListener('load', function () { setTimeout(report, 120); }); }
   } else if (weight) {
     weight.hidden = true;
   }
 
   /* --- Formular: send uden at forlade siden (virker også uden JS) --- */
-  var form = document.querySelector('form.lead-form');
+  var form = $('form.lead-form');
   if (form) {
-    var status = form.querySelector('.form__status');
+    var status = $('.form__status', form);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var btn = form.querySelector('button[type="submit"]');
-      var original = btn.textContent;
+      var btn = $('button[type="submit"]', form);
+      var original = btn.innerHTML;
       btn.disabled = true;
       btn.textContent = 'Sender …';
 
@@ -172,7 +496,7 @@
         status.setAttribute('data-state', 'error');
         status.textContent = 'Beskeden gik ikke igennem. Ring til os på 12 34 56 78, eller skriv til hej@ljoptimization.com.';
         btn.disabled = false;
-        btn.textContent = original;
+        btn.innerHTML = original;
       });
     });
   }

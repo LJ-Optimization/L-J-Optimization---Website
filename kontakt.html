@@ -11,13 +11,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('static');</script>
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body data-theme="ink">
 <a class="skip" href="#main">Spring til indhold</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
 
-<header class="site-header">
-  <div class="wrap site-header__inner">
+<header class="site-header" data-stuck="false">
+  <div class="site-header__inner">
     <a class="logo" href="index.html">L<b>&amp;</b>J Optimization <span>I/S</span></a>
     <button class="burger" type="button" aria-label="Åbn menu" aria-expanded="false" aria-controls="hovedmenu"><i></i></button>
     <nav class="nav" id="hovedmenu" aria-label="Hovedmenu">
@@ -32,29 +35,31 @@
 
 <main id="main">
 
-  <section class="section on-dark blueprint">
+  <section class="contactsec blueprint" data-theme="ink">
+    <div class="orb" style="width:700px;height:700px;left:-12%;top:-26%" aria-hidden="true"></div>
+    <div class="orb orb--flame" style="width:460px;height:460px;right:-8%;bottom:-18%;animation-delay:-5s" aria-hidden="true"></div>
     <div class="wrap contact">
       <div>
         <span class="kicker">Kontakt</span>
-        <h1 style="font-size:clamp(36px,5.2vw,60px)">Fortæl kort,<br>hvad du laver</h1>
-        <p class="lead" style="margin-top:24px">Så vender vi tilbage inden for en hverdag med et forslag og en fast pris. Det koster ikke noget, og du forpligter dig ikke til noget.</p>
+        <h1 data-split>Fortæl kort,<br>hvad du laver</h1>
+        <p class="lead rv" style="margin-top:28px">Så vender vi tilbage inden for en hverdag med et forslag og en fast pris. Det koster ikke noget, og du forpligter dig ikke til noget.</p>
 
         <!-- Ret nummer og mail til jeres egne -->
-        <div class="contact__direct">
+        <div class="contact__direct rv" style="--i:1">
           <a href="tel:+4512345678"><b>Telefon</b><span>12 34 56 78</span></a>
           <a href="mailto:hej@ljoptimization.com"><b>Mail</b><span>hej@ljoptimization.com</span></a>
         </div>
 
-        <p class="small" style="color:var(--muted-dark);margin-top:30px;max-width:44ch">Vi svarer typisk mellem 8 og 18 på hverdage. Ringer du uden for det tidsrum, så læg en besked — vi ringer tilbage.</p>
+        <p class="small contact__hours rv" style="--i:2;color:var(--muted-dark)">Vi svarer typisk mellem 8 og 18 på hverdage. Ringer du uden for det tidsrum, så læg en besked — vi ringer tilbage.</p>
       </div>
 
-      <form class="lead-form" name="tilbud" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <form class="lead-form rv rv--scale" style="--i:1" name="tilbud" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="tilbud">
         <p class="hp"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="field field--row">
           <div>
-            <label for="navn">Navn</label>
+            <label for="navn">Navn<span class="req" aria-hidden="true">*</span></label>
             <input id="navn" name="navn" type="text" autocomplete="name" required>
           </div>
           <div>
@@ -65,11 +70,11 @@
 
         <div class="field field--row">
           <div>
-            <label for="telefon">Telefon</label>
+            <label for="telefon">Telefon<span class="req" aria-hidden="true">*</span></label>
             <input id="telefon" name="telefon" type="tel" autocomplete="tel" required>
           </div>
           <div>
-            <label for="mail">Mail</label>
+            <label for="mail">Mail<span class="req" aria-hidden="true">*</span></label>
             <input id="mail" name="mail" type="email" autocomplete="email" spellcheck="false" required>
           </div>
         </div>
@@ -101,47 +106,32 @@
           <textarea id="besked" name="besked" placeholder="Fx: VVS og fjernvarme på Vestegnen, mest private kunder og lidt akutarbejde."></textarea>
         </div>
 
-        <button class="btn btn--primary btn--wide" type="submit">Send forespørgsel</button>
-        <p class="form__note">Vi bruger kun dine oplysninger til at svare dig. Ikke andet.</p>
+        <button class="btn btn--primary btn--wide btn--lg" type="submit">Send forespørgsel <span class="arr">→</span></button>
+        <p class="form__note">Felter med <span class="req" style="margin:0">*</span> skal udfyldes. Vi bruger kun dine oplysninger til at svare dig. Ikke andet.</p>
         <p class="form__status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head reveal">
+  <section class="sec" data-theme="paper">
+    <div class="wrap tlgrid">
+      <div class="tlgrid__head">
         <span class="kicker">Hvad så nu</span>
-        <h2>Sådan ser den første uge ud</h2>
+        <h2 data-split>Sådan ser den første uge ud</h2>
       </div>
-      <div class="steps reveal">
-        <div class="step">
-          <p class="step__no">01 <span>Inden for en hverdag</span></p>
-          <h3>Vi svarer</h3>
-          <p>Med et par spørgsmål og et forslag til, hvad der giver mening for dig. Ikke en salgsmail.</p>
-        </div>
-        <div class="step">
-          <p class="step__no">02 <span>Når det passer dig</span></p>
-          <h3>Vi ringer i tyve minutter</h3>
-          <p>Gerne i bilen eller i frokostpausen. Vi skal bare høre, hvordan din forretning ser ud.</p>
-        </div>
-        <div class="step">
-          <p class="step__no">03 <span>Dagen efter</span></p>
-          <h3>Du får et tilbud på skrift</h3>
-          <p>Fast pris, hvad der er med, og hvornår siden er live. Ingen bindende accept, ingen opfølgning hver anden dag.</p>
-        </div>
-        <div class="step">
-          <p class="step__no">04 <span>Når du siger ja</span></p>
-          <h3>Vi går i gang</h3>
-          <p>Fra det øjeblik er der fjorten dage til, at siden er online.</p>
-        </div>
-      </div>
+      <ol class="vsteps" data-pass>
+        <li class="vstep tq" style="--s:.17"><p class="vstep__no"><b>01</b> Inden for en hverdag</p><h3>Vi svarer</h3><p>Med et par spørgsmål og et forslag til, hvad der giver mening for dig. Ikke en salgsmail.</p></li>
+        <li class="vstep tq" style="--s:.37"><p class="vstep__no"><b>02</b> Når det passer dig</p><h3>Vi ringer i tyve minutter</h3><p>Gerne i bilen eller i frokostpausen. Vi skal bare høre, hvordan din forretning ser ud.</p></li>
+        <li class="vstep tq" style="--s:.57"><p class="vstep__no"><b>03</b> Dagen efter</p><h3>Du får et tilbud på skrift</h3><p>Fast pris, hvad der er med, og hvornår siden er live. Ingen bindende accept, ingen opfølgning hver anden dag.</p></li>
+        <li class="vstep tq" style="--s:.74"><p class="vstep__no"><b>04</b> Når du siger ja</p><h3>Vi går i gang</h3><p>Fra det øjeblik er der fjorten dage til, at siden er online.</p></li>
+      </ol>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer" data-theme="ink">
+  <div class="site-footer__word" aria-hidden="true">L&amp;J</div>
   <div class="wrap">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
@@ -176,7 +166,7 @@
 
 <div class="callbar">
   <a class="btn btn--primary" href="tel:+4512345678">Ring til os</a>
-  <a class="btn btn--ghost" href="mailto:hej@ljoptimization.com">Send en mail</a>
+  <a class="btn btn--ghost" href="kontakt.html">Få et tilbud</a>
 </div>
 
 <script src="site.js" defer></script>
