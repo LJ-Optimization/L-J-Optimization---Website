@@ -13,6 +13,9 @@ gør på det, skal kunne forsvares over for en potentiel kunde, der kigger med.
   den kører på serveren og sendes aldrig til browseren.
 - Hostes på Netlify, deployes fra GitHub `main`. Push = deploy.
 - Alle stier er relative, så sitet også kan åbnes direkte fra disk.
+- `site.css`, `site.js` og `chat.js` linkes med `?v=N`. Laver du en stor ændring,
+  så tæl N op i alle HTML-filer. CSS og JS caches med `max-age=0, must-revalidate`
+  i `netlify.toml` — sæt den ikke op igen, så får besøgende gammel CSS på ny HTML.
 - Filerne ligger fladt i roden (`site.css`, ikke `assets/css/site.css`).
   Det var et bevidst valg efter problemer med mappestruktur ved upload.
   Skal det laves om til mapper igen, skal alle stier i alle HTML-filer rettes.
