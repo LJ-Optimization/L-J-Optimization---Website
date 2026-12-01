@@ -638,7 +638,40 @@ html.flad .story .ch:not(.ch--first) h2{transform:translate3d(calc(max(0,.45 - v
 html.flad .score,html.flad .story__rail,html.flad .scrollcue,html.flad .story__num,html.flad .story__floor,html.flad .cmp{display:none}
 html.flad .dev__tag{display:block;font-size:calc(10.5px / var(--fit));line-height:1.4;white-space:normal;top:calc(100% + 12px / var(--fit))}
 
+/* Telefon: forsidens egen forvandling — en scannerlinje kører ned over den gamle side,
+   og bag den står den nye side færdig. Enheden retter sig op, mens det sker, og til sidst
+   ringer telefonen. Alt styres af --p (0 → 1, mens enheden glider op over skærmen). */
+.scan{display:none}
+html.flad .story{overflow-x:clip}
+html.flad .dev{
+  --sc:clamp(0,calc((var(--p) - .06) / .54),1);
+  --me:0;--tB:0;
+  --tA:calc(1 - var(--sc) * .85);
+  --k:clamp(0,calc((var(--sc) - .55) * 5),1)
+}
+html.flad .story .n-layer .tl{--e:1}
+html.flad .story .n-layer .n-callbar{--e:0}
+html.flad .story .junk,html.flad .story .o-fade{--e:0}
+html.flad .story .pin{display:none}
+html.flad .story .o-layer{background:#fff;border-radius:inherit;clip-path:inset(calc(var(--sc) * 100%) 0 0 0)}
+html.flad .scan{
+  display:block;position:absolute;left:0;right:0;top:calc(var(--sc) * 100%);z-index:6;height:0;pointer-events:none;
+  opacity:clamp(0,min(calc(var(--sc) * 25),calc((1 - var(--sc)) * 25)),1)
+}
+html.flad .scan i{
+  position:absolute;left:-2%;right:-2%;top:calc(-2px / var(--fit));height:calc(4px / var(--fit));border-radius:4px;
+  background:linear-gradient(90deg,transparent,var(--cold-2) 18%,#fff 50%,var(--flame) 82%,transparent);
+  box-shadow:0 0 calc(18px / var(--fit)) calc(4px / var(--fit)) rgba(127,196,220,.55),0 0 calc(46px / var(--fit)) calc(10px / var(--fit)) rgba(226,84,43,.25)
+}
+/* Et kort lysskær lige under linjen, hvor den nye side "tegnes" */
+html.flad .scan::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:calc(70px / var(--fit));
+  background:linear-gradient(to top,rgba(127,196,220,.28),transparent)
+}
+html.flad .story .call{right:calc(-14px / var(--fit));--s:.56 !important;--d:.07 !important}
+
 /* Telefon: alle scener scroller som almindelige sektioner; animationen følger med */
+html.flad,html.flad body{overflow-x:clip}
 html.flad .scene{height:auto}
 html.flad .scene__stage{position:relative;height:auto;overflow:hidden}
 html.flad .manifesto .scene__stage{padding:96px 0 110px}
