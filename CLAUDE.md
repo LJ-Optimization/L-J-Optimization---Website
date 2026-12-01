@@ -8,7 +8,9 @@ Sitet har to job: skaffe kundeemner, og fungere som arbejdsprøve. Alt hvad vi
 gør på det, skal kunne forsvares over for en potentiel kunde, der kigger med.
 
 ## Teknik
-- Statisk HTML og CSS. Ingen framework, ingen build, ingen afhængigheder.
+- Statisk HTML og CSS. Ingen framework, ingen build, ingen afhængigheder i selve
+  sitet. Den eneste afhængighed er Anthropics SDK til chatfunktionen (se nedenfor);
+  den kører på serveren og sendes aldrig til browseren.
 - Hostes på Netlify, deployes fra GitHub `main`. Push = deploy.
 - Alle stier er relative, så sitet også kan åbnes direkte fra disk.
 - Filerne ligger fladt i roden (`site.css`, ikke `assets/css/site.css`).
@@ -18,6 +20,28 @@ gør på det, skal kunne forsvares over for en potentiel kunde, der kigger med.
   til at overskue. Bliver det til femten, så flyt sitet til Eleventy.
 - Kontaktformularen kører på Netlify Forms (`data-netlify="true"` plus skjult
   `form-name`). Den virker ikke lokalt, kun efter deploy.
+
+## Chatbotten
+- Knappen "Spørg om priser" og chatvinduet kommer fra `chat.js` (+ en blok
+  nederst i `site.css`). Den taler med `netlify/functions/chat.mjs` på
+  `/api/chat`, som kalder Claude. Kræver `ANTHROPIC_API_KEY` i Netlifys
+  miljøvariabler. Nøglen må aldrig stå i koden.
+- **Botten har ingen egen videnfil.** Den læser `<main>` på de seks sider i
+  `chat/viden.mjs` ved hver opstart. Ret en pris på `priser.html`, og botten
+  kender den efter næste deploy. Det, der er `aria-hidden`, skjult, formularer
+  og knapper, kommer ikke med. Tilføjes en ny side, skal den på listen i
+  `chat/viden.mjs` og i `included_files` i `netlify.toml`.
+- Reglerne for, hvad den må sige, står i `chat/regler.mjs`. Kør
+  `chat/testspoergsmaal.md` igennem efter ændringer i regler eller tekster.
+- Vil en besøgende kontaktes, kalder botten værktøjet `send_henvendelse`.
+  Serveren tjekker navn og telefon/mail og bekræfter med fast tekst; browseren
+  sender henvendelsen til Netlify Forms (`chat-henvendelse`, skjult formular i
+  `kontakt.html`) med hele samtalen. Den lander samme sted som kontaktformularen.
+- Ingen cookies: samtalen ligger i `sessionStorage` og forsvinder, når fanen
+  lukkes. Chatten står ikke på demoerne — de er opdigtede virksomheder.
+- Værn: max 30 beskeder pr. samtale, 1.500 tegn pr. besked, 30 kald pr. IP pr.
+  ti minutter, kun fra egen oprindelse. Den rigtige bremse er forbrugsloftet i
+  Anthropic-konsollen — det skal altid være sat.
 
 ## Design
 - Farver og skrifttyper står som CSS-variabler øverst i `site.css`. Rediger dem

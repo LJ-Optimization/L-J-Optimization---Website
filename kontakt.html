@@ -169,6 +169,13 @@
   <a class="btn btn--ghost" href="kontakt.html">Få et tilbud</a>
 </div>
 
+<!-- Til chatbottens henvendelser. Netlify finder formularen ved deploy; den vises ikke. -->
+<form name="chat-henvendelse" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="navn"><input name="telefon"><input name="mail"><input name="firma"><input name="fag">
+  <textarea name="behov"></textarea><input name="side"><textarea name="samtale"></textarea><input name="bot-field">
+</form>
+
 <script src="site.js" defer></script>
+<script src="chat.js" defer></script>
 </body>
 </html>

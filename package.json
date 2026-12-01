@@ -1,0 +1,8 @@
+{
+  "name": "ljoptimization-site",
+  "private": true,
+  "description": "Kun til chatfunktionen i netlify/functions. Selve sitet har ingen afhængigheder og intet build.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0"
+  }
+}

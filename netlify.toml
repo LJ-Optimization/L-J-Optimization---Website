@@ -2,6 +2,12 @@
   publish = "."
   command = ""
 
+# Chatbotten (netlify/functions/chat.mjs) læser sine svar fra sitets egne
+# sider. De skal derfor pakkes med funktionen.
+[functions]
+  node_bundler = "esbuild"
+  included_files = ["index.html", "ydelser.html", "priser.html", "om.html", "arbejde.html", "kontakt.html"]
+
 # Pæne adresser uden .html
 [[redirects]]
   from = "/arbejde"
