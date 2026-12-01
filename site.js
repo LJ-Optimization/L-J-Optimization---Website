@@ -80,6 +80,8 @@
     $$('[data-split]').forEach(splitWords);
     /* Forsidens kapitler: ordene flyver ind og ud med scroll (se .fly i site.css) */
     if (FLAD) $$('.story .ch:not(.ch--first)').forEach(function (ch) { ch.setAttribute('data-pass', ''); });
+    /* Telefon: processens fire skridt følger scrollet enkeltvis (se .pstep under html.flad) */
+    if (FLAD) $$('.proc .pstep').forEach(function (st) { st.setAttribute('data-pass', ''); });
     else $$('.story [data-fly], .story .ch:not(.ch--first) .lead').forEach(function (el) {
       splitWords(el); el.classList.add('fly');
     });

@@ -680,6 +680,29 @@ html.flad .xp-scene .scene__stage{display:block;padding:80px 0 96px}
 html.flad .xp__grid{display:flex;flex-direction:column;height:auto;padding:0 var(--pad);gap:18px}
 html.flad .xp{order:-1;height:min(112vw,520px)}
 html.flad .proc .scene__stage{padding:90px 0 100px}
+/* Telefon: processen som en lodret tidslinje. Linjen fyldes, mens man scroller, og hvert
+   skridt glider ind fra højre og tænder sit punkt på linjen, når det kommer frem. */
+html.flad .proc__rail{padding:0 var(--pad)}
+html.flad .proc__track{flex-direction:column;width:auto;transform:none;gap:16px;position:relative;padding-left:34px;will-change:auto}
+html.flad .proc__track::before,html.flad .proc__track::after{content:"";position:absolute;left:9px;top:28px;width:2px;border-radius:2px}
+html.flad .proc__track::before{bottom:28px;background:var(--hair)}
+html.flad .proc__track::after{height:calc(var(--pp) * (100% - 56px));background:linear-gradient(var(--cold-2),var(--flame))}
+html.flad .pstep{
+  --pi:clamp(0,calc((var(--q,0) - .08) / .3),1);
+  flex:none;min-height:0;overflow:visible;padding:20px 20px 22px;
+  opacity:calc(.12 + var(--pi) * .88);
+  transform:translate3d(calc((1 - var(--pi)) * 54px),0,0) rotate(calc((1 - var(--pi)) * 2.5deg));transform-origin:0 50%
+}
+html.flad .pstep::before{
+  content:"";position:absolute;left:-31px;top:22px;width:14px;height:14px;border-radius:50%;
+  background:var(--ink);border:2px solid color-mix(in srgb,var(--cold-2) calc(var(--pi) * 100%),var(--hair));
+  box-shadow:0 0 0 calc(var(--pi) * 6px) rgba(127,196,220,.16);transform:scale(calc(.7 + var(--pi) * .3))
+}
+html.flad .pstep__ico{width:74px;right:12px;top:10px;
+  transform:translate3d(calc((1 - var(--pi)) * 34px),calc((1 - var(--pi)) * -18px),0) rotate(calc((1 - var(--pi)) * -24deg));opacity:var(--pi)}
+html.flad .pstep__no{font-size:54px;padding-bottom:16px;gap:10px;
+  -webkit-text-stroke-color:color-mix(in srgb,var(--cold-2) calc(var(--pi) * 100%),var(--hair))}
+html.flad .proc__foot{display:none}
 html.flad .pledgescene .scene__stage{display:block;padding:90px 0 100px}
 html.flad .pledgescene__grid{padding-top:0}
 html.flad .scard{position:relative;top:auto;--k:0 !important}
