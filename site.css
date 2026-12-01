@@ -1232,7 +1232,10 @@ form.lead-form>*{position:relative}
 .chat__ny{font-size:13px;padding:8px 12px;white-space:nowrap}
 .chat__ny[hidden]{display:none}
 .chat__luk{width:40px;height:40px;font-size:24px;line-height:1;display:grid;place-items:center}
-.chat__ny:hover,.chat__luk:hover{color:var(--paper);border-color:var(--muted-dark)}
+.chat__ny:hover,.chat__luk:hover,.chat__stor:hover{color:var(--paper);border-color:var(--muted-dark)}
+.chat__stor{display:none;background:transparent;color:var(--muted-dark);border:1px solid var(--line-dark);border-radius:999px;cursor:pointer;place-items:center;padding:0}
+.chat__stor svg{width:16px;height:16px}
+@media (max-width:720px){.chat__stor{display:grid}}
 
 .chat__log{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
 /* Luft mellem din besked og svaret, så det er tydeligt, hvem der skrev hvad */
@@ -1279,18 +1282,36 @@ form.lead-form>*{position:relative}
   .chat-fab__txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .chat-fab__dot{display:none}
   .chat-fab__ico{display:block}
-  /* Kort, der glider op over handlingsbjælken — siden kan stadig ses ovenover.
-     Når tastaturet er fremme, sætter chat.js --kb og --vvh, så feltet ikke gemmes. */
+  /* Lille kort i højre side, over handlingsbjælken. Knappen ⤢ gør det stort.
+     Mens man skriver, sætter chat.js .is-kb (+ --kb/--vvh), så kortet står lige over
+     tastaturet — kun mens tekstfeltet har fokus, så det ikke hopper, når man scroller. */
   .chat{
-    left:10px;right:10px;width:auto;
-    bottom:max(calc(84px + env(safe-area-inset-bottom,0px)),calc(var(--kb,0px) + 10px));
-    height:min(56svh,480px,calc(var(--vvh,100svh) - 96px));
-    border-radius:24px;transform:translateY(30px) scale(.97);transform-origin:50% 100%;
-    box-shadow:0 30px 70px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04)
+    left:auto;right:10px;width:min(290px,calc(100vw - 70px));
+    bottom:calc(84px + env(safe-area-inset-bottom,0px));
+    height:min(44svh,380px);
+    border-radius:22px;transform:translateY(24px) scale(.96);transform-origin:100% 100%;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.05);
+    transition:opacity .3s ease,transform .45s var(--ease),width .4s var(--ease),height .4s var(--ease)
   }
-  .chat__head{padding:14px 14px 12px 18px}
-  .chat__titel{font-size:20px}
-  .chat__note{margin:8px 16px 12px}
+  .chat.is-stor{width:calc(100vw - 20px);height:min(76svh,660px)}
+  .chat.is-kb{bottom:calc(var(--kb,0px) + 8px);height:min(300px,calc(var(--vvh,100svh) * .6))}
+  .chat.is-stor.is-kb{height:calc(var(--vvh,100svh) - 72px)}
+  .chat__head{padding:12px 10px 10px 16px;gap:8px}
+  .chat__kicker{font-size:10px;letter-spacing:.14em;margin-bottom:2px}
+  .chat__titel{font-size:18px}
+  .chat__luk,.chat__stor{width:36px;height:36px}
+  .chat__log{padding:12px 14px 6px;gap:8px}
+  .chat__msg{font-size:14.5px}
+  .chat__msg--user{padding:8px 12px}
+  .chat__msg--user+.chat__msg--bot,.chat__msg--bot+.chat__msg--user{margin-top:14px}
+  .chat__forslag{padding:0 12px;gap:6px}
+  .chat__chip{font-size:13px;padding:6px 11px}
+  .chat__form{margin:0 10px 10px;padding:5px 5px 5px 13px}
+  .chat__send{width:38px;height:38px}
+  .chat__note{margin:0 14px 12px;font-size:11.5px}
+  /* Det lille kort: kun det nødvendige */
+  .chat:not(.is-stor) .chat__note,.chat:not(.is-stor) .chat__ny,.chat:not(.is-stor) .chat__kx{display:none}
+  .chat:not(.is-stor) .chat__chip{font-size:12.5px}
 }
 
 @media (prefers-reduced-motion:reduce){

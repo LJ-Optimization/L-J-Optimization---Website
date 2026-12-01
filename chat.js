@@ -37,9 +37,12 @@
   var panel = el('section', { class: 'chat', id: 'chat', role: 'dialog', 'aria-labelledby': 'chat-titel', hidden: '' });
   panel.innerHTML =
     '<header class="chat__head">' +
-      '<div><p class="chat__kicker">AI-assistent · svarer med det samme</p><h2 class="chat__titel" id="chat-titel">Spørg L&amp;J</h2></div>' +
+      '<div><p class="chat__kicker">AI-assistent<span class="chat__kx"> · svarer med det samme</span></p><h2 class="chat__titel" id="chat-titel">Spørg L&amp;J</h2></div>' +
       '<div class="chat__ctl">' +
         '<button class="chat__ny" type="button">Start forfra</button>' +
+        '<button class="chat__stor" type="button" aria-label="Gør chatten større" aria-pressed="false">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '</button>' +
         '<button class="chat__luk" type="button" aria-label="Luk chatten"><span aria-hidden="true">×</span></button>' +
       '</div>' +
     '</header>' +
@@ -135,17 +138,41 @@
   /* ---------- Åbn og luk ---------- */
   var mobil = window.matchMedia('(max-width: 720px)');
 
-  // Tastaturet på telefonen: løft kortet, så tekstfeltet ikke gemmes bag det
-  var vv = window.visualViewport;
+  // Tastaturet på telefonen: løft kortet, så tekstfeltet ikke gemmes bag det.
+  // Kun mens feltet har fokus — ellers hopper kortet, når adresselinjen glider ind og ud.
+  var vv = window.visualViewport, kbRaf = 0;
   function tastatur() {
-    if (!vv || !mobil.matches || panel.hidden) {
-      panel.style.removeProperty('--kb'); panel.style.removeProperty('--vvh'); return;
+    kbRaf = 0;
+    var kb = 0;
+    if (vv && mobil.matches && !panel.hidden && document.activeElement === felt) {
+      kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
     }
-    var kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-    panel.style.setProperty('--kb', Math.round(kb) + 'px');
-    panel.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+    var paa = kb > 120;
+    if (paa) {
+      panel.style.setProperty('--kb', Math.round(kb) + 'px');
+      panel.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+    }
+    panel.classList.toggle('is-kb', paa);
   }
-  if (vv) { vv.addEventListener('resize', tastatur); vv.addEventListener('scroll', tastatur); }
+  function planlaeg() { if (!kbRaf) kbRaf = requestAnimationFrame(tastatur); }
+  if (vv) { vv.addEventListener('resize', planlaeg); vv.addEventListener('scroll', planlaeg); }
+  felt.addEventListener('focus', function () { planlaeg(); setTimeout(planlaeg, 350); });
+  felt.addEventListener('blur', function () { setTimeout(planlaeg, 60); });
+
+  // Lille eller stor (kun telefon)
+  var stor = panel.querySelector('.chat__stor');
+  function saetStoerrelse(paa) {
+    tilstand.stor = !!paa; gem();
+    panel.classList.toggle('is-stor', !!paa);
+    stor.setAttribute('aria-pressed', paa ? 'true' : 'false');
+    stor.setAttribute('aria-label', paa ? 'Gør chatten mindre' : 'Gør chatten større');
+    stor.innerHTML = paa
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 14h6v6M20 10h-6V4M10 14l-7 7M14 10l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    requestAnimationFrame(function () { log.scrollTop = log.scrollHeight; });
+  }
+  stor.addEventListener('click', function () { saetStoerrelse(!tilstand.stor); });
+  saetStoerrelse(tilstand.stor);
 
   function aabn(fokus) {
     panel.hidden = false;
