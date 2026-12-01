@@ -94,6 +94,11 @@ Sitet er bygget som én lang bevægelse, ikke som stablede bånd.
   `.onthispage`, `.callbar` (fast handlingsbjælke på mobil ≤720px).
 - Sideskift bruger View Transitions (`@view-transition`), hvor browseren kan.
 
+- **Telefon (≤720px) på forsiden**: `<head>` sætter `html.flad`. Så er hovedscenen
+  ikke klæbende og ikke scroll-styret: overskrift, før/efter-grebet og de fem trin
+  som almindelige afsnit, der glider ind. Besluttet dec. 2026 — de lange scroll-
+  animationer føltes tunge på telefon. Computeren har den fulde forvandling.
+
 ### Isometriske renders
 Ikonerne er håndtegnet SVG i isometrisk projektion — ikke fotos, ikke billeder
 fra et bibliotek. De vejer et par KB, er knivskarpe og bruger sitets egne farver.

@@ -12,6 +12,7 @@
   var doc = document;
   var root = doc.documentElement;
   var STATIC = root.classList.contains('static');
+  var FLAD = root.classList.contains('flad'); /* telefon: forsidens scene er en almindelig side */
   var FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   function $(sel, ctx) { return (ctx || doc).querySelector(sel); }
@@ -78,7 +79,8 @@
   if (!STATIC) {
     $$('[data-split]').forEach(splitWords);
     /* Forsidens kapitler: ordene flyver ind og ud med scroll (se .fly i site.css) */
-    $$('.story [data-fly], .story .ch:not(.ch--first) .lead').forEach(function (el) {
+    if (FLAD) $$('.story .ch:not(.ch--first)').forEach(function (ch) { ch.classList.add('rv'); });
+    else $$('.story [data-fly], .story .ch:not(.ch--first) .lead').forEach(function (el) {
       splitWords(el); el.classList.add('fly');
     });
     $$('[data-words]').forEach(wordsToLight);
@@ -154,7 +156,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
   var SMOOTH = 0.075; /* lavere = længere, blødere eftersving */
 
   function registerScenes() {
-    scenes = $$('.scene').map(function (el) {
+    scenes = $$('.scene').filter(function (el) { return !(FLAD && el.classList.contains('story')); }).map(function (el) {
       var gates = $$('[data-when]', el).map(function (g) {
         var r = g.getAttribute('data-when').split(',');
         return { el: g, a: parseFloat(r[0]), b: parseFloat(r[1]), on: null };
@@ -424,7 +426,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
      nedefra og flyver op og ud igen, mens næste kapitel er på vej. */
   (function flyvendeOrd() {
     var story = $('.story');
-    if (!story || STATIC) return;
+    if (!story || STATIC || FLAD) return;
     var BLOD = 0.035, LAENGDE = 0.07;
     function num(el, navn, std) { var v = parseFloat(el.style.getPropertyValue(navn)); return isNaN(v) ? std : v; }
     var kapitler = $$('.ch', story).map(function (ch) {
@@ -460,6 +462,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
   })();
 
   initEngine();
+  if (FLAD) { var st = $('.story'); if (st && st.__hooks) st.__hooks.forEach(function (h) { h(0); }); }
 
   /* --- Mus: lys, magnetiske knapper, hældende kort --- */
   if (FINE && !STATIC) {

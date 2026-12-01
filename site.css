@@ -621,6 +621,22 @@ html:not(.js) .story__num,html.static .story__num{display:none}
   .ch:not(.ch--first){bottom:0}
 }
 
+/* Telefon (html.flad, sat i <head> på forsiden): ingen klæbende scroll-forvandling.
+   Øverst overskrift og den side, man kan trække i (før/efter); derefter de fem trin
+   som almindelige afsnit, der glider ind, når man når dem. */
+html.flad .story{height:auto}
+html.flad .story .scene__stage{position:relative;height:auto;overflow:visible}
+html.flad .story__inner{display:flex;flex-direction:column;gap:0;padding-top:calc(var(--headerh,64px) + 26px);padding-bottom:64px}
+html.flad .story__copy{display:contents}
+html.flad .story .ch{position:relative;inset:auto;filter:none;padding:0;justify-content:flex-start}
+html.flad .story .ch--first{order:0;opacity:1;transform:none}
+html.flad .story__device{order:1;height:calc((100vw - 2 * var(--pad)) * .92);margin:18px 0 0}
+html.flad .story .ch:not(.ch--first){order:2;margin-top:72px}
+html.flad .story .ch:not(.ch--first):not(.is-in){opacity:0;transform:translate3d(0,46px,0)}
+html.flad .story .ch:not(.ch--first).is-in{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+html.flad .score,html.flad .story__rail,html.flad .scrollcue,html.flad .story__num,html.flad .story__floor,html.flad .story__tint{display:none}
+html.flad .dev__tag{display:block;font-size:calc(10.5px / var(--fit));line-height:1.4;white-space:normal;top:calc(100% + 12px / var(--fit))}
+
 /* "Statisk" stilling: kapitlerne står som almindelig tekst */
 html:not(.js) .story__inner,html.static .story__inner{grid-template-columns:1fr;gap:40px;padding-top:calc(var(--headerh,72px) + 24px);padding-bottom:70px}
 html:not(.js) .story__copy,html.static .story__copy{height:auto;display:grid;gap:56px}
@@ -1286,16 +1302,19 @@ form.lead-form>*{position:relative}
      Mens man skriver, sætter chat.js .is-kb (+ --kb/--vvh), så kortet står lige over
      tastaturet — kun mens tekstfeltet har fokus, så det ikke hopper, når man scroller. */
   .chat{
+    --ch:min(44svh,380px);
     left:auto;right:10px;width:min(290px,calc(100vw - 70px));
-    bottom:calc(84px + env(safe-area-inset-bottom,0px));
-    height:min(44svh,380px);
+    top:calc(100svh - 84px - env(safe-area-inset-bottom,0px) - var(--ch));bottom:auto;
+    height:var(--ch);
     border-radius:22px;transform:translateY(24px) scale(.96);transform-origin:100% 100%;
     box-shadow:0 30px 70px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.05);
     transition:opacity .3s ease,transform .45s var(--ease),width .4s var(--ease),height .4s var(--ease)
   }
-  .chat.is-stor{width:calc(100vw - 20px);height:min(76svh,660px)}
-  .chat.is-kb{bottom:calc(var(--kb,0px) + 8px);height:min(300px,calc(var(--vvh,100svh) * .6))}
-  .chat.is-stor.is-kb{height:calc(var(--vvh,100svh) - 72px)}
+  .chat.is-stor{width:calc(100vw - 20px);--ch:min(76svh,660px)}
+  .chat.is-kb{top:auto;bottom:calc(var(--kb,0px) + 8px);--ch:min(300px,calc(var(--vvh,100svh) * .6))}
+  .chat.is-stor.is-kb{--ch:calc(var(--vvh,100svh) - 72px)}
+  /* Ingen elastik i top og bund, mens chatten er åben */
+  html.chat-open,html.chat-open body{overscroll-behavior-y:none}
   .chat__head{padding:12px 10px 10px 16px;gap:8px}
   .chat__kicker{font-size:10px;letter-spacing:.14em;margin-bottom:2px}
   .chat__titel{font-size:18px}
