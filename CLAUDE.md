@@ -86,7 +86,7 @@ Sitet er bygget som én lang bevægelse, ikke som stablede bånd.
 - **Forsidens hovedscene** viser en opdigtet gammel side (Nordvest VVS) der
   ryddes og bygges om. Den skal fortsat være tydeligt mærket som opdigtet, og
   tal på den gamle side må ikke opfindes (vægtbjælken viser ingen tal for
-  "før"; "5 KB" er målt på `demo-vvs.html`).
+  "før"; "13 KB" er `demo-vvs.html` + `demo.css`, gzippet, målt dec. 2026).
 - Byggeklodser: `.story` (før → efter), `.manifesto`, `.xp-scene` (eksploderet
   telefon i CSS 3D), `.proc` (vandret scroll), `.stack`/`.scard`, `.vsteps`
   (tidslinje der tegner sig), `.pledgescene`, `.play` (de otte variabler som
@@ -146,6 +146,12 @@ fra et bibliotek. De vejer et par KB, er knivskarpe og bruger sitets egne farver
 - **Demoerne er opdigtede virksomheder.** `demo-vvs.html` og `demo-el.html`
   skal beholde den sorte bjælke øverst, der siger det, og deres `noindex`.
   De må ikke fremstilles som rigtige kunder.
+  Demoerne (v2, dec. 2026) har **ingen JavaScript**: prisvælger og områdekort er
+  radioknapper + `:has()`, animationer er CSS `animation-timeline`, spørgsmål er
+  `<details>`. Begge sider deler `demo.css` og sætter kun otte variabler hver
+  (syv farver og `--radius`; knapperne følger radius via `--pill`). Det er de
+  påstande, `arbejde.html` og forsiden bygger på — hold dem sande, og mål
+  vægten igen, hvis demoerne ændres.
 - **Ingen cookies.** Der er intet cookiebanner, fordi der ikke sættes cookies.
   Tilføjes analytics, skal det være serverside (Netlify Analytics eller
   Plausible) — ellers skal der samtykke til, og så mister vi den fordel.

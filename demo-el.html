@@ -7,30 +7,28 @@
 <meta name="description" content="Demoside bygget af L&amp;J Optimization. Holm El er en opdigtet virksomhed.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#14161A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314161A'/%3E%3Cpath d='M18 5 10 18h5l-1 9 8-13h-5z' fill='%23FFD100'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2314161A'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='bold' fill='%23FFD100' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="demo.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css?v=2">
 <style>
-  /* Samme stylesheet, anden virksomhed. Kun variablerne er skiftet. */
+  /* Samme stylesheet som Nordvest VVS. Kun de otte variabler er anderledes. */
   :root{
-    --brand:#14161A;
-    --brand-dark:#0A0B0D;
+    --brand:#1C1F24;
+    --brand-2:#0C0D10;
     --accent:#FFD100;
     --accent-ink:#14161A;
-    --soft:#F4F4F2;
-    --line:#E3E3E0;
-    --radius:2px;
+    --accent-text:#7A6100;
+    --soft:#F4F4F1;
+    --line:#E3E3DE;
+    --radius:4px;
   }
-  .brand strong{letter-spacing:-.04em;text-transform:uppercase}
-  .head span{color:#8A6D00}
-  .svc__price{color:#8A6D00}
-  .steps3 div{border-top-color:var(--accent)}
-  .steps3 b{color:#8A6D00}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Spring til indhold</a>
+<div class="progress" aria-hidden="true"></div>
 
 <div class="demobar">
   <div class="wrap">
@@ -39,158 +37,326 @@
   </div>
 </div>
 
+<div class="ticker">
+  <p class="sr">Timepris 645 kr. inkl. moms. Ladestander fra 6.500 kr. El-tjek 2.200 kr.</p>
+  <div class="ticker__track" aria-hidden="true">
+    <span>Timepris 645 kr. inkl. moms</span><span>Ladestander fra 6.500 kr.</span><span>Ny eltavle fra 9.800 kr.</span><span>El-tjek 2.200 kr.</span><span>Kørsel på Vestegnen 250 kr.</span>
+    <span>Timepris 645 kr. inkl. moms</span><span>Ladestander fra 6.500 kr.</span><span>Ny eltavle fra 9.800 kr.</span><span>El-tjek 2.200 kr.</span><span>Kørsel på Vestegnen 250 kr.</span>
+  </div>
+</div>
+
 <header class="top">
-  <div class="wrap top__inner">
-    <a class="brand" href="#top"><strong>Holm El</strong><small>Aut. elinstallatør · Glostrup</small></a>
-    <nav>
+  <div class="wrap top__in">
+    <a class="brand" href="#main"><span class="brand__mark" aria-hidden="true">H</span><span><strong>Holm El</strong><small>Aut. elinstallatør · Glostrup</small></span></a>
+    <nav class="nav" aria-label="Sider">
       <a href="#ydelser">Ydelser</a>
       <a href="#priser">Priser</a>
       <a href="#omraade">Område</a>
-      <a href="#kontakt">Kontakt</a>
-      <a class="call" href="tel:+4523456789">Ring 23 45 67 89</a>
+      <a href="#spoergsmaal">Spørgsmål</a>
     </nav>
+    <a class="call" href="tel:+4523456789"><span class="call__dot" aria-hidden="true"></span><svg class="call__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" fill="currentColor"/></svg><span class="call__txt">Ring 23 45 67 89</span><span class="sr">Ring til os</span></a>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
   <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
     <div class="wrap hero__grid">
-      <div>
-        <h1>Elektriker på Vestegnen, der tager telefonen</h1>
-        <p>Ladestander, ny eltavle, HPFI der slår fra eller bare en stikkontakt der skal flyttes. Vi giver dig et tidspunkt, og vi holder det.</p>
-        <div class="hero__btns">
-          <a class="btn btn--accent" href="tel:+4523456789">Ring 23 45 67 89</a>
-          <a class="btn btn--line" href="#kontakt">Få et tilbud</a>
+      <div class="hero__copy">
+        <p class="eyebrow in"><span class="live" aria-hidden="true"></span>Ledige tider i denne uge</p>
+        <h1 class="in" style="--d:1">Elektriker på Vestegnen, <em>der tager telefonen</em></h1>
+        <p class="lead in" style="--d:2">Ladestander, ny eltavle, HPFI der slår fra, eller bare en stikkontakt der skal flyttes. Du får prisen, før vi kører, og et tidspunkt, vi holder.</p>
+        <div class="btns in" style="--d:3">
+          <a class="btn btn--accent btn--big" href="tel:+4523456789"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" fill="currentColor"/></svg>Ring 23 45 67 89</a>
+          <a class="btn btn--ghost" href="#priser">Se alle priser</a>
         </div>
-        <p class="hero__badges"><span>Aut. elinstallatør</span><span>Ladestandere</span><span>Fast pris på tilbud</span><span>Vi rydder op</span></p>
-      </div>
-      <div class="hero__card">
-        <h3>Mest efterspurgt lige nu</h3>
-        <ul>
-          <li>Ladestander til elbil — inkl. tilmelding</li>
-          <li>Ny eltavle med HPFI og gruppetavle</li>
-          <li>Fejlfinding når strømmen går</li>
-          <li>El-tjek før boligsalg</li>
+        <ul class="badges in" style="--d:4">
+          <li>Aut. elinstallatør</li><li>Fast pris på tilbud</li><li>Vi rydder op</li>
         </ul>
-        <a class="btn btn--dark" href="#kontakt" style="background:var(--accent);color:var(--accent-ink)">Bed om et tilbud</a>
+      </div>
+
+      <div class="hero__art in" style="--d:2" aria-hidden="true">
+        <svg class="art" viewBox="0 0 400 300">
+          <!-- gulvplade -->
+          <polygon class="f-b2" points="40,160 40,184 200,264 200,240"/>
+          <polygon class="f-b" points="360,160 360,184 200,264 200,240"/>
+          <polygon class="f-bm" points="200,80 360,160 200,240 40,160"/>
+          <!-- parkeringsfelt -->
+          <polygon points="248,168 316,202 268,226 200,192" fill="none" class="s-a" stroke-width="3" stroke-dasharray="10 7" opacity=".8"/>
+          <!-- ladestander -->
+          <polygon class="f-b2" points="150,92 150,192 182,208 182,108"/>
+          <polygon class="f-b" points="214,92 214,192 182,208 182,108"/>
+          <polygon class="f-bh" points="182,76 214,92 182,108 150,92"/>
+          <polygon class="f-a" points="156,112 176,122 176,148 156,138"/>
+          <polygon class="f-ah" points="160,118 172,124 172,132 160,126" opacity=".7"/>
+          <!-- kabel og stik -->
+          <path d="M186,170 C206,186 226,186 246,196" fill="none" class="s-ad" stroke-width="9" stroke-linecap="round"/>
+          <path d="M186,170 C206,186 226,186 246,196" fill="none" class="s-a" stroke-width="5" stroke-linecap="round"/>
+          <polygon class="f-ad" points="244,190 244,204 258,211 258,197"/>
+          <polygon class="f-a" points="258,197 258,211 266,207 266,193"/>
+          <polygon class="f-ah" points="244,190 252,186 266,193 258,197"/>
+          <!-- lyn -->
+          <polygon class="f-a" points="300,30 270,84 292,84 280,122 318,62 294,62 310,30"/>
+          <polygon class="f-ad" points="294,62 318,62 312,70 300,70" opacity=".6"/>
+          <!-- eltavle -->
+          <polygon class="f-ad" points="72,140 72,176 98,189 98,153"/>
+          <polygon class="f-a" points="124,140 124,176 98,189 98,153"/>
+          <polygon class="f-ah" points="98,127 124,140 98,153 72,140"/>
+          <path d="M104,160 l14,-7 M104,168 l14,-7 M104,176 l14,-7" class="s-ad" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div class="chip chip--1"><i>kr</i><span><b>Ladestander</b>fra 6.500 kr. inkl. moms</span></div>
+        <div class="chip chip--2"><i>t</i><span><b>Timepris</b>645 kr. inkl. moms</span></div>
       </div>
     </div>
   </section>
 
-  <section id="ydelser">
+  <div class="promises">
+    <div class="wrap promises__grid">
+      <div class="pr rv"><b>645 kr.</b><span>i timen for en svend, inkl. moms</span></div>
+      <div class="pr rv"><b>1 dag</b><span>til ny eltavle i et almindeligt hus</span></div>
+      <div class="pr rv"><b>3</b><span>svende — du taler med den samme hele vejen</span></div>
+      <div class="pr rv"><b>8 dage</b><span>betalingsfrist på faktura</span></div>
+    </div>
+  </div>
+
+  <section class="sec" id="ydelser">
     <div class="wrap">
-      <div class="head">
-        <span>Ydelser</span>
+      <div class="head rv">
+        <span class="kick">Ydelser</span>
         <h2>Privat, erhverv og udlejning</h2>
         <p>Vi er tre svende og en lærling. Det betyder, at du taler med den samme, hele vejen igennem opgaven.</p>
       </div>
       <div class="cards">
-        <article class="svc">
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M15 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3M9 7l-2 4h4l-2 4"/></svg></span>
           <h3>Ladestandere</h3>
           <p>Vi rådgiver om model og placering, trækker kablet og står for tilmeldingen til netselskabet.</p>
-          <span class="svc__price">Fra 6.500 kr. inkl. moms og montering</span>
+          <span class="svc__price">Fra 6.500 kr. inkl. montering</span>
         </article>
-        <article class="svc">
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 7h6M9 11h6M9 15h6"/></svg></span>
           <h3>Eltavler</h3>
-          <p>Gamle skruesikringer skiftet til moderne tavle med HPFI. Typisk en dags arbejde i en almindelig villa.</p>
+          <p>Gamle skruesikringer skiftet til en moderne tavle med HPFI. Typisk en dags arbejde i en almindelig villa.</p>
           <span class="svc__price">Fra 9.800 kr. inkl. moms</span>
         </article>
-        <article class="svc">
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
           <h3>Fejlfinding</h3>
           <p>Strømmen går, og du ved ikke hvorfor. Vi finder fejlen og siger, hvad det koster at rette, før vi går videre.</p>
-          <span class="svc__price">Første time 795 kr. inkl. moms</span>
+          <span class="svc__price">Første time 795 kr.</span>
         </article>
-        <article class="svc">
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
           <h3>Belysning</h3>
           <p>Ny belysning i køkken og bad, spots, udendørs lamper med sensor og styring fra telefonen.</p>
           <span class="svc__price">Tilbud efter besigtigelse</span>
         </article>
-        <article class="svc">
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span>
           <h3>El-tjek</h3>
-          <p>Gennemgang af installationen med rapport. Bruges typisk før boligsalg eller ved overtagelse af lejemål.</p>
+          <p>Gennemgang af installationen med rapport. Bruges typisk før boligsalg eller ved overtagelse af et lejemål.</p>
           <span class="svc__price">2.200 kr. inkl. moms</span>
         </article>
-        <article class="svc">
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M8 10h.01M16 10h.01"/></svg></span>
           <h3>Erhverv og udlejning</h3>
           <p>Fast aftale med prioriteret udkald, samlet månedsfaktura og en fast mand på jeres ejendomme.</p>
-          <span class="svc__price">Efter aftale</span>
+          <span class="svc__price">Fast månedspris</span>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="soft" id="priser">
-    <div class="wrap split">
-      <div>
-        <div class="head" style="margin-bottom:0">
-          <span>Priser</span>
-          <h2>Du får prisen, før vi kører</h2>
-          <p>Timeprisen er 645 kr. inkl. moms for svend, 395 kr. for lærling. Kørsel inden for området er 250 kr. På større opgaver giver vi fast pris, så du ved præcis, hvad det ender med.</p>
-          <p>Vi tager MobilePay, kort og faktura med otte dages betaling. Og ja — håndværkerfradraget kan bruges på det meste af vores arbejde.</p>
+  <section class="sec sec--soft" id="priser">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="kick">Priser</span>
+        <h2>Du får prisen, før vi kører</h2>
+        <p>Vælg opgaven, så ser du prisen, og hvad der er med. Ingen tillæg, du ikke har hørt om.</p>
+      </div>
+      <div class="finder rv">
+        <fieldset class="pick">
+          <legend class="sr">Vælg opgave</legend>
+          <label><input type="radio" name="opgave" checked>Ladestander</label>
+          <label><input type="radio" name="opgave">Ny eltavle</label>
+          <label><input type="radio" name="opgave">Fejlfinding</label>
+          <label><input type="radio" name="opgave">El-tjek</label>
+          <label><input type="radio" name="opgave">Timepris</label>
+          <label><input type="radio" name="opgave">Belysning</label>
+        </fieldset>
+        <div class="pcs" aria-live="polite">
+          <article class="pc">
+            <p class="pc__k">Ladestander til elbil</p>
+            <p class="pc__price">6.500 kr.<small>fra, inkl. moms</small></p>
+            <p class="pc__note">Monteret ved huset med op til 10 meter kabel.</p>
+            <ul><li>Rådgivning om model og placering</li><li>Tilmelding til netselskabet</li><li>Vi tjekker, om tavlen kan klare det</li></ul>
+            <p class="pc__time"><span>Typisk monteret inden for <b>2 uger</b></span><a class="btn btn--accent" href="tel:+4523456789">Ring nu</a></p>
+          </article>
+          <article class="pc">
+            <p class="pc__k">Ny eltavle</p>
+            <p class="pc__price">9.800 kr.<small>fra, inkl. moms</small></p>
+            <p class="pc__note">Skruesikringer skiftet til moderne tavle i en almindelig villa.</p>
+            <ul><li>HPFI og nye grupper</li><li>Strømmen er typisk kun væk i en dag</li><li>Dokumentation til forsikring og boligsalg</li></ul>
+            <p class="pc__time"><span>Typisk inden for <b>2 uger</b></span><a class="btn btn--accent" href="tel:+4523456789">Ring nu</a></p>
+          </article>
+          <article class="pc">
+            <p class="pc__k">Fejlfinding</p>
+            <p class="pc__price">795 kr.<small>første time, inkl. moms</small></p>
+            <p class="pc__note">Derefter 645 kr. i timen. Kørsel 250 kr. på Vestegnen.</p>
+            <ul><li>Vi finder fejlen, før vi retter noget</li><li>Du får prisen på rettelsen først</li><li>Vi har de fleste dele med i bilen</li></ul>
+            <p class="pc__time"><span>Typisk <b>samme eller næste dag</b></span><a class="btn btn--accent" href="tel:+4523456789">Ring nu</a></p>
+          </article>
+          <article class="pc">
+            <p class="pc__k">El-tjek</p>
+            <p class="pc__price">2.200 kr.<small>inkl. moms</small></p>
+            <p class="pc__note">Gennemgang af hele installationen i et almindeligt hus.</p>
+            <ul><li>Skriftlig rapport med billeder</li><li>Prioriteret liste over det, der bør rettes</li><li>Bruges ved boligsalg og overtagelse</li></ul>
+            <p class="pc__time"><span>Rapporten inden for <b>2 hverdage</b></span><a class="btn btn--accent" href="tel:+4523456789">Ring nu</a></p>
+          </article>
+          <article class="pc">
+            <p class="pc__k">Timepris</p>
+            <p class="pc__price">645 kr.<small>pr. time, inkl. moms</small></p>
+            <p class="pc__note">For en svend. Lærling 395 kr. Kørsel på Vestegnen 250 kr.</p>
+            <ul><li>Afregnes pr. påbegyndt halve time</li><li>MobilePay, kort eller faktura</li><li>Fast pris på større opgaver</li></ul>
+            <p class="pc__time"><span>Ingen <b>skjulte tillæg</b></span><a class="btn btn--accent" href="tel:+4523456789">Ring nu</a></p>
+          </article>
+          <article class="pc">
+            <p class="pc__k">Belysning</p>
+            <p class="pc__price">Fast pris<small>efter besigtigelse</small></p>
+            <p class="pc__note">Spots, køkken, bad og udendørs lamper med sensor.</p>
+            <ul><li>Vi kommer ud og ser på det</li><li>Pris på skrift, der holder</li><li>Styring fra telefonen, hvis du vil</li></ul>
+            <p class="pc__time"><span>Besigtigelse inden for <b>en uge</b></span><a class="btn btn--accent" href="tel:+4523456789">Ring nu</a></p>
+          </article>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="omraade">
+    <div class="wrap omr">
       <div>
-        <p class="quote">Jeg fik tre tilbud på ladestander. Holm var ikke billigst, men de var de eneste, der forklarede hvorfor min tavle skulle skiftes først.<cite>Villaejer i Glostrup (opdigtet udtalelse i demoen)</cite></p>
+        <div class="head rv" style="margin-bottom:26px">
+          <span class="kick">Område</span>
+          <h2>Vi kører på Vestegnen</h2>
+          <p>Værkstedet ligger i Glostrup. Tryk på din by, så ser du, hvor lang tid vi typisk er om at køre.</p>
+        </div>
+        <fieldset class="areas rv">
+          <legend class="sr">Vælg by</legend>
+          <label><input type="radio" name="by" checked>Glostrup</label>
+          <label><input type="radio" name="by">Albertslund</label>
+          <label><input type="radio" name="by">Brøndby</label>
+          <label><input type="radio" name="by">Vallensbæk</label>
+          <label><input type="radio" name="by">Rødovre</label>
+          <label><input type="radio" name="by">Hvidovre</label>
+          <label><input type="radio" name="by">Herlev</label>
+          <label><input type="radio" name="by">Valby</label>
+        </fieldset>
+        <div class="tts rv" aria-live="polite">
+          <div class="tt"><i>5</i><span><b>Glostrup · ca. 5 minutter</b>Her ligger værkstedet.</span></div>
+          <div class="tt"><i>10</i><span><b>Albertslund · ca. 10 minutter</b>Kørsel 250 kr.</span></div>
+          <div class="tt"><i>9</i><span><b>Brøndby · ca. 9 minutter</b>Kørsel 250 kr.</span></div>
+          <div class="tt"><i>14</i><span><b>Vallensbæk · ca. 14 minutter</b>Kørsel 250 kr.</span></div>
+          <div class="tt"><i>12</i><span><b>Rødovre · ca. 12 minutter</b>Kørsel 250 kr.</span></div>
+          <div class="tt"><i>13</i><span><b>Hvidovre · ca. 13 minutter</b>Kørsel 250 kr.</span></div>
+          <div class="tt"><i>15</i><span><b>Herlev · ca. 15 minutter</b>Kørsel 250 kr.</span></div>
+          <div class="tt"><i>18</i><span><b>Valby · ca. 18 minutter</b>Kørsel 250 kr.</span></div>
+        </div>
+      </div>
+      <div class="rv">
+        <svg class="map" viewBox="0 0 440 330" role="img" aria-label="Skitse over byerne, hvor vi kører. Værkstedet ligger i Glostrup.">
+          <g><rect class="t" x="150" y="118" width="130" height="86" rx="4"/><text class="l" x="215" y="166">Glostrup</text></g>
+          <g><rect class="t" x="10" y="118" width="130" height="86" rx="4"/><text class="l" x="75" y="166">Albertslund</text></g>
+          <g><rect class="t" x="150" y="216" width="130" height="86" rx="4"/><text class="l" x="215" y="264">Brøndby</text></g>
+          <g><rect class="t" x="10" y="216" width="130" height="86" rx="4"/><text class="l" x="75" y="264">Vallensbæk</text></g>
+          <g><rect class="t" x="150" y="20" width="130" height="86" rx="4"/><text class="l" x="215" y="68">Rødovre</text></g>
+          <g><rect class="t" x="290" y="216" width="130" height="86" rx="4"/><text class="l" x="355" y="264">Hvidovre</text></g>
+          <g><rect class="t" x="10" y="20" width="130" height="86" rx="4"/><text class="l" x="75" y="68">Herlev</text></g>
+          <g><rect class="t" x="290" y="118" width="130" height="86" rx="4"/><text class="l" x="355" y="166">Valby</text></g>
+          <circle class="ring" cx="215" cy="186" r="10"/>
+          <circle class="home" cx="215" cy="186" r="6"/>
+          <text class="hl" x="355" y="68">VÆRKSTED I</text>
+          <text class="hl" x="355" y="84">GLOSTRUP</text>
+        </svg>
       </div>
     </div>
   </section>
 
-  <section id="omraade">
+  <section class="sec sec--soft" id="saadan">
     <div class="wrap">
-      <div class="head">
-        <span>Område</span>
-        <h2>Vi kører på Vestegnen og i det vestlige København</h2>
+      <div class="head head--c rv">
+        <span class="kick">Sådan foregår det</span>
+        <h2>Et tidspunkt, vi holder</h2>
       </div>
-      <ul class="areas">
-        <li>Glostrup</li><li>Brøndby</li><li>Rødovre</li><li>Hvidovre</li>
-        <li>Albertslund</li><li>Vallensbæk</li><li>Herlev</li><li>Valby</li><li>Vanløse</li>
-      </ul>
+      <div class="steps">
+        <div class="steps__line" aria-hidden="true"><i></i></div>
+        <div class="step rv"><span class="step__n" aria-hidden="true"></span><h3>Du ringer eller skriver</h3><p>Fortæl, hvad du mangler, og hvor. Haster det, så ring. Ellers vender vi tilbage samme dag med et tidspunkt.</p></div>
+        <div class="step rv"><span class="step__n" aria-hidden="true"></span><h3>Du får prisen først</h3><p>På små opgaver timepris og kørsel. På store opgaver en fast pris på skrift. Ingen overraskelser bagefter.</p></div>
+        <div class="step rv"><span class="step__n" aria-hidden="true"></span><h3>Vi kommer, når vi sagde</h3><p>Vi møder op til tiden, rydder op efter os og giver dig dokumentation på det, vi har lavet.</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="cta" id="kontakt">
+  <section class="sec" id="spoergsmaal">
     <div class="wrap">
-      <h2>Skriv hvad du mangler</h2>
-      <p>Ring, hvis det haster. Ellers send en besked med opgaven og din adresse, så vender vi tilbage samme dag med et tidspunkt.</p>
-      <div class="hero__btns">
-        <a class="btn btn--accent" href="tel:+4523456789">Ring 23 45 67 89</a>
-        <a class="btn btn--line" href="mailto:kontakt@holmel.dk">kontakt@holmel.dk</a>
+      <div class="head head--c rv">
+        <span class="kick">Spørgsmål</span>
+        <h2>Det folk spørger om i telefonen</h2>
+      </div>
+      <div class="faq">
+        <details class="rv"><summary>Skal min tavle skiftes, før jeg kan få ladestander?</summary><p>Ikke altid. Vi tjekker tavlen, når vi giver tilbud på ladestanderen, og siger det, hvis den skal skiftes — og hvorfor.</p></details>
+        <details class="rv"><summary>Hvad koster det at få jer ud?</summary><p>Kørsel koster 250 kr. på Vestegnen, og timeprisen er 645 kr. inkl. moms. Uden for området aftaler vi prisen, før vi kører.</p></details>
+        <details class="rv"><summary>Hvordan kan jeg betale?</summary><p>MobilePay, kort eller faktura med otte dages betaling.</p></details>
+        <details class="rv"><summary>Kan jeg bruge håndværkerfradrag?</summary><p>På meget af vores arbejde, ja. Spørg, når du får tilbuddet, så skriver vi, hvilken del der kan trækkes fra.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="kontakt" style="padding-top:0">
+    <div class="wrap">
+      <div class="end rv">
+        <div>
+          <h2>Skriv hvad du mangler</h2>
+          <p>Ring, hvis det haster. Ellers send en besked med opgaven og din adresse, så vender vi tilbage samme dag med et tidspunkt.</p>
+          <div class="btns">
+            <a class="btn btn--accent btn--big" href="tel:+4523456789">Ring 23 45 67 89</a>
+            <a class="btn btn--ghost" href="mailto:kontakt@holmel.dk">kontakt@holmel.dk</a>
+          </div>
+        </div>
+        <div class="phone" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" fill="currentColor"/></svg></span></div>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="bottom">
+<footer class="foot">
   <div class="wrap">
-    <div class="bottom__grid">
+    <div class="foot__grid">
       <div>
         <h4>Holm El</h4>
         <p style="margin:0">Aut. elinstallatør<br>Hovedvejen 00, 2600 Glostrup<br>CVR 00 00 00 00</p>
       </div>
       <div>
         <h4>Åbningstider</h4>
-        <ul>
-          <li>Man–tors 07.00–15.30</li>
-          <li>Fre 07.00–13.00</li>
-          <li>Akut efter aftale</li>
-        </ul>
+        <ul><li>Man–tors 07.00–15.30</li><li>Fre 07.00–13.00</li><li>Akut efter aftale</li></ul>
       </div>
       <div>
         <h4>Kontakt</h4>
-        <ul>
-          <li><a href="tel:+4523456789">23 45 67 89</a></li>
-          <li><a href="mailto:kontakt@holmel.dk">kontakt@holmel.dk</a></li>
-        </ul>
+        <ul><li><a href="tel:+4523456789">23 45 67 89</a></li><li><a href="mailto:kontakt@holmel.dk">kontakt@holmel.dk</a></li></ul>
       </div>
     </div>
-    <div class="bottom__bar">
+    <div class="foot__bar">
       <span>Demoside — virksomheden findes ikke.</span>
       <span>Bygget af <a href="index.html">L&amp;J Optimization</a></span>
     </div>
   </div>
 </footer>
+
+<div class="callbar">
+  <a class="btn btn--accent" href="tel:+4523456789">Ring 23 45 67 89</a>
+  <a class="btn btn--ghost" href="mailto:kontakt@holmel.dk">Skriv</a>
+</div>
 
 </body>
 </html>

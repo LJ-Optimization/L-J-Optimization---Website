@@ -4,16 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nordvest VVS &amp; Blik — akut VVS i København | Demo</title>
-<meta name="description" content="Demoside bygget af L&amp;J Optimization. Nordvest VVS & Blik er en opdigtet virksomhed.">
+<meta name="description" content="Demoside bygget af L&amp;J Optimization. Nordvest VVS &amp; Blik er en opdigtet virksomhed.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#123A5C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123A5C'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='bold' fill='%23F5A623' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123A5C'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='bold' fill='%23F5A623' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="demo.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css?v=2">
+<style>
+  /* Samme stylesheet som Holm El. Kun de otte variabler er anderledes. */
+  :root{
+    --brand:#123A5C;
+    --brand-2:#0B2742;
+    --accent:#F5A623;
+    --accent-ink:#1A1204;
+    --accent-text:#9A5B00;
+    --soft:#F2F6F9;
+    --line:#DFE7ED;
+    --radius:18px;
+  }
+</style>
 </head>
 <body>
+<a class="skip" href="#main">Spring til indhold</a>
+<div class="progress" aria-hidden="true"></div>
 
 <div class="demobar">
   <div class="wrap">
@@ -22,176 +37,319 @@
   </div>
 </div>
 
-<div class="alertbar">Døgnvagt ved vandskade og sprungne rør — ring 12 34 56 78</div>
+<div class="ticker">
+  <p class="sr">Døgnvagt ved vandskade og sprungne rør — ring 12 34 56 78.</p>
+  <div class="ticker__track" aria-hidden="true">
+    <span>Døgnvagt ved vandskade og sprungne rør</span><span>Hos dig inden for 2 timer</span><span>Prisen før vi går i gang</span><span>Ring 12 34 56 78</span>
+    <span>Døgnvagt ved vandskade og sprungne rør</span><span>Hos dig inden for 2 timer</span><span>Prisen før vi går i gang</span><span>Ring 12 34 56 78</span>
+  </div>
+</div>
 
 <header class="top">
-  <div class="wrap top__inner">
-    <a class="brand" href="#top"><strong>NORDVEST VVS &amp; BLIK</strong><small>Aut. VVS-installatør · siden 1998</small></a>
-    <nav>
+  <div class="wrap top__in">
+    <a class="brand" href="#main"><span class="brand__mark" aria-hidden="true">N</span><span><strong>Nordvest VVS &amp; Blik</strong><small>Aut. VVS-installatør · siden 1998</small></span></a>
+    <nav class="nav" aria-label="Sider">
       <a href="#ydelser">Ydelser</a>
+      <a href="#priser">Priser</a>
       <a href="#omraade">Område</a>
-      <a href="#saadan">Sådan foregår det</a>
-      <a href="#kontakt">Kontakt</a>
-      <a class="call" href="tel:+4512345678">Ring 12 34 56 78</a>
+      <a href="#spoergsmaal">Spørgsmål</a>
     </nav>
+    <a class="call" href="tel:+4512345678"><span class="call__dot" aria-hidden="true"></span><svg class="call__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" fill="currentColor"/></svg><span class="call__txt">Ring 12 34 56 78</span><span class="sr">Ring til os</span></a>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
   <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
     <div class="wrap hero__grid">
-      <div>
-        <h1>Akut VVS i København — vi rykker i dag</h1>
-        <p>Utæt rør, kold radiator eller et toilet der løber? Ring, så aftaler vi et tidspunkt med det samme. Vi kommer med det, vi skal bruge, og du får prisen at vide, før vi går i gang.</p>
-        <div class="hero__btns">
-          <a class="btn btn--accent" href="tel:+4512345678">Ring 12 34 56 78</a>
-          <a class="btn btn--line" href="#kontakt">Skriv til os</a>
+      <div class="hero__copy">
+        <p class="eyebrow in"><span class="live" aria-hidden="true"></span>Døgnvagt · vi kører nu</p>
+        <h1 class="in" style="--d:1">Akut VVS i København — <em>vi rykker i dag</em></h1>
+        <p class="lead in" style="--d:2">Utæt rør, kold radiator eller et toilet der løber? Ring, så aftaler vi et tidspunkt med det samme. Vi har det med, vi skal bruge, og du får prisen, før vi går i gang.</p>
+        <div class="btns in" style="--d:3">
+          <a class="btn btn--accent btn--big" href="tel:+4512345678"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" fill="currentColor"/></svg>Ring 12 34 56 78</a>
+          <a class="btn btn--ghost" href="#priser">Se priserne</a>
         </div>
-        <p class="hero__badges"><span>Autoriseret</span><span>Døgnvagt</span><span>Fast pris på skrift</span><span>2 års garanti på arbejdet</span></p>
-      </div>
-      <div class="hero__card">
-        <h3>Vi er typisk hos dig inden for</h3>
-        <ul>
-          <li>Vandskade og brud: 2 timer</li>
-          <li>Varme og radiator: samme dag</li>
-          <li>Blandingsbatteri og toilet: 1–2 dage</li>
-          <li>Badeværelse: efter aftale</li>
+        <ul class="badges in" style="--d:4">
+          <li>Autoriseret</li><li>Fast pris på skrift</li><li>2 års garanti på arbejdet</li>
         </ul>
-        <a class="btn btn--dark" href="#kontakt">Bestil et besøg</a>
+      </div>
+
+      <div class="hero__art in" style="--d:2" aria-hidden="true">
+        <svg class="art" viewBox="0 0 400 300">
+          <!-- gulvplade -->
+          <polygon class="f-b2" points="40,150 40,174 200,254 200,230"/>
+          <polygon class="f-b" points="360,150 360,174 200,254 200,230"/>
+          <polygon class="f-bm" points="200,70 360,150 200,230 40,150"/>
+          <!-- vandpyt -->
+          <ellipse class="f-ice" cx="232" cy="178" rx="62" ry="27" opacity=".55"/>
+          <!-- værktøjskasse -->
+          <polygon class="f-ad" points="75,140 75,170 110,187.5 110,157.5"/>
+          <polygon class="f-a" points="145,140 145,170 110,187.5 110,157.5"/>
+          <polygon class="f-ah" points="110,122.5 145,140 110,157.5 75,140"/>
+          <path d="M98,138 L98,128 L122,140 L122,150" fill="none" class="s-ad" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- rør med vinkel og ventil -->
+          <path d="M210,196 L210,96 L282,132" fill="none" class="s-ad" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,5)"/>
+          <path d="M210,196 L210,96 L282,132" fill="none" class="s-a" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M205,188 L205,100" fill="none" class="s-w" stroke-width="3.5" stroke-linecap="round" opacity=".55"/>
+          <circle cx="210" cy="148" r="13" class="f-b2"/>
+          <circle cx="210" cy="148" r="13" fill="none" class="s-a" stroke-width="4"/>
+          <!-- dråbe -->
+          <path class="f-ice" d="M300,46 c6,11 14,18 14,27 a14,14 0 1 1 -28,0 c0,-9 8,-16 14,-27z"/>
+          <path d="M295,70 a6,6 0 0 0 4,8" fill="none" class="s-w" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        </svg>
+        <div class="chip chip--1"><i>2t</i><span><b>Vandskade</b>hos dig inden for 2 timer</span></div>
+        <div class="chip chip--2"><i>kr</i><span><b>Fast pris</b>før vi går i gang</span></div>
       </div>
     </div>
   </section>
 
-  <section id="ydelser">
+  <div class="promises">
+    <div class="wrap promises__grid">
+      <div class="pr rv"><b>2 t.</b><span>til vi er hos dig ved vandskade</span></div>
+      <div class="pr rv"><b>24/7</b><span>døgnvagt ved akutte skader</span></div>
+      <div class="pr rv"><b>0 kr.</b><span>ekstra, hvis vi bruger længere tid</span></div>
+      <div class="pr rv"><b>2 år</b><span>garanti på det, vi har lavet</span></div>
+    </div>
+  </div>
+
+  <section class="sec" id="ydelser">
     <div class="wrap">
-      <div class="head">
-        <span>Ydelser</span>
+      <div class="head rv">
+        <span class="kick">Ydelser</span>
         <h2>Det vi laver hver uge</h2>
         <p>Alt arbejde udføres af autoriserede svende. Vi rydder op efter os og kører affaldet væk.</p>
       </div>
       <div class="cards">
-        <article class="svc">
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.6 6 8 6 11a6 6 0 0 1-12 0c0-3 2.5-6.4 6-11z"/></svg></span>
           <h3>Akut og vandskade</h3>
-          <p>Sprungne rør, brud, oversvømmet kælder. Vi stopper skaden først og laver den rigtige løsning bagefter.</p>
-          <span class="svc__price">Udkald fra 950 kr. inkl. moms</span>
+          <p>Sprungne rør, brud og oversvømmet kælder. Vi stopper skaden først og laver den rigtige løsning bagefter.</p>
+          <span class="svc__price">Udkald 950 kr. inkl. moms</span>
         </article>
-        <article class="svc">
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M10 5v14M14 5v14M18 5v14M4 8h16M4 16h16"/></svg></span>
           <h3>Varme og fjernvarme</h3>
-          <p>Radiatorer der ikke bliver varme, udskiftning af fjernvarmeunit, termostater og udluftning af anlægget.</p>
-          <span class="svc__price">Tjek af anlæg fra 1.400 kr.</span>
+          <p>Radiatorer der ikke bliver varme, ny fjernvarmeunit, termostater og udluftning af hele anlægget.</p>
+          <span class="svc__price">Tjek af anlæg 1.400 kr.</span>
         </article>
-        <article class="svc">
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg></span>
           <h3>Badeværelser</h3>
-          <p>Fra en ny bruseniche til hele værelset. Vi styrer også flisemand og elektriker, så du kun har én at ringe til.</p>
-          <span class="svc__price">Tilbud efter besigtigelse</span>
+          <p>Fra en ny bruseniche til hele rummet. Vi styrer også flisemand og elektriker, så du kun har én at ringe til.</p>
+          <span class="svc__price">Fast pris efter besigtigelse</span>
         </article>
-        <article class="svc">
-          <h3>Køkken og hvidevarer</h3>
-          <p>Nyt blandingsbatteri, vandtilslutning til opvasker og køleskab, vandlås og afløb der lugter.</p>
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h8a4 4 0 0 1 4 4v1M8 10V6h7M12 6V3M16 19v2"/></svg></span>
+          <h3>Køkken og toilet</h3>
+          <p>Nyt blandingsbatteri, toilet der løber, vand til opvasker og køleskab og afløb der lugter.</p>
           <span class="svc__price">Fra 1.100 kr. inkl. moms</span>
         </article>
-        <article class="svc">
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-6 9 6M5 10v10h14V10M3 13h3"/></svg></span>
           <h3>Blik og tagrender</h3>
           <p>Zink og stål, nye nedløb, inddækninger og reparation efter storm. Vi har eget stillads til de fleste opgaver.</p>
-          <span class="svc__price">Tilbud efter besigtigelse</span>
+          <span class="svc__price">Fra 2.400 kr. inkl. moms</span>
         </article>
-        <article class="svc">
-          <h3>Servicaftale for udlejere</h3>
-          <p>Fast kontaktperson, prioriteret udkald og samlet faktura. Til dig med flere lejemål i byen.</p>
-          <span class="svc__price">Efter aftale</span>
+        <article class="svc rv">
+          <span class="svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6M8 10h.01M16 10h.01"/></svg></span>
+          <h3>Serviceaftale for udlejere</h3>
+          <p>Fast kontaktperson, prioriteret udkald og én samlet faktura. Til dig med flere lejemål i byen.</p>
+          <span class="svc__price">Fast månedspris</span>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="soft" id="omraade">
-    <div class="wrap split">
-      <div>
-        <div class="head" style="margin-bottom:0">
-          <span>Område</span>
-          <h2>Vi kører i København og på Frederiksberg</h2>
-          <p>Vi har værksted på Nørrebro, og bilerne er sjældent mere end tyve minutter væk. Bor du uden for området, så ring alligevel — vi tager gerne større opgaver længere ude.</p>
-        </div>
-        <ul class="areas">
-          <li>Nørrebro</li><li>Nordvest</li><li>Østerbro</li><li>Frederiksberg</li>
-          <li>Vesterbro</li><li>Valby</li><li>Vanløse</li><li>Brønshøj</li>
-        </ul>
-      </div>
-      <div>
-        <p class="quote">De kom en søndag aften, hvor kælderen stod under vand. To timer efter jeg ringede, var det stoppet, og jeg vidste hvad det kostede.<cite>Ejer af udlejningsejendom, Nørrebro (opdigtet udtalelse i demoen)</cite></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="saadan">
+  <section class="sec sec--soft" id="priser">
     <div class="wrap">
-      <div class="head">
-        <span>Sådan foregår det</span>
+      <div class="head rv">
+        <span class="kick">Priser</span>
+        <h2>Hvad koster det?</h2>
+        <p>Vælg opgaven, så ser du prisen, hvad der er med, og hvor hurtigt vi kan være der.</p>
+      </div>
+      <div class="finder rv">
+        <fieldset class="pick">
+          <legend class="sr">Vælg opgave</legend>
+          <label><input type="radio" name="opgave" checked>Vandskade og brud</label>
+          <label><input type="radio" name="opgave">Varme og radiator</label>
+          <label><input type="radio" name="opgave">Toilet og vandhane</label>
+          <label><input type="radio" name="opgave">Badeværelse</label>
+          <label><input type="radio" name="opgave">Tagrender</label>
+          <label><input type="radio" name="opgave">Udlejer-aftale</label>
+        </fieldset>
+        <div class="pcs" aria-live="polite">
+          <article class="pc">
+            <p class="pc__k">Akut og vandskade</p>
+            <p class="pc__price">950 kr.<small>inkl. moms</small></p>
+            <p class="pc__note">Udkald og den første halve time. Uden for dagtid 1.450 kr.</p>
+            <ul><li>Vi stopper skaden først</li><li>Fast pris på den endelige reparation</li><li>Billeder og rapport til forsikringen</li></ul>
+            <p class="pc__time"><span>Hos dig inden for <b>2 timer</b></span><a class="btn btn--accent" href="tel:+4512345678">Ring nu</a></p>
+          </article>
+          <article class="pc">
+            <p class="pc__k">Varme og radiator</p>
+            <p class="pc__price">1.400 kr.<small>inkl. moms</small></p>
+            <p class="pc__note">Tjek af hele anlægget i et almindeligt hus.</p>
+            <ul><li>Udluftning og indregulering</li><li>Termostater og ventiler gennemgået</li><li>Besked på skrift om, hvad der bør skiftes</li></ul>
+            <p class="pc__time"><span>Typisk <b>samme dag</b></span><a class="btn btn--accent" href="tel:+4512345678">Ring nu</a></p>
+          </article>
+          <article class="pc">
+            <p class="pc__k">Toilet og vandhane</p>
+            <p class="pc__price">1.100 kr.<small>fra, inkl. moms</small></p>
+            <p class="pc__note">Montering af nyt blandingsbatteri eller reparation af toilet.</p>
+            <ul><li>Vi har de gængse dele med i bilen</li><li>Du kan også få dit eget produkt monteret</li><li>Vi tester for utætheder, før vi går</li></ul>
+            <p class="pc__time"><span>Typisk inden for <b>1–2 dage</b></span><a class="btn btn--accent" href="tel:+4512345678">Ring nu</a></p>
+          </article>
+          <article class="pc">
+            <p class="pc__k">Badeværelse</p>
+            <p class="pc__price">Fast pris<small>efter gratis besigtigelse</small></p>
+            <p class="pc__note">Vi kommer ud, måler op og giver en pris på skrift, der holder.</p>
+            <ul><li>Vi styrer flisemand og elektriker</li><li>Tidsplan på skrift</li><li>2 års garanti på vores arbejde</li></ul>
+            <p class="pc__time"><span>Opstart typisk inden for <b>3 uger</b></span><a class="btn btn--accent" href="tel:+4512345678">Ring nu</a></p>
+          </article>
+          <article class="pc">
+            <p class="pc__k">Tagrender og blik</p>
+            <p class="pc__price">2.400 kr.<small>fra, inkl. moms</small></p>
+            <p class="pc__note">Rensning og tætning af tagrender på et parcelhus.</p>
+            <ul><li>Eget stillads til de fleste huse</li><li>Nye nedløb i zink eller stål</li><li>Billeder før og efter</li></ul>
+            <p class="pc__time"><span>Typisk inden for <b>en uge</b></span><a class="btn btn--accent" href="tel:+4512345678">Ring nu</a></p>
+          </article>
+          <article class="pc">
+            <p class="pc__k">Serviceaftale for udlejere</p>
+            <p class="pc__price">Fast månedspris<small>efter antal lejemål</small></p>
+            <p class="pc__note">Én kontaktperson og én faktura for alle dine ejendomme.</p>
+            <ul><li>Prioriteret udkald</li><li>Årligt tjek af varme og vand</li><li>Samlet månedsfaktura</li></ul>
+            <p class="pc__time"><span><b>Prioriteret</b> udkald</span><a class="btn btn--accent" href="tel:+4512345678">Ring nu</a></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="omraade">
+    <div class="wrap omr">
+      <div>
+        <div class="head rv" style="margin-bottom:26px">
+          <span class="kick">Område</span>
+          <h2>Vi er sjældent mere end tyve minutter væk</h2>
+          <p>Værkstedet ligger på Nørrebro. Tryk på din bydel, så ser du, hvor lang tid vi typisk er om at køre.</p>
+        </div>
+        <fieldset class="areas rv">
+          <legend class="sr">Vælg bydel</legend>
+          <label><input type="radio" name="bydel" checked>Nørrebro</label>
+          <label><input type="radio" name="bydel">Nordvest</label>
+          <label><input type="radio" name="bydel">Østerbro</label>
+          <label><input type="radio" name="bydel">Frederiksberg</label>
+          <label><input type="radio" name="bydel">Vesterbro</label>
+          <label><input type="radio" name="bydel">Valby</label>
+          <label><input type="radio" name="bydel">Vanløse</label>
+          <label><input type="radio" name="bydel">Brønshøj</label>
+        </fieldset>
+        <div class="tts rv" aria-live="polite">
+          <div class="tt"><i>5</i><span><b>Nørrebro · ca. 5 minutter</b>Her ligger værkstedet.</span></div>
+          <div class="tt"><i>8</i><span><b>Nordvest · ca. 8 minutter</b>Lige på den anden side af banen.</span></div>
+          <div class="tt"><i>12</i><span><b>Østerbro · ca. 12 minutter</b>Vi kører dagligt i kvarteret.</span></div>
+          <div class="tt"><i>12</i><span><b>Frederiksberg · ca. 12 minutter</b>Også i myldretiden, typisk.</span></div>
+          <div class="tt"><i>15</i><span><b>Vesterbro · ca. 15 minutter</b>Vi finder selv parkering.</span></div>
+          <div class="tt"><i>18</i><span><b>Valby · ca. 18 minutter</b>Inden for vores faste område.</span></div>
+          <div class="tt"><i>16</i><span><b>Vanløse · ca. 16 minutter</b>Inden for vores faste område.</span></div>
+          <div class="tt"><i>14</i><span><b>Brønshøj · ca. 14 minutter</b>Inden for vores faste område.</span></div>
+        </div>
+      </div>
+      <div class="rv">
+        <svg class="map" viewBox="0 0 440 330" role="img" aria-label="Skitse over bydelene, hvor vi kører. Værkstedet ligger på Nørrebro.">
+          <g><rect class="t" x="290" y="118" width="130" height="86" rx="16"/><text class="l" x="355" y="166">Nørrebro</text></g>
+          <g><rect class="t" x="150" y="20" width="130" height="86" rx="16"/><text class="l" x="215" y="68">Nordvest</text></g>
+          <g><rect class="t" x="290" y="20" width="130" height="86" rx="16"/><text class="l" x="355" y="68">Østerbro</text></g>
+          <g><rect class="t" x="150" y="118" width="130" height="86" rx="16"/><text class="l" x="215" y="166">Frederiksberg</text></g>
+          <g><rect class="t" x="150" y="216" width="130" height="86" rx="16"/><text class="l" x="215" y="264">Vesterbro</text></g>
+          <g><rect class="t" x="10" y="216" width="130" height="86" rx="16"/><text class="l" x="75" y="264">Valby</text></g>
+          <g><rect class="t" x="10" y="118" width="130" height="86" rx="16"/><text class="l" x="75" y="166">Vanløse</text></g>
+          <g><rect class="t" x="10" y="20" width="130" height="86" rx="16"/><text class="l" x="75" y="68">Brønshøj</text></g>
+          <circle class="ring" cx="355" cy="186" r="10"/>
+          <circle class="home" cx="355" cy="186" r="6"/>
+          <text class="hl" x="355" y="316">VÆRKSTED PÅ NØRREBRO</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--soft" id="saadan">
+    <div class="wrap">
+      <div class="head head--c rv">
+        <span class="kick">Sådan foregår det</span>
         <h2>Ingen overraskelser på regningen</h2>
       </div>
-      <div class="steps3">
-        <div>
-          <b>Første skridt</b>
-          <h3>Du ringer eller skriver</h3>
-          <p>Fortæl kort, hvad der er galt. Er det akut, kører vi med det samme. Ellers finder vi et tidspunkt, der passer dig.</p>
-        </div>
-        <div>
-          <b>Andet skridt</b>
-          <h3>Du får prisen først</h3>
-          <p>Vi ser på opgaven og siger, hvad det koster, før vi går i gang. Ændrer opgaven sig undervejs, ringer vi.</p>
-        </div>
-        <div>
-          <b>Tredje skridt</b>
-          <h3>Vi laver det færdigt</h3>
-          <p>Arbejdet bliver testet, og der bliver ryddet op. Du får dokumentation og to års garanti på det, vi har lavet.</p>
-        </div>
+      <div class="steps">
+        <div class="steps__line" aria-hidden="true"><i></i></div>
+        <div class="step rv"><span class="step__n" aria-hidden="true"></span><h3>Du ringer eller skriver</h3><p>Fortæl kort, hvad der er galt. Er det akut, kører vi med det samme. Ellers finder vi et tidspunkt, der passer dig.</p></div>
+        <div class="step rv"><span class="step__n" aria-hidden="true"></span><h3>Du får prisen først</h3><p>Vi ser på opgaven og siger, hvad det koster, før vi går i gang. Ændrer opgaven sig undervejs, ringer vi.</p></div>
+        <div class="step rv"><span class="step__n" aria-hidden="true"></span><h3>Vi laver det færdigt</h3><p>Arbejdet bliver testet, og der bliver ryddet op. Du får dokumentation og to års garanti på det, vi har lavet.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="cta" id="kontakt">
+  <section class="sec" id="spoergsmaal">
     <div class="wrap">
-      <h2>Ring, eller skriv hvad der er galt</h2>
-      <p>Er det akut, så ring — vi har vagt hele døgnet. Kan det vente til i morgen, skriver du bare, så vender vi tilbage om morgenen.</p>
-      <div class="hero__btns">
-        <a class="btn btn--accent" href="tel:+4512345678">Ring 12 34 56 78</a>
-        <a class="btn btn--line" href="mailto:kontakt@nordvestvvs.dk">kontakt@nordvestvvs.dk</a>
+      <div class="head head--c rv">
+        <span class="kick">Spørgsmål</span>
+        <h2>Det folk spørger om i telefonen</h2>
+      </div>
+      <div class="faq">
+        <details class="rv"><summary>Hvad koster det at få jer ud om natten?</summary><p>Udkald uden for dagtid koster 1.450 kr. inkl. moms for den første halve time. Du får prisen på selve reparationen, før vi går i gang.</p></details>
+        <details class="rv"><summary>Kan I komme i dag?</summary><p>Ved vandskade og brud er vi typisk hos dig inden for to timer. Andre opgaver klarer vi som regel samme dag eller dagen efter.</p></details>
+        <details class="rv"><summary>Får jeg en fast pris?</summary><p>Ja, på alt, der ikke er akut. Bliver opgaven større, end vi regnede med, ringer vi og spørger, før vi fortsætter.</p></details>
+        <details class="rv"><summary>Rydder I op efter jer?</summary><p>Ja. Vi dækker af, rydder op og tager affaldet med. Du skal ikke køre på genbrugspladsen bagefter.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="kontakt" style="padding-top:0">
+    <div class="wrap">
+      <div class="end rv">
+        <div>
+          <h2>Ring, eller skriv hvad der er galt</h2>
+          <p>Er det akut, så ring — vi har vagt hele døgnet. Kan det vente til i morgen, så skriv, så vender vi tilbage om morgenen.</p>
+          <div class="btns">
+            <a class="btn btn--accent btn--big" href="tel:+4512345678">Ring 12 34 56 78</a>
+            <a class="btn btn--ghost" href="mailto:kontakt@nordvestvvs.dk">kontakt@nordvestvvs.dk</a>
+          </div>
+        </div>
+        <div class="phone" aria-hidden="true"><span><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2" fill="currentColor"/></svg></span></div>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="bottom">
+<footer class="foot">
   <div class="wrap">
-    <div class="bottom__grid">
+    <div class="foot__grid">
       <div>
         <h4>Nordvest VVS &amp; Blik</h4>
         <p style="margin:0">Aut. VVS-installatør<br>Rentemestervej 00, 2400 København NV<br>CVR 00 00 00 00</p>
       </div>
       <div>
         <h4>Åbningstider</h4>
-        <ul>
-          <li>Man–tors 07.00–16.00</li>
-          <li>Fre 07.00–14.00</li>
-          <li>Døgnvagt ved akutte skader</li>
-        </ul>
+        <ul><li>Man–tors 07.00–16.00</li><li>Fre 07.00–14.00</li><li>Døgnvagt ved akutte skader</li></ul>
       </div>
       <div>
         <h4>Kontakt</h4>
-        <ul>
-          <li><a href="tel:+4512345678">12 34 56 78</a></li>
-          <li><a href="mailto:kontakt@nordvestvvs.dk">kontakt@nordvestvvs.dk</a></li>
-        </ul>
+        <ul><li><a href="tel:+4512345678">12 34 56 78</a></li><li><a href="mailto:kontakt@nordvestvvs.dk">kontakt@nordvestvvs.dk</a></li></ul>
       </div>
     </div>
-    <div class="bottom__bar">
+    <div class="foot__bar">
       <span>Demoside — virksomheden findes ikke.</span>
       <span>Bygget af <a href="index.html">L&amp;J Optimization</a></span>
     </div>
   </div>
 </footer>
+
+<div class="callbar">
+  <a class="btn btn--accent" href="tel:+4512345678">Ring 12 34 56 78</a>
+  <a class="btn btn--ghost" href="mailto:kontakt@nordvestvvs.dk">Skriv</a>
+</div>
 
 </body>
 </html>
