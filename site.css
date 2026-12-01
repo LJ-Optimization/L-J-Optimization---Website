@@ -707,6 +707,55 @@ html.flad .pledgescene .scene__stage{display:block;padding:90px 0 100px}
 html.flad .pledgescene__grid{padding-top:0}
 html.flad .scard{position:relative;top:auto;--k:0 !important}
 
+/* --- Telefon · "Hvorfor os": teksten skrives frem ord for ord, med en flamme-streg
+   under det ord, der er ved at blive skrevet (som en markør) --- */
+html.flad .manifesto__text{--t:clamp(0,calc((var(--q,0) - .1) / .45),1)}
+html.flad .manifesto__text .wd{
+  --d:calc(var(--t) * (var(--n,40) + 2) - var(--i,0));
+  transition:none;opacity:calc(.12 + clamp(0,var(--d),1) * .88);
+  background:linear-gradient(var(--flame),var(--flame)) no-repeat 0 94% / calc(clamp(0,calc(1 - max(var(--d) - .5,.5 - var(--d)) * 1.4),1) * 100%) .09em
+}
+
+/* --- Telefon · "Telefonen først": telefonen til venstre, punkterne til højre. Lagene
+   svæver først adskilt og lander ét ad gangen, og punktet ved siden af tændes, når
+   dets lag lander --- */
+html.flad .xp__grid{
+  display:grid;grid-template-columns:minmax(0,1fr);row-gap:0;align-items:center;
+  --g:clamp(0,calc((var(--q,0) - .2) / .48),1)
+}
+html.flad .xp__copy{display:contents}
+html.flad .xp__copy .kicker{grid-column:1 / -1;grid-row:1}
+html.flad .xp__copy h2{grid-column:1 / -1;grid-row:2;margin-bottom:6px}
+html.flad .xp__copy .lead{display:none}
+html.flad .xp{grid-column:1;grid-row:3;height:250px;order:0;margin-bottom:26px}
+html.flad .xp__rot{--xs:.48;margin-top:-70px}
+html.flad .layers{position:relative;z-index:2}
+html.flad .layers{grid-column:1;grid-row:4;margin:0;border-top:0;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+html.flad .xp__copy .btns{grid-column:1 / -1;grid-row:5;margin-top:22px !important}
+html.flad .xl--head,html.flad .layers li:nth-child(1){--li:0}
+html.flad .xl--hero,html.flad .layers li:nth-child(2){--li:1}
+html.flad .xl--btns,html.flad .layers li:nth-child(3){--li:2}
+html.flad .xl--bar,html.flad .layers li:nth-child(4){--li:3}
+html.flad .xl.tl{
+  --land:clamp(0,calc(var(--g) * 4.4 - var(--li)),1);
+  --e:calc((1 - var(--land)) * .55);
+  --v:calc(var(--land) * (1 - var(--land)) * 4)
+}
+html.flad .layers li{--v:clamp(0,calc(var(--g) * 4.4 - var(--li)),1);padding:10px 0 10px 22px}
+html.flad .layers li:nth-child(-n+2){border-top:1px solid var(--hair)}
+
+/* --- Telefon · løfterne på "Om os": hvert løfte tændes, når det selv når op på skærmen --- */
+html.flad .pl{--v:clamp(0,calc((var(--q,0) - .16) / .22),1)}
+html.flad .pl::before{transform:scale(calc(.8 + var(--v) * .2));transform-origin:0 0}
+
+/* --- Telefon · de seks kort på "Ydelser": hvert kort vipper op og glider på plads --- */
+html.flad .scard{
+  --sq:clamp(0,calc((var(--q,0) - .04) / .3),1);
+  transform:perspective(900px) translate3d(0,calc((1 - var(--sq)) * 46px),0) rotateX(calc((1 - var(--sq)) * 16deg)) scale(calc(.95 + var(--sq) * .05));
+  transform-origin:50% 100%;opacity:calc(.25 + var(--sq) * .75)
+}
+html.flad .scard__art svg{transform:translate3d(0,calc((1 - var(--sq,1)) * 24px),0) rotate(calc((1 - var(--sq,1)) * -10deg)) scale(calc(.85 + var(--sq,1) * .15))}
+
 /* "Statisk" stilling: kapitlerne står som almindelig tekst */
 html:not(.js) .story__inner,html.static .story__inner{grid-template-columns:1fr;gap:40px;padding-top:calc(var(--headerh,72px) + 24px);padding-bottom:70px}
 html:not(.js) .story__copy,html.static .story__copy{height:auto;display:grid;gap:56px}
