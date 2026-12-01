@@ -1279,8 +1279,18 @@ form.lead-form>*{position:relative}
   .chat-fab__txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .chat-fab__dot{display:none}
   .chat-fab__ico{display:block}
-  .chat{inset:0;width:auto;height:auto;border-radius:0;border:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(24px)}
-  .chat-open,.chat-open body{overflow:hidden}
+  /* Kort, der glider op over handlingsbjælken — siden kan stadig ses ovenover.
+     Når tastaturet er fremme, sætter chat.js --kb og --vvh, så feltet ikke gemmes. */
+  .chat{
+    left:10px;right:10px;width:auto;
+    bottom:max(calc(84px + env(safe-area-inset-bottom,0px)),calc(var(--kb,0px) + 10px));
+    height:min(56svh,480px,calc(var(--vvh,100svh) - 96px));
+    border-radius:24px;transform:translateY(30px) scale(.97);transform-origin:50% 100%;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04)
+  }
+  .chat__head{padding:14px 14px 12px 18px}
+  .chat__titel{font-size:20px}
+  .chat__note{margin:8px 16px 12px}
 }
 
 @media (prefers-reduced-motion:reduce){

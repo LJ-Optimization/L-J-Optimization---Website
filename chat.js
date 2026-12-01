@@ -135,12 +135,25 @@
   /* ---------- Åbn og luk ---------- */
   var mobil = window.matchMedia('(max-width: 720px)');
 
+  // Tastaturet på telefonen: løft kortet, så tekstfeltet ikke gemmes bag det
+  var vv = window.visualViewport;
+  function tastatur() {
+    if (!vv || !mobil.matches || panel.hidden) {
+      panel.style.removeProperty('--kb'); panel.style.removeProperty('--vvh'); return;
+    }
+    var kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    panel.style.setProperty('--kb', Math.round(kb) + 'px');
+    panel.style.setProperty('--vvh', Math.round(vv.height) + 'px');
+  }
+  if (vv) { vv.addEventListener('resize', tastatur); vv.addEventListener('scroll', tastatur); }
+
   function aabn(fokus) {
     panel.hidden = false;
     knap.setAttribute('aria-expanded', 'true');
     document.documentElement.classList.add('chat-open');
     requestAnimationFrame(function () { panel.classList.add('is-in'); });
     tilstand.aaben = true; gem();
+    tastatur();
     log.scrollTop = log.scrollHeight;
     if (fokus !== false) felt.focus({ preventScroll: true });
   }
