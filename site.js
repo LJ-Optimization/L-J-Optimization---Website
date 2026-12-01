@@ -210,6 +210,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
     var p = s.cur;
     var str = p.toFixed(4);
     if (str !== s.w) { s.el.style.setProperty('--p', str); s.w = str; }
+    if (s.el.__onp) s.el.__onp(p);
     s.gates.forEach(function (g) {
       var on = p >= g.a && p <= g.b;
       if (on !== g.on) { g.on = on; if (on) g.el.removeAttribute('inert'); else g.el.setAttribute('inert', ''); }
@@ -315,6 +316,105 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
       ro.observe(doc.body);
     }
   }
+  /* --- Forsidens før/efter-greb ---
+     I toppen af forsiden kan den besøgende selv trække mellem den gamle og den nye side
+     (mus: gribet følger musen; touch: træk; tastatur: piletaster). Scroller man videre,
+     lukker gribet sig, og scenen overtager. */
+  (function compare() {
+    var story = $('.story');
+    if (!story || STATIC) return;
+    var dev = $('.dev', story), vp = $('.dev__vp', story), knob = $('.cmp__knob', story);
+    if (!dev || !vp || !knob) return;
+    var GRAENSE = 0.06;
+    var fin = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var pos = 100, valgt = 50, aktiv = false, foerste = true, roert = false, drag = false, anim = 0;
+
+    function set(v) {
+      pos = clamp(v, 0, 100);
+      dev.style.setProperty('--pos', pos.toFixed(2));
+      var r = Math.round(pos);
+      knob.setAttribute('aria-valuenow', r);
+      knob.setAttribute('aria-valuetext', r + ' % gammel side, ' + (100 - r) + ' % ny side');
+    }
+    function tween(til, ms, efter) {
+      cancelAnimationFrame(anim);
+      var fra = pos, t0 = performance.now();
+      (function step(nu) {
+        var t = clamp((nu - t0) / ms, 0, 1);
+        var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        set(fra + (til - fra) * e);
+        if (t < 1) anim = requestAnimationFrame(step); else if (efter) efter();
+      })(t0);
+    }
+    function roer() {
+      if (!roert) { roert = true; story.classList.add('is-touched'); }
+      cancelAnimationFrame(anim);
+    }
+
+    story.__onp = function (p) {
+      var skal = p < GRAENSE;
+      if (skal === aktiv) return;
+      aktiv = skal;
+      knob.setAttribute('tabindex', skal ? '0' : '-1');
+      if (skal) {
+        story.classList.add('is-cmp');
+        set(100);
+        if (foerste) {
+          // Første gang: vis forvandlingen af sig selv, så man ser, at man kan trække
+          foerste = false;
+          setTimeout(function () { if (!roert && aktiv) tween(14, 1700, function () { if (!roert && aktiv) tween(valgt, 900); }); }, 700);
+        } else {
+          tween(valgt, 800);
+        }
+      } else {
+        if (document.activeElement === knob) knob.blur();
+        tween(100, 420, function () { if (!aktiv) story.classList.remove('is-cmp'); });
+      }
+    };
+
+    function fraPeger(e) {
+      var r = vp.getBoundingClientRect();
+      return (e.clientX - r.left) / r.width * 100;
+    }
+    vp.addEventListener('pointerdown', function (e) {
+      if (!aktiv) return;
+      roer(); drag = true; story.classList.add('is-dragging');
+      try { vp.setPointerCapture(e.pointerId); } catch (x) { /* ældre browser */ }
+      set(fraPeger(e)); valgt = pos;
+    });
+    vp.addEventListener('pointermove', function (e) {
+      if (!aktiv || !(drag || (fin && e.pointerType === 'mouse'))) return;
+      roer(); set(fraPeger(e)); valgt = pos;
+    });
+    function slip() { drag = false; story.classList.remove('is-dragging'); }
+    vp.addEventListener('pointerup', slip);
+    vp.addEventListener('pointercancel', slip);
+    knob.addEventListener('keydown', function (e) {
+      var d = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -20, PageUp: 20, Home: -100, End: 100 }[e.key];
+      if (d === undefined) return;
+      e.preventDefault(); roer(); set(pos + d); valgt = pos;
+    });
+
+    // Enheden vipper let med musen, hele vejen gennem scenen
+    if (fin) {
+      var stage = $('.scene__stage', story);
+      var tx = 0, ty = 0, cx = 0, cy = 0, traf = 0;
+      var vip = function () {
+        traf = 0;
+        cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+        dev.style.setProperty('--mx', cx.toFixed(3));
+        dev.style.setProperty('--my', cy.toFixed(3));
+        if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002) traf = requestAnimationFrame(vip);
+      };
+      stage.addEventListener('pointermove', function (e) {
+        tx = (e.clientX / window.innerWidth - 0.5) * 2;
+        ty = (e.clientY / window.innerHeight - 0.5) * 2;
+        if (!traf) traf = requestAnimationFrame(vip);
+      });
+      stage.addEventListener('pointerleave', function () { tx = ty = 0; if (!traf) traf = requestAnimationFrame(vip); });
+    }
+  })();
+
   initEngine();
 
   /* --- Mus: lys, magnetiske knapper, hældende kort --- */

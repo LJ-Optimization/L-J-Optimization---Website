@@ -132,7 +132,7 @@
               <a class="btn btn--primary" data-magnet href="kontakt.html">Få et fast tilbud <span class="arr">→</span></a>
               <a class="btn btn--ghost" href="arbejde.html">Se to sider vi har bygget</a>
             </div>
-            <span class="scrollcue"><i></i>Scroll — og se forskellen</span>
+            <span class="scrollcue"><i></i>Træk i siden — eller scroll videre</span>
           </div>
 
           <div class="ch win" style="--a:.1;--b:.285">
@@ -186,20 +186,20 @@
         </div>
 
         <div class="story__device">
-          <div class="dev" data-fit aria-hidden="true">
+          <div class="dev" data-fit>
             <div class="dev__fit">
               <div class="dev__bob">
                 <div class="dev__tilt">
                   <div class="dev__frame">
-                    <div class="dev__bar">
+                    <div class="dev__bar" aria-hidden="true">
                       <span class="dev__dots"><i></i><i></i><i></i></span>
                       <span class="dev__url"><span>www.nordvest-vvs.dk/index2.htm</span><span>nordvestvvs.dk</span></span>
                     </div>
-                    <div class="dev__notch"></div>
+                    <div class="dev__notch" aria-hidden="true"></div>
                     <div class="dev__vp">
 
                       <!-- NY SIDE -->
-                      <div class="n-layer">
+                      <div class="n-layer" aria-hidden="true">
                         <div class="n-head tl" style="--s:.465;--d:.05"><span class="n-logo">NORDVEST VVS</span><span class="n-call">Ring 12 34 56 78</span></div>
                         <div class="n-hero tl" style="--s:.48;--d:.06">
                           <div>
@@ -221,7 +221,7 @@
                       </div>
 
                       <!-- GAMMEL SIDE -->
-                      <div class="o-layer">
+                      <div class="o-layer" aria-hidden="true">
                         <div class="o-banner tl junk" style="--s:.345;--x:0;--y:-150;--r:-3">NORDVEST VVS ApS</div>
                         <div class="o-star tl junk" style="--s:.3;--x:190;--y:-120;--r:50">NYHED!<br>Ring nu!</div>
                         <div class="o-nav tl junk" style="--s:.325;--x:-260;--y:-70;--r:-9"><u>Forside</u> | <u>Om os</u> | <u>Ydelser</u> | <u>Gæstebog</u> | <u>Links</u></div>
@@ -243,10 +243,21 @@
                         <div class="pin" style="left:16px;top:196px;--s:.2"><span class="pin__dot">3</span><span class="pin__tag">Intet nummer at trykke på</span></div>
                         <div class="pin pin--r" style="right:12px;bottom:40px;--s:.24"><span class="pin__dot">4</span><span class="pin__tag">Sidst opdateret i 2011</span></div>
                       </div>
+
+                      <!-- FØR/EFTER-GREB: kun i hero, styres af site.js -->
+                      <div class="cmp">
+                        <span class="cmp__line" aria-hidden="true"></span>
+                        <span class="cmp__tag cmp__tag--old" aria-hidden="true">Før</span>
+                        <span class="cmp__tag cmp__tag--new" aria-hidden="true">Efter</span>
+                        <span class="cmp__knob" role="slider" tabindex="-1" aria-label="Træk for at sammenligne den gamle og den nye side" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+                          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="cmp__hint" aria-hidden="true">Træk</span>
+                      </div>
                     </div>
                   </div>
 
-                  <div class="call tl" style="--s:.8;--d:.06"><i></i><div><b>Indgående opkald</b><span>Nordvest VVS · akut</span></div></div>
+                  <div class="call tl" style="--s:.8;--d:.06" aria-hidden="true"><i></i><div><b>Indgående opkald</b><span>Nordvest VVS · akut</span></div></div>
                 </div>
               </div>
               <p class="dev__tag">Nordvest VVS er opdigtet — ligesom i vores demoer</p>

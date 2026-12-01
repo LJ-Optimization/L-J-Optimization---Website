@@ -389,8 +389,8 @@ html:not(.js) .scene__stage,html.static .scene__stage{position:relative;height:a
 .dev__tilt{
   position:relative;
   transform:perspective(calc(1500px + var(--tB) * 70000px))
-    rotateX(calc(var(--tA) * 15deg + var(--tB) * 56deg))
-    rotateY(calc(var(--tA) * -28deg))
+    rotateX(calc(var(--tA) * 15deg + var(--tB) * 56deg - var(--my,0) * 6deg))
+    rotateY(calc(var(--tA) * -28deg + var(--mx,0) * 9deg))
     rotateZ(calc(var(--tB) * -42deg))
 }
 .dev__frame{
@@ -509,6 +509,45 @@ html:not(.js) .scene__stage,html.static .scene__stage{position:relative;height:a
 .call i::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff}
 .call b{display:block;font-size:15px;letter-spacing:-.02em;line-height:1.1}
 .call span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:#56707C;margin-top:3px;text-transform:uppercase}
+
+/* Før/efter-greb i hero: den besøgende trækker selv mellem gammel og ny side.
+   site.js sætter .is-cmp på .story, mens man er i toppen, og styrer --pos (0–100 = hvor
+   meget af den gamle side der vises fra venstre). Resten af scenen kører som før. */
+.dev{--pos:100}
+.story.is-cmp .n-layer .tl{--e:1}
+.story.is-cmp .n-layer .n-callbar{--e:0}
+.story.is-cmp .o-layer{clip-path:inset(0 calc(100% - var(--pos) * 1%) 0 0);background:#fff;border-radius:inherit}
+.story.is-cmp .dev__vp{cursor:ew-resize;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.cmp{position:absolute;top:0;bottom:0;left:calc(var(--pos) * 1%);width:0;z-index:7;opacity:0;pointer-events:none;transition:opacity .45s ease}
+.story.is-cmp .cmp{opacity:1}
+.cmp__line{position:absolute;top:0;bottom:0;left:calc(-1.5px / var(--fit));width:calc(3px / var(--fit));background:#fff;
+  box-shadow:0 0 0 1px rgba(11,26,34,.2),0 0 calc(26px / var(--fit)) rgba(127,196,220,.75)}
+.cmp__knob{
+  position:absolute;top:50%;left:0;width:calc(56px / var(--fit));height:calc(56px / var(--fit));
+  margin:calc(-28px / var(--fit)) 0 0 calc(-28px / var(--fit));border-radius:50%;
+  display:grid;place-items:center;background:var(--flame);color:var(--ink);cursor:ew-resize;touch-action:none;
+  box-shadow:0 0 0 calc(6px / var(--fit)) rgba(255,255,255,.9),0 calc(18px / var(--fit)) calc(36px / var(--fit)) calc(-10px / var(--fit)) rgba(0,0,0,.55);
+  transition:transform .4s var(--ease)
+}
+.story.is-cmp .cmp__knob{pointer-events:auto}
+.cmp__knob svg{width:calc(26px / var(--fit));height:calc(26px / var(--fit))}
+.cmp__knob:focus-visible{outline:calc(3px / var(--fit)) solid var(--cold-2);outline-offset:calc(6px / var(--fit))}
+.story.is-dragging .cmp__knob{transform:scale(1.12)}
+.cmp__hint{
+  position:absolute;left:0;top:calc(50% + 46px / var(--fit));transform:translateX(-50%);white-space:nowrap;
+  font:600 calc(11px / var(--fit))/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--paper);
+  background:rgba(11,26,34,.88);padding:calc(7px / var(--fit)) calc(12px / var(--fit));border-radius:999px;
+  transition:opacity .4s ease;animation:hintBob 1.8s ease-in-out infinite
+}
+@keyframes hintBob{0%,100%{margin-left:calc(-5px / var(--fit))}50%{margin-left:calc(5px / var(--fit))}}
+.story.is-touched .cmp__hint{opacity:0}
+/* Før/Efter følger gribet, øverst på stregen */
+.cmp__tag{
+  position:absolute;top:calc(14px / var(--fit));white-space:nowrap;font:600 calc(11px / var(--fit))/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  padding:calc(7px / var(--fit)) calc(11px / var(--fit));border-radius:999px;box-shadow:0 calc(8px / var(--fit)) calc(18px / var(--fit)) calc(-8px / var(--fit)) rgba(0,0,0,.5)
+}
+.cmp__tag--old{right:calc(10px / var(--fit));background:#c00;color:#fff;opacity:clamp(0,calc((var(--pos) - 14) / 8),1)}
+.cmp__tag--new{left:calc(10px / var(--fit));background:var(--ink);color:var(--cold-2);opacity:clamp(0,calc((86 - var(--pos)) / 8),1)}
 
 /* Mobil: scenen stables lodret */
 @media (max-width:899px){
@@ -1152,7 +1191,9 @@ form.lead-form>*{position:relative}
 .chat__luk{width:40px;height:40px;font-size:24px;line-height:1;display:grid;place-items:center}
 .chat__ny:hover,.chat__luk:hover{color:var(--paper);border-color:var(--muted-dark)}
 
-.chat__log{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 8px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.chat__log{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px 8px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+/* Luft mellem din besked og svaret, så det er tydeligt, hvem der skrev hvad */
+.chat__msg--user+.chat__msg--bot,.chat__msg--bot+.chat__msg--user{margin-top:18px}
 .chat__msg{max-width:88%;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere;animation:chatIn .4s var(--ease) both}
 .chat__msg p{margin:0}
 .chat__msg p+p,.chat__msg p+ul,.chat__msg ul+p{margin-top:.6em}
@@ -1200,6 +1241,7 @@ form.lead-form>*{position:relative}
 }
 
 @media (prefers-reduced-motion:reduce){
+  .cmp__hint{animation:none}
   .chat,.chat-fab,.chat__msg{transition:none;animation:none}
   .chat{transform:none}
   .chat__dots i,.chat-fab__dot{animation:none;opacity:.8}

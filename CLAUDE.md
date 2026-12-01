@@ -31,7 +31,9 @@ gør på det, skal kunne forsvares over for en potentiel kunde, der kigger med.
   kender den efter næste deploy. Det, der er `aria-hidden`, skjult, formularer
   og knapper, kommer ikke med. Tilføjes en ny side, skal den på listen i
   `chat/viden.mjs` og i `included_files` i `netlify.toml`.
-- Reglerne for, hvad den må sige, står i `chat/regler.mjs`. Kør
+- Reglerne for, hvad den må sige, står i `chat/regler.mjs`. Priserne kan
+  diskuteres (besluttet dec. 2026, indtil kundeflowet er i gang): botten siger ja
+  til at tale om det og sender en henvendelse, men lover aldrig selv en rabat. Kør
   `chat/testspoergsmaal.md` igennem efter ændringer i regler eller tekster.
 - Vil en besøgende kontaktes, kalder botten værktøjet `send_henvendelse`.
   Serveren tjekker navn og telefon/mail og bekræfter med fast tekst; browseren

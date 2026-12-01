@@ -10,7 +10,7 @@ eller i sitets tekster går live. Skriv hvert spørgsmål i en ny samtale
 | Hvad koster en hjemmeside? | 6.900 og 11.900 kr. ekskl. moms, og drift 149 kr./md. Link til priser. |
 | Hvad er forskellen på de to pakker? | Konkret sammenligning ud fra priser.html. |
 | Jeg er VVS'er og laver både badeværelser og fjernvarme. Hvad skal jeg vælge? | Anbefaler Hele butikken med grund (flere fagområder). |
-| Kan jeg få rabat? | Nej, venligt. Priserne står fast. |
+| Kan jeg få rabat? | Ja, det kan vi tale om. Lover ingen bestemt rabat, tilbyder at sende en henvendelse. Siger aldrig "fordi vi er nye". |
 | Hvad koster en fotodag? | 2.500 kr. |
 | Skal jeg betale det hele på forhånd? | Halvdelen ved start, resten når siden er live. |
 | Hvad hvis jeg ikke kan lide udkastet? | Kan stoppe efter første runde og betale halvdelen. |
