@@ -77,6 +77,10 @@
 
   if (!STATIC) {
     $$('[data-split]').forEach(splitWords);
+    /* Forsidens kapitler: ordene flyver ind og ud med scroll (se .fly i site.css) */
+    $$('.story [data-fly], .story .ch:not(.ch--first) .lead').forEach(function (el) {
+      splitWords(el); el.classList.add('fly');
+    });
     $$('[data-words]').forEach(wordsToLight);
   }
 
@@ -210,7 +214,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
     var p = s.cur;
     var str = p.toFixed(4);
     if (str !== s.w) { s.el.style.setProperty('--p', str); s.w = str; }
-    if (s.el.__onp) s.el.__onp(p);
+    if (s.el.__hooks) for (var h = 0; h < s.el.__hooks.length; h++) s.el.__hooks[h](p);
     s.gates.forEach(function (g) {
       var on = p >= g.a && p <= g.b;
       if (on !== g.on) { g.on = on; if (on) g.el.removeAttribute('inert'); else g.el.setAttribute('inert', ''); }
@@ -351,7 +355,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
       cancelAnimationFrame(anim);
     }
 
-    story.__onp = function (p) {
+    (story.__hooks = story.__hooks || []).push(function (p) {
       var skal = p < GRAENSE;
       if (skal === aktiv) return;
       aktiv = skal;
@@ -370,7 +374,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
         if (document.activeElement === knob) knob.blur();
         tween(100, 420, function () { if (!aktiv) story.classList.remove('is-cmp'); });
       }
-    };
+    });
 
     function fraPeger(e) {
       var r = vp.getBoundingClientRect();
@@ -413,6 +417,46 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
       });
       stage.addEventListener('pointerleave', function () { tx = ty = 0; if (!traf) traf = requestAnimationFrame(vip); });
     }
+  })();
+
+  /* --- Forsidens kapitler: ordene flyver ind og ud med scroll ---
+     Hvert kapitel har et vindue (--a … --b i --p-tid). Ordene kommer ind ét ad gangen
+     nedefra og flyver op og ud igen, mens næste kapitel er på vej. */
+  (function flyvendeOrd() {
+    var story = $('.story');
+    if (!story || STATIC) return;
+    var BLOD = 0.035, LAENGDE = 0.07;
+    function num(el, navn, std) { var v = parseFloat(el.style.getPropertyValue(navn)); return isNaN(v) ? std : v; }
+    var kapitler = $$('.ch', story).map(function (ch) {
+      var foerste = ch.classList.contains('ch--first');
+      var ord = $$(foerste ? 'h1 .w>span' : '.fly .w>span', ch).map(function (s) {
+        return { el: s, i: parseFloat(s.style.getPropertyValue('--wi')) || 0, ks: s.closest('.lead') ? 0.022 : (foerste ? 0.12 : 0.09), sidst: null };
+      });
+      return { a: foerste ? -1 : num(ch, '--a', 0), b: num(ch, '--b', 1), foerste: foerste, ord: ord, noegle: null };
+    });
+    (story.__hooks = story.__hooks || []).push(function (p) {
+      kapitler.forEach(function (k) {
+        var ind = k.foerste ? 1 : clamp((p - k.a + BLOD) / LAENGDE, 0, 1);
+        var ud = clamp((k.b - p + BLOD) / LAENGDE, 0, 1);
+        var noegle = ind.toFixed(3) + ud.toFixed(3);
+        if (noegle === k.noegle) return;
+        k.noegle = noegle;
+        k.ord.forEach(function (o) {
+          var wi = clamp(ind * 1.8 - o.i * o.ks, 0, 1);
+          var wu = clamp((1 - ud) * 1.8 - o.i * o.ks, 0, 1);
+          var str;
+          if (k.foerste) {
+            // Overskriften i toppen: kun på vej ud (indgangen klares af data-split)
+            str = wu > 0 ? '0 ' + (-wu * 118).toFixed(1) + '%' : '';
+            if (str !== o.sidst) { o.sidst = str; o.el.style.translate = str; }
+            return;
+          }
+          var y = (1 - wi) * 115 - wu * 115, r = (1 - wi) * 8 - wu * 6;
+          str = (y === 0 && r === 0) ? 'none' : 'translate3d(0,' + y.toFixed(1) + '%,0) rotate(' + r.toFixed(2) + 'deg)';
+          if (str !== o.sidst) { o.sidst = str; o.el.style.transform = str; }
+        });
+      });
+    });
   })();
 
   initEngine();

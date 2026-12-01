@@ -113,7 +113,14 @@
   <section class="scene story" data-scene data-theme="ink" id="forvandling" aria-label="Før og efter: en gammel håndværkerside bygges om, mens du scroller">
     <div class="scene__stage">
       <div class="story__bg" aria-hidden="true">
+        <div class="story__tint"></div>
+        <div class="story__floor"><i></i></div>
         <div class="story__lines"></div>
+        <div class="story__num win" style="--a:.1;--b:.285">01</div>
+        <div class="story__num win" style="--a:.3;--b:.445">02</div>
+        <div class="story__num win" style="--a:.46;--b:.64">03</div>
+        <div class="story__num win" style="--a:.655;--b:.84">04</div>
+        <div class="story__num win" style="--a:.855;--b:1.2">05</div>
         <div class="story__orb story__orb--a"></div>
         <div class="story__orb story__orb--b"></div>
         <svg class="story__float" style="left:3%;top:68%;--z:340;--rot:-18" viewBox="0 0 64 64"><use href="#i-kort"></use></svg>
@@ -137,31 +144,31 @@
 
           <div class="ch win" style="--a:.1;--b:.285">
             <p class="ch__n">01 · Før</p>
-            <h2>Sådan kan en side se ud efter ti år</h2>
+            <h2 data-fly>Sådan kan en side se ud efter ti år</h2>
             <p class="lead">Nummeret er svært at finde. Menuen siger ikke “ring”. Og på telefonen skal du zoome ind for at læse noget.</p>
           </div>
 
           <div class="ch win" style="--a:.3;--b:.445">
             <p class="ch__n">02 · Ryd op</p>
-            <h2>Alt, der ikke får nogen til at ringe, ryger ud</h2>
+            <h2 data-fly>Alt, der ikke får nogen til at ringe, ryger ud</h2>
             <p class="lead">Tælleren, gæstebogen, de blinkende bannere. Ingen ringer, fordi der står, hvor mange der har besøgt siden.</p>
           </div>
 
           <div class="ch win" style="--a:.46;--b:.64">
             <p class="ch__n">03 · Byg om</p>
-            <h2>Nummeret øverst. Svaret først.</h2>
+            <h2 data-fly>Nummeret øverst. Svaret først.</h2>
             <p class="lead">En overskrift, der siger, hvad du laver og hvor. Knapper, der er til at ramme med tommelfingeren. Priser og svartider, hvor folk kan se dem.</p>
           </div>
 
           <div class="ch win" style="--a:.655;--b:.84">
             <p class="ch__n">04 · Telefonen</p>
-            <h2>Den samme side — nu i lommen</h2>
+            <h2 data-fly>Den samme side — nu i lommen</h2>
             <p class="lead">Teksten er stor nok til sollys. Intet at zoome ind på og ingen menu at grave i. Nummeret sidder fast i bunden, hele vejen ned.</p>
           </div>
 
           <div class="ch win" style="--a:.855;--b:1.2">
             <p class="ch__n">05 · Færdig</p>
-            <h2>14 dage fra ja til live</h2>
+            <h2 data-fly>14 dage fra ja til live</h2>
             <p class="lead">Tekst, billeder, Google-profil og domæne. Du bruger cirka en time. Vi tester det hele, før vi siger, den er klar.</p>
             <div class="btns" data-when=".85,1.01">
               <a class="btn btn--primary" data-magnet href="demo-vvs.html">Åbn demoen på din telefon <span class="arr">→</span></a>

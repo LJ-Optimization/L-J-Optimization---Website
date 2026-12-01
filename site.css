@@ -549,8 +549,51 @@ html:not(.js) .scene__stage,html.static .scene__stage{position:relative;height:a
 .cmp__tag--old{right:calc(10px / var(--fit));background:#c00;color:#fff;opacity:clamp(0,calc((var(--pos) - 14) / 8),1)}
 .cmp__tag--new{left:calc(10px / var(--fit));background:var(--ink);color:var(--cold-2);opacity:clamp(0,calc((86 - var(--pos)) / 8),1)}
 
+/* ---------- Bevægelse i scenen: ord flyver ind og ud, baggrunden kører med ----------
+   Kapitlerne bruger længere ind/ud-vinduer, så ordene kan nå at komme ind ét ad gangen
+   og flyve ud igen, mens det næste kapitel er på vej. */
+.story .win{
+  --in:clamp(0,calc((var(--p) - var(--a,0) + .035) / .07),1);
+  --out:clamp(0,calc((var(--b,1) - var(--p) + .035) / .07),1)
+}
+.story .ch--first{--in:1}
+.story .ch:not(.ch--first){opacity:clamp(0,calc(var(--v) * 3),1);filter:none;
+  transform:translate3d(0,calc((1 - var(--in)) * 70px - (1 - var(--out)) * 70px),0)}
+/* Ordene flytter site.js direkte (kun dem, der er i bevægelse) — det er langt billigere
+   end at lade browseren regne hvert ord om for hvert billede. */
+.story .fly .w>span{transition:none;transform:translate3d(0,115%,0)}
+.story .ch__n{transform:translate3d(calc((1 - var(--in)) * -50px - (1 - var(--out)) * 50px),0,0)}
+.story .ch__n::before{transform-origin:0 50%;transform:scaleX(var(--v))}
+
+/* Store kapitelnumre, der glider forbi bag teksten */
+.story__num{
+  position:absolute;left:-1.5%;top:52%;font-family:var(--display);font-weight:800;font-size:min(60vh,42vw);line-height:.8;letter-spacing:-.07em;
+  color:transparent;-webkit-text-stroke:1.5px rgba(127,196,220,.17);opacity:var(--v);
+  transform:translate3d(0,calc(-50% + (1 - var(--in)) * 38vh - (1 - var(--out)) * 38vh),0) rotate(calc((1 - var(--in)) * -9deg + (1 - var(--out)) * 9deg)) scale(calc(.82 + var(--v) * .18))
+}
+/* Gulv, man kører hen over */
+.story__floor{
+  position:absolute;left:-60%;right:-60%;bottom:-4%;height:60%;overflow:hidden;transform-origin:50% 100%;
+  transform:perspective(520px) rotateX(64deg);opacity:calc(.45 + var(--p) * .55);
+  -webkit-mask-image:linear-gradient(to top,#000 5%,transparent 80%);mask-image:linear-gradient(to top,#000 5%,transparent 80%)
+}
+.story__floor i{
+  position:absolute;left:0;right:0;top:-1600px;bottom:0;
+  --gc:color-mix(in srgb,rgba(127,196,220,.26) calc(var(--p) * 100%),rgba(176,162,138,.2));
+  background-image:linear-gradient(var(--gc) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--gc) 1.5px,transparent 1.5px);
+  background-size:84px 84px;transform:translate3d(0,calc(var(--p) * 1600px),0)
+}
+/* Varm, mat tone over den gamle side, som forsvinder, når siden bygges om */
+.story__tint{position:absolute;inset:0;
+  background:radial-gradient(ellipse 75% 70% at 66% 45%,rgba(200,172,120,.17),transparent 70%);
+  opacity:clamp(0,calc((.48 - var(--p)) / .16),1)}
+.story__orb--a{opacity:calc(.55 + var(--p) * .45)}
+html:not(.js) .story__num,html.static .story__num{display:none}
+
 /* Mobil: scenen stables lodret */
 @media (max-width:899px){
+  .story__num{top:74%;font-size:min(34vh,64vw)}
+  .story__floor{height:46%}
   .story{--len:820}
   .story__inner{grid-template-columns:1fr;grid-template-rows:minmax(0,43fr) minmax(0,57fr);gap:0;padding-top:calc(var(--headerh,64px) + 6px)}
   .story__device{order:-1}
