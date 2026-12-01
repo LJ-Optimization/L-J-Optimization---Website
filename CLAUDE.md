@@ -94,10 +94,12 @@ Sitet er bygget som én lang bevægelse, ikke som stablede bånd.
   `.onthispage`, `.callbar` (fast handlingsbjælke på mobil ≤720px).
 - Sideskift bruger View Transitions (`@view-transition`), hvor browseren kan.
 
-- **Telefon (≤720px) på forsiden**: `<head>` sætter `html.flad`. Så er hovedscenen
-  ikke klæbende og ikke scroll-styret: overskrift, før/efter-grebet og de fem trin
-  som almindelige afsnit, der glider ind. Besluttet dec. 2026 — de lange scroll-
-  animationer føltes tunge på telefon. Computeren har den fulde forvandling.
+- **Telefon (≤720px)**: `<head>` sætter `html.flad` på alle sider. Så er ingen scene
+  klæbende: sektionerne scroller normalt, og `--p` følger sektionens vej gennem
+  skærmen (`maal()` i `site.js`). Forsidens forvandling følger enheden og er færdig,
+  når den er gledet op over skærmen. De fem trin bevæger sig med via `data-pass`.
+  Ingen træk-greb på telefon. Besluttet dec. 2026: siden må aldrig føles, som om den
+  står stille på en telefon. Computeren har de klæbende scener.
 
 ### Isometriske renders
 Ikonerne er håndtegnet SVG i isometrisk projektion — ikke fotos, ikke billeder

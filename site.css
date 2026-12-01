@@ -621,21 +621,35 @@ html:not(.js) .story__num,html.static .story__num{display:none}
   .ch:not(.ch--first){bottom:0}
 }
 
-/* Telefon (html.flad, sat i <head> på forsiden): ingen klæbende scroll-forvandling.
-   Øverst overskrift og den side, man kan trække i (før/efter); derefter de fem trin
-   som almindelige afsnit, der glider ind, når man når dem. */
-html.flad .story{height:auto}
-html.flad .story .scene__stage{position:relative;height:auto;overflow:visible}
+/* Telefon (html.flad, sat i <head>): forsidens scene er ikke klæbende. Overskrift,
+   så den gamle side, der bliver til den nye, mens man scroller forbi den (site.js styrer
+   --p efter enhedens position), og derefter de fem trin, der bevæger sig med scrollet. */
+html.flad .story .scene__stage{overflow:visible}
 html.flad .story__inner{display:flex;flex-direction:column;gap:0;padding-top:calc(var(--headerh,64px) + 26px);padding-bottom:64px}
 html.flad .story__copy{display:contents}
 html.flad .story .ch{position:relative;inset:auto;filter:none;padding:0;justify-content:flex-start}
 html.flad .story .ch--first{order:0;opacity:1;transform:none}
-html.flad .story__device{order:1;height:calc((100vw - 2 * var(--pad)) * .92);margin:18px 0 0}
-html.flad .story .ch:not(.ch--first){order:2;margin-top:72px}
-html.flad .story .ch:not(.ch--first):not(.is-in){opacity:0;transform:translate3d(0,46px,0)}
-html.flad .story .ch:not(.ch--first).is-in{opacity:1;transform:none;transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
-html.flad .score,html.flad .story__rail,html.flad .scrollcue,html.flad .story__num,html.flad .story__floor,html.flad .story__tint{display:none}
+html.flad .story__device{order:1;height:calc((100vw - 2 * var(--pad)) * 1.05);margin:10px 0 0}
+html.flad .story .ch:not(.ch--first){order:2;margin-top:56px;
+  opacity:clamp(0,min(calc(var(--q,0) * 5),calc((1 - var(--q,0)) * 6)),1);
+  transform:translate3d(0,calc((.45 - var(--q,0)) * 90px),0)}
+html.flad .story .ch:not(.ch--first) .ch__n::before{transform-origin:0 50%;transform:scaleX(clamp(0,calc(var(--q,0) * 3),1))}
+html.flad .story .ch:not(.ch--first) h2{transform:translate3d(calc(max(0,.45 - var(--q,0)) * 60px),0,0)}
+html.flad .score,html.flad .story__rail,html.flad .scrollcue,html.flad .story__num,html.flad .story__floor,html.flad .cmp{display:none}
 html.flad .dev__tag{display:block;font-size:calc(10.5px / var(--fit));line-height:1.4;white-space:normal;top:calc(100% + 12px / var(--fit))}
+
+/* Telefon: alle scener scroller som almindelige sektioner; animationen følger med */
+html.flad .scene{height:auto}
+html.flad .scene__stage{position:relative;height:auto;overflow:hidden}
+html.flad .manifesto .scene__stage{padding:96px 0 110px}
+html.flad .manifesto__in{padding-top:0}
+html.flad .xp-scene .scene__stage{display:block;padding:80px 0 96px}
+html.flad .xp__grid{display:flex;flex-direction:column;height:auto;padding:0 var(--pad);gap:18px}
+html.flad .xp{order:-1;height:min(112vw,520px)}
+html.flad .proc .scene__stage{padding:90px 0 100px}
+html.flad .pledgescene .scene__stage{display:block;padding:90px 0 100px}
+html.flad .pledgescene__grid{padding-top:0}
+html.flad .scard{position:relative;top:auto;--k:0 !important}
 
 /* "Statisk" stilling: kapitlerne står som almindelig tekst */
 html:not(.js) .story__inner,html.static .story__inner{grid-template-columns:1fr;gap:40px;padding-top:calc(var(--headerh,72px) + 24px);padding-bottom:70px}

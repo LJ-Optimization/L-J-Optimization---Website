@@ -79,7 +79,7 @@
   if (!STATIC) {
     $$('[data-split]').forEach(splitWords);
     /* Forsidens kapitler: ordene flyver ind og ud med scroll (se .fly i site.css) */
-    if (FLAD) $$('.story .ch:not(.ch--first)').forEach(function (ch) { ch.classList.add('rv'); });
+    if (FLAD) $$('.story .ch:not(.ch--first)').forEach(function (ch) { ch.setAttribute('data-pass', ''); });
     else $$('.story [data-fly], .story .ch:not(.ch--first) .lead').forEach(function (el) {
       splitWords(el); el.classList.add('fly');
     });
@@ -156,7 +156,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
   var SMOOTH = 0.075; /* lavere = længere, blødere eftersving */
 
   function registerScenes() {
-    scenes = $$('.scene').filter(function (el) { return !(FLAD && el.classList.contains('story')); }).map(function (el) {
+    scenes = $$('.scene').map(function (el) {
       var gates = $$('[data-when]', el).map(function (g) {
         var r = g.getAttribute('data-when').split(',');
         return { el: g, a: parseFloat(r[0]), b: parseFloat(r[1]), on: null };
@@ -169,7 +169,10 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
           unit: b.getAttribute('data-unit') || '', last: null
         };
       });
-      return { el: el, top: 0, h: 0, cur: 0, tgt: 0, w: -1, gates: gates, binds: binds };
+      // På telefon er scenerne almindelige sektioner. Forsidens scene følger enheden
+      // (den gamle side), så forvandlingen sker, mens den glider op over skærmen.
+      var dev = FLAD && el.classList.contains('story') ? $('.story__device', el) : null;
+      return { el: el, top: 0, h: 0, cur: 0, tgt: 0, w: -1, gates: gates, binds: binds, flow: FLAD, dev: dev, devTop: 0 };
     });
     passes = $$('[data-pass]').map(function (el) {
       return { el: el, top: 0, h: 0, cur: 0, w: -1, out: el.getAttribute('data-pass') === 'out' };
@@ -188,6 +191,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
     scenes.forEach(function (s) {
       var r = s.el.getBoundingClientRect();
       s.top = r.top + sy; s.h = r.height;
+      if (s.dev) { var dr = s.dev.getBoundingClientRect(); s.devTop = dr.top + sy; s.devH = dr.height; }
     });
     passes.forEach(function (p) {
       var r = p.el.getBoundingClientRect();
@@ -210,6 +214,18 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
       var shift = Math.max(0, el.scrollWidth - (el.parentNode.clientWidth - pad));
       el.style.setProperty('--shift', shift + 'px');
     });
+  }
+
+  /* Hvor langt er scenen? Computer: klæbende, 0 → 1 over sektionens længde.
+     Telefon: sektionen scroller normalt, og --p følger den, mens den passerer skærmen
+     (hurtigt, så siden aldrig føles stillestående). */
+  function maal(s, sy) {
+    if (s.flow) {
+      if (s.dev) return clamp(sy / Math.max(1, s.devTop + (s.devH || 0) * 0.55 - 90), 0, 1);
+      return clamp((sy + vh * 0.85 - s.top) / (s.h + vh * 0.2), 0, 1);
+    }
+    var span = s.h - vh;
+    return span > 0 ? clamp((sy - s.top) / span, 0, 1) : 0;
   }
 
   function writeScene(s) {
@@ -241,7 +257,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
 
     scenes.forEach(function (s) {
       var span = s.h - vh;
-      s.tgt = span > 0 ? clamp((sy - s.top) / span, 0, 1) : 0;
+      s.tgt = maal(s, sy);
       var near = sy + vh * 2 > s.top && sy - vh < s.top + s.h;
       if (!near) {
         if (s.cur !== s.tgt) { s.cur = s.tgt; writeScene(s); }
@@ -304,7 +320,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
     var sy = window.scrollY || window.pageYOffset;
     scenes.forEach(function (s) {
       var span = s.h - vh;
-      s.cur = s.tgt = span > 0 ? clamp((sy - s.top) / span, 0, 1) : 0;
+      s.cur = s.tgt = maal(s, sy);
       s.w = -1;
       writeScene(s);
     });
@@ -328,7 +344,7 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
      lukker gribet sig, og scenen overtager. */
   (function compare() {
     var story = $('.story');
-    if (!story || STATIC) return;
+    if (!story || STATIC || FLAD) return;
     var dev = $('.dev', story), vp = $('.dev__vp', story), knob = $('.cmp__knob', story);
     if (!dev || !vp || !knob) return;
     var GRAENSE = 0.06;
@@ -462,7 +478,6 @@ var stacks = [];   /* klæbende kort, der stables oven på hinanden */
   })();
 
   initEngine();
-  if (FLAD) { var st = $('.story'); if (st && st.__hooks) st.__hooks.forEach(function (h) { h(0); }); }
 
   /* --- Mus: lys, magnetiske knapper, hældende kort --- */
   if (FINE && !STATIC) {
